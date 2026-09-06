@@ -1,0 +1,17 @@
+# Normalise line endings to LF in the repository AND in the working tree.
+#
+# Windows is the development machine here, but LF must survive a checkout:
+# scripts/build-dz-snapshot.ts writes src/db/data/dz-geo.json with LF and
+# compares it byte for byte (`--check`), so a CRLF checkout would break that
+# check on every fresh clone.
+* text=auto eol=lf
+
+# Binary: never touch these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary

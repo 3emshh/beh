@@ -1,0 +1,107 @@
+# Boutique d'Élégance Hollandaise (BEH)
+
+Site vitrine et boutique en ligne de Boutique d'Élégance Hollandaise, magasin de vêtements au 2e étage du Centre commercial Mohammed Yamoul, Bab Ezzouar, Alger. Le site donne à la boutique la vitrine que le centre commercial ne lui offre pas. Retrait en magasin par défaut, livraison en option payante, paiement à la livraison.
+
+Deux lignes de vente :
+
+- **Friperie** : vêtements de seconde main vendus au kilo, en lots de 3, 5 ou 10 kg (femme, homme, mixte, enfant). Pas de tailles, pas de pièces à l'unité.
+- **Prêt-à-porter** : vêtements neufs vendus à la pièce, avec taille et couleur.
+
+## Stack
+
+- Next.js 15 (App Router, TypeScript), Tailwind CSS v4 — le projet reste sur la 15, le passage à la 16 n'est pas prévu
+- PostgreSQL avec Drizzle ORM (driver postgres-js)
+- next-intl : français (défaut) et arabe avec RTL complet
+- zod pour la validation, web-push pour les notifications (phase 5)
+- Découpage administratif algérien (69 wilayas, 1541 communes) livré en instantané versionné `src/db/data/dz-geo.json` et chargé dans les tables `wilaya` et `commune`
+- Une seule application pour la vitrine (`/fr`, `/ar`) et l'administration (`/admin`, phase 4)
+
+Aucun service tiers ne reçoit de données personnelles (pas de Google Analytics, Sentry, etc.). Voir `.claude/skills/dz-ecommerce/SKILL.md` pour le cadre légal (lois 18-05 et 18-07).
+
+## Wilayas et communes : des données, pas du schéma
+
+L'Algérie compte 69 wilayas depuis la loi n° 26-06 du 4 avril 2026 (JO n° 25 du 5 avril 2026) ; les numéros 59 à 69 ont été fixés par le décret présidentiel n° 26-206 du 25 mai 2026 (JO n° 40) : 59 Aflou, 60 Barika, 61 El Kantara, 62 Bir El Ater, 63 El Aricha, 64 Ksar Chellala, 65 Aïn Oussera, 66 Messaad, 67 Ksar El Boukhari, 68 Bou Saâda, 69 El Abiodh Sidi Cheikh. Les codes 49 à 58 restent les dix wilayas créées en 2019 (loi 19-12).
+
+Le découpage vit donc dans deux tables, `wilaya` (code sur deux caractères, nom fr, nom ar, `active`) et `commune` (code de commune à cinq chiffres — le code de la wilaya suivi d'un rang sur trois chiffres, par exemple `16001` Alger Centre ; ce n'est pas le code postal officiel —, `wilaya_code`, nom fr, nom ar, `active`). `shipping_rate.wilaya_code`, `order.wilaya_code` et `customer.wilaya_code` sont des clés étrangères vers `wilaya.code` (`on delete restrict` : on ne supprime jamais silencieusement une commande ou un tarif). Il n'y a plus aucune contrainte `CHECK` sur les codes de wilaya. `order.commune` et `customer.commune` restent des colonnes de texte : elles gardent le nom choisi par le client au moment de la commande, même si la commune est renommée ou rattachée ailleurs plus tard.
+
+La raison est simple : un découpage administratif change, et celui de l'Algérie a changé deux fois depuis 2019. Écrit dans une contrainte de schéma, chaque réforme devient une migration à écrire, à relire et à déployer ; écrit dans une table, c'est une mise à jour de données.
+
+Le fichier `src/db/data/dz-geo.json` (versionné, généré hors ligne par `scripts/build-dz-snapshot.ts` à partir du paquet `algerian-geo`) sert d'amorçage : `npm run db:seed` le charge dans les deux tables, et `src/lib/dz/wilaya.ts` s'en sert pour l'affichage et la validation. Le paquet `algerian-geo`, lui, n'est plus jamais lu à l'exécution. À partir de la phase 3, la source de vérité devient Yalidine, via `npm run sync:dz` qui interroge ses endpoints `/wilayas` et `/communes` et rafraîchit les deux tables — nous ne pouvons livrer que là où Yalidine livre.
+
+### Limite connue
+
+Les 1541 communes de l'instantané viennent d'`algerian-geo`, dont le rattachement commune → wilaya suit encore le découpage à 48 wilayas d'avant 2019. Les wilayas 49 à 69 n'ont donc aucune commune dans le fichier, et le seed les insère avec `active = false` : une wilaya sans commune ne peut pas être proposée au tunnel de commande. Le `sync:dz` de la phase 3 corrige ce rattachement ; ces wilayas ne seront ouvertes à la livraison qu'après.
+
+## Prérequis
+
+- Node.js 24 et npm 11
+- Rien d'autre : PostgreSQL est fourni en local par `embedded-postgres` (dépendance de développement)
+
+## Installation locale
+
+Dans l'ordre :
+
+1. `cp .env.example .env.local` (sous Windows : copier le fichier), puis renseigner `DATABASE_URL=postgres://beh:beh@localhost:5432/beh` et `NEXT_PUBLIC_SITE_URL=http://localhost:3000` (valeurs locales indiquées en commentaire dans le fichier).
+2. `npm install`
+3. `npm run db:local` dans un terminal séparé, à laisser tourner. Démarre un PostgreSQL embarqué sur l'URL de `DATABASE_URL`, données dans `.pgdata/` (ignoré par git).
+4. `npm run db:migrate` pour créer les tables.
+5. `npm run db:seed` : les 69 wilayas et les 1541 communes de `src/db/data/dz-geo.json`, puis 6 lots, 12 pièces avec variantes et les tarifs de livraison (prix provisoires) des 69 wilayas. Le seed affiche un avertissement sur les wilayas laissées inactives (voir « Limite connue » plus haut).
+6. `npm run dev`
+7. Ouvrir http://localhost:3000/fr puis http://localhost:3000/ar (affichage de droite à gauche).
+
+`.env.local` et `.pgdata/` ne sont jamais commités.
+
+## Scripts npm
+
+| Script | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement (Turbopack) |
+| `npm run build` | Build de production |
+| `npm run start` | Serveur de production après build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run db:local` | PostgreSQL embarqué pour le développement |
+| `npm run db:generate` | Génère une migration SQL à partir du schéma Drizzle |
+| `npm run db:migrate` | Applique les migrations |
+| `npm run db:seed` | Remplit la base avec les données de démonstration |
+| `npm run db:studio` | Drizzle Studio (interface web sur la base) |
+
+## Structure du projet
+
+```
+messages/            fr.json, ar.json : toutes les chaînes de l'interface
+src/app/(store)/[locale]/   vitrine (layout racine, <html lang dir>)
+src/app/(admin)/admin/      administration (phase 4, hors [locale], français)
+src/db/              schema.ts, enums.ts, index.ts, types.ts, seed.ts
+src/db/data/         dz-geo.json : instantané des 69 wilayas et 1541 communes
+src/i18n/            routing.ts, navigation.ts, request.ts
+src/lib/money.ts     montants en centimes de DZD, formatDzd()
+src/lib/dz/          wilaya.ts, phone.ts (helpers Algérie)
+src/middleware.ts    préfixe de langue (exclut /admin, /api, fichiers statiques)
+drizzle/             migrations SQL générées
+scripts/             db-local.ts, migrate.ts, build-dz-snapshot.ts (outil hors ligne)
+public/images/       images produits (servies depuis notre origine)
+.claude/skills/      règles métier (beh-domain) et contexte Algérie (dz-ecommerce)
+```
+
+Règles à connaître avant de modifier le code :
+
+- Montants toujours en centimes entiers de DZD, jamais en flottant.
+- Aucun texte en dur dans les composants : tout passe par `messages/*.json`.
+- Classes Tailwind logiques uniquement (`ms-`, `pe-`, `text-start`), jamais `ml-`/`pr-`/`text-left`.
+- « Boutique d'Élégance Hollandaise » est une indication d'origine : le nom reste en alphabet latin, y compris sur les pages arabes, dans un élément `dir="ltr" lang="fr"`, avec un sous-titre arabe en dessous plutôt qu'un nom traduit.
+- Wilayas et communes se lisent en base (ou, pour l'affichage, dans l'instantané via `src/lib/dz/wilaya.ts`). Le paquet `algerian-geo` n'est plus lu à l'exécution : seul `scripts/build-dz-snapshot.ts` s'en sert.
+- Le passage d'une commande de `pending` à `confirmed` est manuel, après appel téléphonique de la gérante.
+
+## Avancement
+
+| Phase | Contenu | État |
+|---|---|---|
+| 1 | Fondations : Next.js, Tailwind, next-intl fr/ar + RTL, schéma Drizzle, migrations, seed | Terminée |
+| 2 | Vitrine publique : accueil, friperie, prêt-à-porter, fiche produit, panier | À faire |
+| 3 | Commande : tunnel, numéro BEH-AAAA-NNNN, retrait/livraison, page de suivi, `npm run sync:dz` (wilayas et communes depuis Yalidine) | À faire |
+| 4 | Administration `/admin` : connexion Auth.js (identifiants, un seul compte gérante, pas d'inscription), leads, produits, chiffres | À faire |
+| 5 | PWA et notifications push | À faire |
+| 6 | Pages légales (CGV, retours, confidentialité), déploiement | À faire |
+
+La documentation de déploiement (hébergement en Algérie, domaine `.com.dz`, base de données, sauvegardes) sera ajoutée en phase 6.

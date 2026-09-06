@@ -1,0 +1,9605 @@
+{
+  "_comment": [
+    "Static snapshot of the Algerian administrative divisions. Seed data only.",
+    "Wilayas: 69, per loi n° 26-06 du 4 avril 2026 (JO n° 25 du 5 avril 2026); numbers 59-69 fixed by décret présidentiel n° 26-206 du 25 mai 2026 (JO n° 40).",
+    "Communes: 1541 rows taken from the npm package algerian-geo 1.0.10. WARNING: their wilayaCode still follows the pre-2019 (48 wilayas) division, so wilayas 49-69 have no communes here.",
+    "Phase 3 replaces this file's content in the database with `npm run sync:dz`, which reads Yalidine /wilayas and /communes. Yalidine is the source of truth: we can only deliver where they deliver."
+  ],
+  "generatedAt": "2026-09-06",
+  "wilayaCount": 69,
+  "wilayas": [
+    {
+      "code": "01",
+      "nameFr": "Adrar",
+      "nameAr": "أدرار"
+    },
+    {
+      "code": "02",
+      "nameFr": "Chlef",
+      "nameAr": "الشلف"
+    },
+    {
+      "code": "03",
+      "nameFr": "Laghouat",
+      "nameAr": "الأغواط"
+    },
+    {
+      "code": "04",
+      "nameFr": "Oum El Bouaghi",
+      "nameAr": "أم البواقي"
+    },
+    {
+      "code": "05",
+      "nameFr": "Batna",
+      "nameAr": "باتنة"
+    },
+    {
+      "code": "06",
+      "nameFr": "Béjaïa",
+      "nameAr": "بجاية"
+    },
+    {
+      "code": "07",
+      "nameFr": "Biskra",
+      "nameAr": "بسكرة"
+    },
+    {
+      "code": "08",
+      "nameFr": "Béchar",
+      "nameAr": "بشار"
+    },
+    {
+      "code": "09",
+      "nameFr": "Blida",
+      "nameAr": "البليدة"
+    },
+    {
+      "code": "10",
+      "nameFr": "Bouira",
+      "nameAr": "البويرة"
+    },
+    {
+      "code": "11",
+      "nameFr": "Tamanrasset",
+      "nameAr": "تمنراست"
+    },
+    {
+      "code": "12",
+      "nameFr": "Tébessa",
+      "nameAr": "تبسة"
+    },
+    {
+      "code": "13",
+      "nameFr": "Tlemcen",
+      "nameAr": "تلمسان"
+    },
+    {
+      "code": "14",
+      "nameFr": "Tiaret",
+      "nameAr": "تيارت"
+    },
+    {
+      "code": "15",
+      "nameFr": "Tizi Ouzou",
+      "nameAr": "تيزي وزو"
+    },
+    {
+      "code": "16",
+      "nameFr": "Alger",
+      "nameAr": "الجزائر"
+    },
+    {
+      "code": "17",
+      "nameFr": "Djelfa",
+      "nameAr": "الجلفة"
+    },
+    {
+      "code": "18",
+      "nameFr": "Jijel",
+      "nameAr": "جيجل"
+    },
+    {
+      "code": "19",
+      "nameFr": "Sétif",
+      "nameAr": "سطيف"
+    },
+    {
+      "code": "20",
+      "nameFr": "Saïda",
+      "nameAr": "سعيدة"
+    },
+    {
+      "code": "21",
+      "nameFr": "Skikda",
+      "nameAr": "سكيكدة"
+    },
+    {
+      "code": "22",
+      "nameFr": "Sidi Bel Abbès",
+      "nameAr": "سيدي بلعباس"
+    },
+    {
+      "code": "23",
+      "nameFr": "Annaba",
+      "nameAr": "عنابة"
+    },
+    {
+      "code": "24",
+      "nameFr": "Guelma",
+      "nameAr": "قالمة"
+    },
+    {
+      "code": "25",
+      "nameFr": "Constantine",
+      "nameAr": "قسنطينة"
+    },
+    {
+      "code": "26",
+      "nameFr": "Médéa",
+      "nameAr": "المدية"
+    },
+    {
+      "code": "27",
+      "nameFr": "Mostaganem",
+      "nameAr": "مستغانم"
+    },
+    {
+      "code": "28",
+      "nameFr": "M'Sila",
+      "nameAr": "المسيلة"
+    },
+    {
+      "code": "29",
+      "nameFr": "Mascara",
+      "nameAr": "معسكر"
+    },
+    {
+      "code": "30",
+      "nameFr": "Ouargla",
+      "nameAr": "ورقلة"
+    },
+    {
+      "code": "31",
+      "nameFr": "Oran",
+      "nameAr": "وهران"
+    },
+    {
+      "code": "32",
+      "nameFr": "El Bayadh",
+      "nameAr": "البيض"
+    },
+    {
+      "code": "33",
+      "nameFr": "Illizi",
+      "nameAr": "إليزي"
+    },
+    {
+      "code": "34",
+      "nameFr": "Bordj Bou Arreridj",
+      "nameAr": "برج بوعريريج"
+    },
+    {
+      "code": "35",
+      "nameFr": "Boumerdès",
+      "nameAr": "بومرداس"
+    },
+    {
+      "code": "36",
+      "nameFr": "El Tarf",
+      "nameAr": "الطارف"
+    },
+    {
+      "code": "37",
+      "nameFr": "Tindouf",
+      "nameAr": "تندوف"
+    },
+    {
+      "code": "38",
+      "nameFr": "Tissemsilt",
+      "nameAr": "تيسمسيلت"
+    },
+    {
+      "code": "39",
+      "nameFr": "El Oued",
+      "nameAr": "الوادي"
+    },
+    {
+      "code": "40",
+      "nameFr": "Khenchela",
+      "nameAr": "خنشلة"
+    },
+    {
+      "code": "41",
+      "nameFr": "Souk Ahras",
+      "nameAr": "سوق أهراس"
+    },
+    {
+      "code": "42",
+      "nameFr": "Tipaza",
+      "nameAr": "تيبازة"
+    },
+    {
+      "code": "43",
+      "nameFr": "Mila",
+      "nameAr": "ميلة"
+    },
+    {
+      "code": "44",
+      "nameFr": "Aïn Defla",
+      "nameAr": "عين الدفلى"
+    },
+    {
+      "code": "45",
+      "nameFr": "Naâma",
+      "nameAr": "النعامة"
+    },
+    {
+      "code": "46",
+      "nameFr": "Aïn Témouchent",
+      "nameAr": "عين تموشنت"
+    },
+    {
+      "code": "47",
+      "nameFr": "Ghardaïa",
+      "nameAr": "غرداية"
+    },
+    {
+      "code": "48",
+      "nameFr": "Relizane",
+      "nameAr": "غليزان"
+    },
+    {
+      "code": "49",
+      "nameFr": "Timimoun",
+      "nameAr": "تيميمون"
+    },
+    {
+      "code": "50",
+      "nameFr": "Bordj Badji Mokhtar",
+      "nameAr": "برج باجي مختار"
+    },
+    {
+      "code": "51",
+      "nameFr": "Ouled Djellal",
+      "nameAr": "أولاد جلال"
+    },
+    {
+      "code": "52",
+      "nameFr": "Béni Abbès",
+      "nameAr": "بني عباس"
+    },
+    {
+      "code": "53",
+      "nameFr": "In Salah",
+      "nameAr": "عين صالح"
+    },
+    {
+      "code": "54",
+      "nameFr": "In Guezzam",
+      "nameAr": "عين قزام"
+    },
+    {
+      "code": "55",
+      "nameFr": "Touggourt",
+      "nameAr": "تقرت"
+    },
+    {
+      "code": "56",
+      "nameFr": "Djanet",
+      "nameAr": "جانت"
+    },
+    {
+      "code": "57",
+      "nameFr": "El M'Ghair",
+      "nameAr": "المغير"
+    },
+    {
+      "code": "58",
+      "nameFr": "El Meniaa",
+      "nameAr": "المنيعة"
+    },
+    {
+      "code": "59",
+      "nameFr": "Aflou",
+      "nameAr": "أفلو"
+    },
+    {
+      "code": "60",
+      "nameFr": "Barika",
+      "nameAr": "بريكة"
+    },
+    {
+      "code": "61",
+      "nameFr": "El Kantara",
+      "nameAr": "القنطرة"
+    },
+    {
+      "code": "62",
+      "nameFr": "Bir El Ater",
+      "nameAr": "بئر العاتر"
+    },
+    {
+      "code": "63",
+      "nameFr": "El Aricha",
+      "nameAr": "العريشة"
+    },
+    {
+      "code": "64",
+      "nameFr": "Ksar Chellala",
+      "nameAr": "قصر الشلالة"
+    },
+    {
+      "code": "65",
+      "nameFr": "Aïn Oussera",
+      "nameAr": "عين وسارة"
+    },
+    {
+      "code": "66",
+      "nameFr": "Messaad",
+      "nameAr": "مسعد"
+    },
+    {
+      "code": "67",
+      "nameFr": "Ksar El Boukhari",
+      "nameAr": "قصر البخاري"
+    },
+    {
+      "code": "68",
+      "nameFr": "Bou Saâda",
+      "nameAr": "بوسعادة"
+    },
+    {
+      "code": "69",
+      "nameFr": "El Abiodh Sidi Cheikh",
+      "nameAr": "الأبيض سيدي الشيخ"
+    }
+  ],
+  "communes": [
+    {
+      "code": "01001",
+      "wilayaCode": "01",
+      "nameFr": "Adrar",
+      "nameAr": "أدرار"
+    },
+    {
+      "code": "01002",
+      "wilayaCode": "01",
+      "nameFr": "Tamest",
+      "nameAr": "تأماست"
+    },
+    {
+      "code": "01003",
+      "wilayaCode": "01",
+      "nameFr": "Charouine",
+      "nameAr": "شروين"
+    },
+    {
+      "code": "01004",
+      "wilayaCode": "01",
+      "nameFr": "Reggane",
+      "nameAr": "رڨان"
+    },
+    {
+      "code": "01005",
+      "wilayaCode": "01",
+      "nameFr": "In Zghmir",
+      "nameAr": "ان زغمير"
+    },
+    {
+      "code": "01006",
+      "wilayaCode": "01",
+      "nameFr": "Tit",
+      "nameAr": "تــيـــت"
+    },
+    {
+      "code": "01007",
+      "wilayaCode": "01",
+      "nameFr": "Ksar Kaddour",
+      "nameAr": "قصر قدور"
+    },
+    {
+      "code": "01008",
+      "wilayaCode": "01",
+      "nameFr": "Tsabit",
+      "nameAr": "تسابيت"
+    },
+    {
+      "code": "01009",
+      "wilayaCode": "01",
+      "nameFr": "Timimoun",
+      "nameAr": "تيميمون"
+    },
+    {
+      "code": "01010",
+      "wilayaCode": "01",
+      "nameFr": "Ouled Said",
+      "nameAr": "أولاد سعيد"
+    },
+    {
+      "code": "01011",
+      "wilayaCode": "01",
+      "nameFr": "Zaouiet Kounta",
+      "nameAr": "زاوية كنتة"
+    },
+    {
+      "code": "01012",
+      "wilayaCode": "01",
+      "nameFr": "Aoulef",
+      "nameAr": "أولف"
+    },
+    {
+      "code": "01013",
+      "wilayaCode": "01",
+      "nameFr": "Timokten",
+      "nameAr": "تيمقتن"
+    },
+    {
+      "code": "01014",
+      "wilayaCode": "01",
+      "nameFr": "Tamentit",
+      "nameAr": "تامنطيت"
+    },
+    {
+      "code": "01015",
+      "wilayaCode": "01",
+      "nameFr": "Fenoughil",
+      "nameAr": "فنوغيل"
+    },
+    {
+      "code": "01016",
+      "wilayaCode": "01",
+      "nameFr": "Tinerkouk",
+      "nameAr": "زاوية دباغ"
+    },
+    {
+      "code": "01017",
+      "wilayaCode": "01",
+      "nameFr": "Deldoul",
+      "nameAr": "دﻟﺪول"
+    },
+    {
+      "code": "01018",
+      "wilayaCode": "01",
+      "nameFr": "Sali",
+      "nameAr": "سالى"
+    },
+    {
+      "code": "01019",
+      "wilayaCode": "01",
+      "nameFr": "Akabli",
+      "nameAr": "أقبلي"
+    },
+    {
+      "code": "01020",
+      "wilayaCode": "01",
+      "nameFr": "Metarfa",
+      "nameAr": "المطارفة"
+    },
+    {
+      "code": "01021",
+      "wilayaCode": "01",
+      "nameFr": "Ouled Ahmed Tammi",
+      "nameAr": "أولاد أحمد تيمى"
+    },
+    {
+      "code": "01022",
+      "wilayaCode": "01",
+      "nameFr": "Bouda",
+      "nameAr": "بودة"
+    },
+    {
+      "code": "01023",
+      "wilayaCode": "01",
+      "nameFr": "Aougrout",
+      "nameAr": "أوقروت"
+    },
+    {
+      "code": "01024",
+      "wilayaCode": "01",
+      "nameFr": "Talmine",
+      "nameAr": "Talmine"
+    },
+    {
+      "code": "01025",
+      "wilayaCode": "01",
+      "nameFr": "Bordj Badji Mokhtar",
+      "nameAr": "برج باجي مختار"
+    },
+    {
+      "code": "01026",
+      "wilayaCode": "01",
+      "nameFr": "Sbaa",
+      "nameAr": "السبع"
+    },
+    {
+      "code": "01027",
+      "wilayaCode": "01",
+      "nameFr": "Ouled Aissa",
+      "nameAr": "أولاد عيسى"
+    },
+    {
+      "code": "01028",
+      "wilayaCode": "01",
+      "nameFr": "Timiaouine",
+      "nameAr": "تيمياوين"
+    },
+    {
+      "code": "02001",
+      "wilayaCode": "02",
+      "nameFr": "Chlef",
+      "nameAr": "الشلف"
+    },
+    {
+      "code": "02002",
+      "wilayaCode": "02",
+      "nameFr": "Tenes",
+      "nameAr": "تنس"
+    },
+    {
+      "code": "02003",
+      "wilayaCode": "02",
+      "nameFr": "Benairia",
+      "nameAr": "بنايرية"
+    },
+    {
+      "code": "02004",
+      "wilayaCode": "02",
+      "nameFr": "El Karimia",
+      "nameAr": "الكريمية"
+    },
+    {
+      "code": "02005",
+      "wilayaCode": "02",
+      "nameFr": "Tadjna",
+      "nameAr": "تاجنة"
+    },
+    {
+      "code": "02006",
+      "wilayaCode": "02",
+      "nameFr": "Taougrite",
+      "nameAr": "تاوقريت"
+    },
+    {
+      "code": "02007",
+      "wilayaCode": "02",
+      "nameFr": "Beni Haoua",
+      "nameAr": "بني حواء"
+    },
+    {
+      "code": "02008",
+      "wilayaCode": "02",
+      "nameFr": "Sobha",
+      "nameAr": "صبحة"
+    },
+    {
+      "code": "02009",
+      "wilayaCode": "02",
+      "nameFr": "Harchoun",
+      "nameAr": "حرشون"
+    },
+    {
+      "code": "02010",
+      "wilayaCode": "02",
+      "nameFr": "Ouled Fares",
+      "nameAr": "أولاد فارس"
+    },
+    {
+      "code": "02011",
+      "wilayaCode": "02",
+      "nameFr": "Sidi Akacha",
+      "nameAr": "سيدي عكاشة"
+    },
+    {
+      "code": "02012",
+      "wilayaCode": "02",
+      "nameFr": "Boukadir",
+      "nameAr": "بوقدير"
+    },
+    {
+      "code": "02013",
+      "wilayaCode": "02",
+      "nameFr": "Beni Rached",
+      "nameAr": "بني راشد"
+    },
+    {
+      "code": "02014",
+      "wilayaCode": "02",
+      "nameFr": "Talassa",
+      "nameAr": "تلعصة"
+    },
+    {
+      "code": "02015",
+      "wilayaCode": "02",
+      "nameFr": "Herenfa",
+      "nameAr": "الهرنفة"
+    },
+    {
+      "code": "02016",
+      "wilayaCode": "02",
+      "nameFr": "Oued Goussine",
+      "nameAr": "واد ڨوسين"
+    },
+    {
+      "code": "02017",
+      "wilayaCode": "02",
+      "nameFr": "Dahra",
+      "nameAr": "الظهرة"
+    },
+    {
+      "code": "02018",
+      "wilayaCode": "02",
+      "nameFr": "Ouled Abbes",
+      "nameAr": "أولاد عباس"
+    },
+    {
+      "code": "02019",
+      "wilayaCode": "02",
+      "nameFr": "Sendjas",
+      "nameAr": "سنجاس"
+    },
+    {
+      "code": "02020",
+      "wilayaCode": "02",
+      "nameFr": "Zeboudja",
+      "nameAr": "الزبوجة"
+    },
+    {
+      "code": "02021",
+      "wilayaCode": "02",
+      "nameFr": "Oued Sly",
+      "nameAr": "واد سلي"
+    },
+    {
+      "code": "02022",
+      "wilayaCode": "02",
+      "nameFr": "Abou El Hassen",
+      "nameAr": "أبو الحسن"
+    },
+    {
+      "code": "02023",
+      "wilayaCode": "02",
+      "nameFr": "El Marsa",
+      "nameAr": "المرصى"
+    },
+    {
+      "code": "02024",
+      "wilayaCode": "02",
+      "nameFr": "Chettia",
+      "nameAr": "الشطية"
+    },
+    {
+      "code": "02025",
+      "wilayaCode": "02",
+      "nameFr": "Sidi Abderrahmane",
+      "nameAr": "سيدي عبد الرحمان"
+    },
+    {
+      "code": "02026",
+      "wilayaCode": "02",
+      "nameFr": "Moussadek",
+      "nameAr": "مصدق"
+    },
+    {
+      "code": "02027",
+      "wilayaCode": "02",
+      "nameFr": "El Hadjadj",
+      "nameAr": "الحجاج"
+    },
+    {
+      "code": "02028",
+      "wilayaCode": "02",
+      "nameFr": "Labiod Medjadja",
+      "nameAr": "الأبيض مجاجة"
+    },
+    {
+      "code": "02029",
+      "wilayaCode": "02",
+      "nameFr": "Oued Fodda",
+      "nameAr": "واد الفضة"
+    },
+    {
+      "code": "02030",
+      "wilayaCode": "02",
+      "nameFr": "Ouled Ben Abdelkader",
+      "nameAr": "أولاد بن عبد القادر"
+    },
+    {
+      "code": "02031",
+      "wilayaCode": "02",
+      "nameFr": "Bouzghaia",
+      "nameAr": "بوزغاية"
+    },
+    {
+      "code": "02032",
+      "wilayaCode": "02",
+      "nameFr": "Ain Merane",
+      "nameAr": "عين مران"
+    },
+    {
+      "code": "02033",
+      "wilayaCode": "02",
+      "nameFr": "Oum Drou",
+      "nameAr": "أم الذروع"
+    },
+    {
+      "code": "02034",
+      "wilayaCode": "02",
+      "nameFr": "Breira",
+      "nameAr": "بريرة"
+    },
+    {
+      "code": "02035",
+      "wilayaCode": "02",
+      "nameFr": "Beni Bouateb",
+      "nameAr": "بني بوعتاب"
+    },
+    {
+      "code": "03001",
+      "wilayaCode": "03",
+      "nameFr": "Laghouat",
+      "nameAr": "الأغواط"
+    },
+    {
+      "code": "03002",
+      "wilayaCode": "03",
+      "nameFr": "Ksar El Hirane",
+      "nameAr": "قصر الحيران"
+    },
+    {
+      "code": "03003",
+      "wilayaCode": "03",
+      "nameFr": "Benacer Ben Chohra",
+      "nameAr": "بن ناصر بن شهرة"
+    },
+    {
+      "code": "03004",
+      "wilayaCode": "03",
+      "nameFr": "Sidi Makhlouf",
+      "nameAr": "سيدي مخلوف"
+    },
+    {
+      "code": "03005",
+      "wilayaCode": "03",
+      "nameFr": "Hassi Delaa",
+      "nameAr": "حاسي دلاعة"
+    },
+    {
+      "code": "03006",
+      "wilayaCode": "03",
+      "nameFr": "Hassi R'Mel",
+      "nameAr": "حاسي الرمل"
+    },
+    {
+      "code": "03007",
+      "wilayaCode": "03",
+      "nameFr": "Ain Mahdi",
+      "nameAr": "عــيــن مـــاضــي"
+    },
+    {
+      "code": "03008",
+      "wilayaCode": "03",
+      "nameFr": "Tadjmout",
+      "nameAr": "تاجموت"
+    },
+    {
+      "code": "03009",
+      "wilayaCode": "03",
+      "nameFr": "El Kheneg",
+      "nameAr": "الخنق"
+    },
+    {
+      "code": "03010",
+      "wilayaCode": "03",
+      "nameFr": "Gueltat Sidi Saad",
+      "nameAr": "قلتة سيدي سعد"
+    },
+    {
+      "code": "03011",
+      "wilayaCode": "03",
+      "nameFr": "Ain Sidi Ali",
+      "nameAr": "عين سيدي علي"
+    },
+    {
+      "code": "03012",
+      "wilayaCode": "03",
+      "nameFr": "Beidha",
+      "nameAr": "بيضاء"
+    },
+    {
+      "code": "03013",
+      "wilayaCode": "03",
+      "nameFr": "Brida",
+      "nameAr": "بريدة"
+    },
+    {
+      "code": "03014",
+      "wilayaCode": "03",
+      "nameFr": "El Ghicha",
+      "nameAr": "الغيشة"
+    },
+    {
+      "code": "03015",
+      "wilayaCode": "03",
+      "nameFr": "Hadj Mechri",
+      "nameAr": "الحاج المشري"
+    },
+    {
+      "code": "03016",
+      "wilayaCode": "03",
+      "nameFr": "Sebgag",
+      "nameAr": "سبقاق"
+    },
+    {
+      "code": "03017",
+      "wilayaCode": "03",
+      "nameFr": "Taouiala",
+      "nameAr": "تاويالة"
+    },
+    {
+      "code": "03018",
+      "wilayaCode": "03",
+      "nameFr": "Tadjrouna",
+      "nameAr": "تاجرونة"
+    },
+    {
+      "code": "03019",
+      "wilayaCode": "03",
+      "nameFr": "Aflou",
+      "nameAr": "أفلو"
+    },
+    {
+      "code": "03020",
+      "wilayaCode": "03",
+      "nameFr": "El Assafia",
+      "nameAr": "العسافية"
+    },
+    {
+      "code": "03021",
+      "wilayaCode": "03",
+      "nameFr": "Oued Morra",
+      "nameAr": "وادي مرة"
+    },
+    {
+      "code": "03022",
+      "wilayaCode": "03",
+      "nameFr": "Oued M'Zi",
+      "nameAr": "وادي مزي"
+    },
+    {
+      "code": "03023",
+      "wilayaCode": "03",
+      "nameFr": "El Haouaita",
+      "nameAr": "الهوارية"
+    },
+    {
+      "code": "03024",
+      "wilayaCode": "03",
+      "nameFr": "Sidi Bouzid",
+      "nameAr": "سيدي بوزيد"
+    },
+    {
+      "code": "04001",
+      "wilayaCode": "04",
+      "nameFr": "Oum El Bouaghi",
+      "nameAr": "أم البواقي"
+    },
+    {
+      "code": "04002",
+      "wilayaCode": "04",
+      "nameFr": "Ain Beida",
+      "nameAr": "عين البيضاء"
+    },
+    {
+      "code": "04003",
+      "wilayaCode": "04",
+      "nameFr": "Ain M'lila",
+      "nameAr": "عين مليلة"
+    },
+    {
+      "code": "04004",
+      "wilayaCode": "04",
+      "nameFr": "Behir Chergui",
+      "nameAr": "بحير الشرڨي"
+    },
+    {
+      "code": "04005",
+      "wilayaCode": "04",
+      "nameFr": "El Amiria",
+      "nameAr": "العامرية"
+    },
+    {
+      "code": "04006",
+      "wilayaCode": "04",
+      "nameFr": "Sigus",
+      "nameAr": "سيقوس"
+    },
+    {
+      "code": "04007",
+      "wilayaCode": "04",
+      "nameFr": "El Belala",
+      "nameAr": "البلالة"
+    },
+    {
+      "code": "04008",
+      "wilayaCode": "04",
+      "nameFr": "Ain Babouche",
+      "nameAr": "عين بابوش"
+    },
+    {
+      "code": "04009",
+      "wilayaCode": "04",
+      "nameFr": "Berriche",
+      "nameAr": "بريش"
+    },
+    {
+      "code": "04010",
+      "wilayaCode": "04",
+      "nameFr": "Ouled Hamla",
+      "nameAr": "أولاد حملة"
+    },
+    {
+      "code": "04011",
+      "wilayaCode": "04",
+      "nameFr": "Dhala",
+      "nameAr": "الضلعة"
+    },
+    {
+      "code": "04012",
+      "wilayaCode": "04",
+      "nameFr": "Ain Kercha",
+      "nameAr": "عين كرشة"
+    },
+    {
+      "code": "04013",
+      "wilayaCode": "04",
+      "nameFr": "Hanchir Toumghani",
+      "nameAr": "هنشير تومغني"
+    },
+    {
+      "code": "04014",
+      "wilayaCode": "04",
+      "nameFr": "El Djazia",
+      "nameAr": "الجازيـــــــة"
+    },
+    {
+      "code": "04015",
+      "wilayaCode": "04",
+      "nameFr": "Ain Diss",
+      "nameAr": "عين الديس"
+    },
+    {
+      "code": "04016",
+      "wilayaCode": "04",
+      "nameFr": "Fkirina",
+      "nameAr": "فكرينة"
+    },
+    {
+      "code": "04017",
+      "wilayaCode": "04",
+      "nameFr": "Souk Naamane",
+      "nameAr": "سوق نعمان"
+    },
+    {
+      "code": "04018",
+      "wilayaCode": "04",
+      "nameFr": "Zorg",
+      "nameAr": "الزرڨ"
+    },
+    {
+      "code": "04019",
+      "wilayaCode": "04",
+      "nameFr": "El Fedjoudj Boughrara Saoudi",
+      "nameAr": "الفجوج بوغرارة سعودى"
+    },
+    {
+      "code": "04020",
+      "wilayaCode": "04",
+      "nameFr": "Ouled Zouai",
+      "nameAr": "أولاد زواي"
+    },
+    {
+      "code": "04021",
+      "wilayaCode": "04",
+      "nameFr": "Bir Chouhada",
+      "nameAr": "بئر الشهداء"
+    },
+    {
+      "code": "04022",
+      "wilayaCode": "04",
+      "nameFr": "Ksar Sbahi",
+      "nameAr": "قصر صباحي"
+    },
+    {
+      "code": "04023",
+      "wilayaCode": "04",
+      "nameFr": "Oued Nini",
+      "nameAr": "وادي نيني"
+    },
+    {
+      "code": "04024",
+      "wilayaCode": "04",
+      "nameFr": "Meskiana",
+      "nameAr": "مسكيانة"
+    },
+    {
+      "code": "04025",
+      "wilayaCode": "04",
+      "nameFr": "Ain Fekroune",
+      "nameAr": "عين فكرون"
+    },
+    {
+      "code": "04026",
+      "wilayaCode": "04",
+      "nameFr": "Rahia",
+      "nameAr": "الراحية"
+    },
+    {
+      "code": "04027",
+      "wilayaCode": "04",
+      "nameFr": "Ain Zitoun",
+      "nameAr": "عين الزيتون"
+    },
+    {
+      "code": "04028",
+      "wilayaCode": "04",
+      "nameFr": "Ouled Gacem",
+      "nameAr": "أولاد ڨاسم"
+    },
+    {
+      "code": "04029",
+      "wilayaCode": "04",
+      "nameFr": "El Harmilia",
+      "nameAr": "الحرملية"
+    },
+    {
+      "code": "05001",
+      "wilayaCode": "05",
+      "nameFr": "Batna",
+      "nameAr": "باتنة"
+    },
+    {
+      "code": "05002",
+      "wilayaCode": "05",
+      "nameFr": "Ghassira",
+      "nameAr": "غسيرة"
+    },
+    {
+      "code": "05003",
+      "wilayaCode": "05",
+      "nameFr": "Maafa",
+      "nameAr": "معافة"
+    },
+    {
+      "code": "05004",
+      "wilayaCode": "05",
+      "nameFr": "Merouana",
+      "nameAr": "مروانة"
+    },
+    {
+      "code": "05005",
+      "wilayaCode": "05",
+      "nameFr": "Seriana",
+      "nameAr": "سريانة"
+    },
+    {
+      "code": "05006",
+      "wilayaCode": "05",
+      "nameFr": "Menaa",
+      "nameAr": "منعة"
+    },
+    {
+      "code": "05007",
+      "wilayaCode": "05",
+      "nameFr": "El Madher",
+      "nameAr": "المعذر"
+    },
+    {
+      "code": "05008",
+      "wilayaCode": "05",
+      "nameFr": "Tazoult",
+      "nameAr": "تازولت"
+    },
+    {
+      "code": "05009",
+      "wilayaCode": "05",
+      "nameFr": "Ngaous",
+      "nameAr": "نڨاوس"
+    },
+    {
+      "code": "05010",
+      "wilayaCode": "05",
+      "nameFr": "Guigba",
+      "nameAr": "قيقبة"
+    },
+    {
+      "code": "05011",
+      "wilayaCode": "05",
+      "nameFr": "Inoughissen",
+      "nameAr": "إينوغيسن"
+    },
+    {
+      "code": "05012",
+      "wilayaCode": "05",
+      "nameFr": "Ouyoun El Assafir",
+      "nameAr": "عيون العصافير"
+    },
+    {
+      "code": "05013",
+      "wilayaCode": "05",
+      "nameFr": "Djerma",
+      "nameAr": "جرمة"
+    },
+    {
+      "code": "05014",
+      "wilayaCode": "05",
+      "nameFr": "Bitam",
+      "nameAr": "بيطام"
+    },
+    {
+      "code": "05015",
+      "wilayaCode": "05",
+      "nameFr": "Metkaouak",
+      "nameAr": "عزيل عبد القادر"
+    },
+    {
+      "code": "05016",
+      "wilayaCode": "05",
+      "nameFr": "Arris",
+      "nameAr": "اريس"
+    },
+    {
+      "code": "05017",
+      "wilayaCode": "05",
+      "nameFr": "Kimmel",
+      "nameAr": "كيمل"
+    },
+    {
+      "code": "05018",
+      "wilayaCode": "05",
+      "nameFr": "Tilatou",
+      "nameAr": "تيلاطو"
+    },
+    {
+      "code": "05019",
+      "wilayaCode": "05",
+      "nameFr": "Ain Djasser",
+      "nameAr": "عين جاسر"
+    },
+    {
+      "code": "05020",
+      "wilayaCode": "05",
+      "nameFr": "Ouled Selam",
+      "nameAr": "أولاد سلام"
+    },
+    {
+      "code": "05021",
+      "wilayaCode": "05",
+      "nameFr": "Tigherghar",
+      "nameAr": "تيغرغار"
+    },
+    {
+      "code": "05022",
+      "wilayaCode": "05",
+      "nameFr": "Ain Yagout",
+      "nameAr": "عين ياقوت"
+    },
+    {
+      "code": "05023",
+      "wilayaCode": "05",
+      "nameFr": "Fesdis",
+      "nameAr": "فسديس"
+    },
+    {
+      "code": "05024",
+      "wilayaCode": "05",
+      "nameFr": "Sefiane",
+      "nameAr": "سفيان"
+    },
+    {
+      "code": "05025",
+      "wilayaCode": "05",
+      "nameFr": "Rahbat",
+      "nameAr": "الرحبات"
+    },
+    {
+      "code": "05026",
+      "wilayaCode": "05",
+      "nameFr": "Tighanimine",
+      "nameAr": "تيغانمين"
+    },
+    {
+      "code": "05027",
+      "wilayaCode": "05",
+      "nameFr": "Lemsane",
+      "nameAr": "لمسان"
+    },
+    {
+      "code": "05028",
+      "wilayaCode": "05",
+      "nameFr": "Ksar Belezma",
+      "nameAr": "قصر بلازمة"
+    },
+    {
+      "code": "05029",
+      "wilayaCode": "05",
+      "nameFr": "Seggana",
+      "nameAr": "سقانة"
+    },
+    {
+      "code": "05030",
+      "wilayaCode": "05",
+      "nameFr": "Ichmoul",
+      "nameAr": "ايشمول"
+    },
+    {
+      "code": "05031",
+      "wilayaCode": "05",
+      "nameFr": "Foum Toub",
+      "nameAr": "فم الطوب"
+    },
+    {
+      "code": "05032",
+      "wilayaCode": "05",
+      "nameFr": "Beni Foudhala El Hakania",
+      "nameAr": "بنى فضالة الحقانية"
+    },
+    {
+      "code": "05033",
+      "wilayaCode": "05",
+      "nameFr": "Oued El Ma",
+      "nameAr": "واد الماء"
+    },
+    {
+      "code": "05034",
+      "wilayaCode": "05",
+      "nameFr": "Talkhamt",
+      "nameAr": "تالخمت"
+    },
+    {
+      "code": "05035",
+      "wilayaCode": "05",
+      "nameFr": "Bouzina",
+      "nameAr": "بوزينة"
+    },
+    {
+      "code": "05036",
+      "wilayaCode": "05",
+      "nameFr": "Chemora",
+      "nameAr": "الشمرة"
+    },
+    {
+      "code": "05037",
+      "wilayaCode": "05",
+      "nameFr": "Oued Chaaba",
+      "nameAr": "واد الشعبة"
+    },
+    {
+      "code": "05038",
+      "wilayaCode": "05",
+      "nameFr": "Taxlent",
+      "nameAr": "تاكسلانت"
+    },
+    {
+      "code": "05039",
+      "wilayaCode": "05",
+      "nameFr": "Gosbat",
+      "nameAr": "القصبات"
+    },
+    {
+      "code": "05040",
+      "wilayaCode": "05",
+      "nameFr": "Ouled Aouf",
+      "nameAr": "أولاد عوف"
+    },
+    {
+      "code": "05041",
+      "wilayaCode": "05",
+      "nameFr": "Boumagueur",
+      "nameAr": "بــومقر"
+    },
+    {
+      "code": "05042",
+      "wilayaCode": "05",
+      "nameFr": "Barika",
+      "nameAr": "بريكة"
+    },
+    {
+      "code": "05043",
+      "wilayaCode": "05",
+      "nameFr": "Djezzar",
+      "nameAr": "الجزار"
+    },
+    {
+      "code": "05044",
+      "wilayaCode": "05",
+      "nameFr": "Tkout",
+      "nameAr": "تكوت"
+    },
+    {
+      "code": "05045",
+      "wilayaCode": "05",
+      "nameFr": "Ain Touta",
+      "nameAr": "عين التوتة"
+    },
+    {
+      "code": "05046",
+      "wilayaCode": "05",
+      "nameFr": "Hidoussa",
+      "nameAr": "حيدوسة"
+    },
+    {
+      "code": "05047",
+      "wilayaCode": "05",
+      "nameFr": "Teniet El Abed",
+      "nameAr": "نية العابد"
+    },
+    {
+      "code": "05048",
+      "wilayaCode": "05",
+      "nameFr": "Oued Taga",
+      "nameAr": "وادي الطاقة"
+    },
+    {
+      "code": "05049",
+      "wilayaCode": "05",
+      "nameFr": "Ouled Fadel",
+      "nameAr": "أولاد فاضل"
+    },
+    {
+      "code": "05050",
+      "wilayaCode": "05",
+      "nameFr": "Timgad",
+      "nameAr": "تيمقاد"
+    },
+    {
+      "code": "05051",
+      "wilayaCode": "05",
+      "nameFr": "Ras El Aioun",
+      "nameAr": "رأس العيون"
+    },
+    {
+      "code": "05052",
+      "wilayaCode": "05",
+      "nameFr": "Chir",
+      "nameAr": "شير"
+    },
+    {
+      "code": "05053",
+      "wilayaCode": "05",
+      "nameFr": "Ouled Si Slimane",
+      "nameAr": "أولاد سي سليمان"
+    },
+    {
+      "code": "05054",
+      "wilayaCode": "05",
+      "nameFr": "Zanat El Beida",
+      "nameAr": "زانة البيضاء"
+    },
+    {
+      "code": "05055",
+      "wilayaCode": "05",
+      "nameFr": "M'doukel",
+      "nameAr": "أمدوكال"
+    },
+    {
+      "code": "05056",
+      "wilayaCode": "05",
+      "nameFr": "Ouled Ammar",
+      "nameAr": "أولاد عمار"
+    },
+    {
+      "code": "05057",
+      "wilayaCode": "05",
+      "nameFr": "El Hassi",
+      "nameAr": "الحاسي"
+    },
+    {
+      "code": "05058",
+      "wilayaCode": "05",
+      "nameFr": "Lazrou",
+      "nameAr": "لازرو"
+    },
+    {
+      "code": "05059",
+      "wilayaCode": "05",
+      "nameFr": "Boumia",
+      "nameAr": "بومية"
+    },
+    {
+      "code": "05060",
+      "wilayaCode": "05",
+      "nameFr": "Boulhilat",
+      "nameAr": "بولهيلات"
+    },
+    {
+      "code": "05061",
+      "wilayaCode": "05",
+      "nameFr": "Larbaa",
+      "nameAr": "الاربعاء"
+    },
+    {
+      "code": "06001",
+      "wilayaCode": "06",
+      "nameFr": "Bejaia",
+      "nameAr": "بجاية"
+    },
+    {
+      "code": "06002",
+      "wilayaCode": "06",
+      "nameFr": "Amizour",
+      "nameAr": "اميزور"
+    },
+    {
+      "code": "06003",
+      "wilayaCode": "06",
+      "nameFr": "Ferraoun",
+      "nameAr": "فرعون"
+    },
+    {
+      "code": "06004",
+      "wilayaCode": "06",
+      "nameFr": "Taourirt Ighil",
+      "nameAr": "تاوريرت اغيل"
+    },
+    {
+      "code": "06005",
+      "wilayaCode": "06",
+      "nameFr": "Chelata",
+      "nameAr": "شلاطة"
+    },
+    {
+      "code": "06006",
+      "wilayaCode": "06",
+      "nameFr": "Tamokra",
+      "nameAr": "تامقرة"
+    },
+    {
+      "code": "06007",
+      "wilayaCode": "06",
+      "nameFr": "Timzrit",
+      "nameAr": "تيمزريت"
+    },
+    {
+      "code": "06008",
+      "wilayaCode": "06",
+      "nameFr": "Souk El Thenine",
+      "nameAr": "ﺳﻮق اﻻﺛﻨﻴﻦ"
+    },
+    {
+      "code": "06009",
+      "wilayaCode": "06",
+      "nameFr": "M'cisna",
+      "nameAr": "مسيسنة"
+    },
+    {
+      "code": "06010",
+      "wilayaCode": "06",
+      "nameFr": "Thinabdher",
+      "nameAr": "تينبذار"
+    },
+    {
+      "code": "06011",
+      "wilayaCode": "06",
+      "nameFr": "Tichi",
+      "nameAr": "تيشي"
+    },
+    {
+      "code": "06012",
+      "wilayaCode": "06",
+      "nameFr": "Semaoun",
+      "nameAr": "سمعون"
+    },
+    {
+      "code": "06013",
+      "wilayaCode": "06",
+      "nameFr": "Kendira",
+      "nameAr": "كنديرة"
+    },
+    {
+      "code": "06014",
+      "wilayaCode": "06",
+      "nameFr": "Tifra",
+      "nameAr": "تيفرة"
+    },
+    {
+      "code": "06015",
+      "wilayaCode": "06",
+      "nameFr": "Ighram",
+      "nameAr": "إغرم"
+    },
+    {
+      "code": "06016",
+      "wilayaCode": "06",
+      "nameFr": "Amalou",
+      "nameAr": "امالو"
+    },
+    {
+      "code": "06017",
+      "wilayaCode": "06",
+      "nameFr": "Ighil Ali",
+      "nameAr": "إغيل على"
+    },
+    {
+      "code": "06018",
+      "wilayaCode": "06",
+      "nameFr": "Ifelain Ilmathen",
+      "nameAr": "افناين الماثن"
+    },
+    {
+      "code": "06019",
+      "wilayaCode": "06",
+      "nameFr": "Toudja",
+      "nameAr": "توجة"
+    },
+    {
+      "code": "06020",
+      "wilayaCode": "06",
+      "nameFr": "Darguina",
+      "nameAr": "درقينة"
+    },
+    {
+      "code": "06021",
+      "wilayaCode": "06",
+      "nameFr": "Sidi Ayad",
+      "nameAr": "سيدي عياد"
+    },
+    {
+      "code": "06022",
+      "wilayaCode": "06",
+      "nameFr": "Aokas",
+      "nameAr": "أوقاس"
+    },
+    {
+      "code": "06023",
+      "wilayaCode": "06",
+      "nameFr": "Ait Djellil",
+      "nameAr": "آيث جليل"
+    },
+    {
+      "code": "06024",
+      "wilayaCode": "06",
+      "nameFr": "Adekar",
+      "nameAr": "آدكار"
+    },
+    {
+      "code": "06025",
+      "wilayaCode": "06",
+      "nameFr": "Akbou",
+      "nameAr": "أقبو"
+    },
+    {
+      "code": "06026",
+      "wilayaCode": "06",
+      "nameFr": "Seddouk",
+      "nameAr": "صدوق"
+    },
+    {
+      "code": "06027",
+      "wilayaCode": "06",
+      "nameFr": "Tazmalt",
+      "nameAr": "تازمالت"
+    },
+    {
+      "code": "06028",
+      "wilayaCode": "06",
+      "nameFr": "Ait R'zine",
+      "nameAr": "آيت أرزين"
+    },
+    {
+      "code": "06029",
+      "wilayaCode": "06",
+      "nameFr": "Chemini",
+      "nameAr": "شميني"
+    },
+    {
+      "code": "06030",
+      "wilayaCode": "06",
+      "nameFr": "Souk Oufella",
+      "nameAr": "سوق أوفلة"
+    },
+    {
+      "code": "06031",
+      "wilayaCode": "06",
+      "nameFr": "Taskriout",
+      "nameAr": "تاسقريوت"
+    },
+    {
+      "code": "06032",
+      "wilayaCode": "06",
+      "nameFr": "Tibane",
+      "nameAr": "طيبان"
+    },
+    {
+      "code": "06033",
+      "wilayaCode": "06",
+      "nameFr": "Tala Hamza",
+      "nameAr": "ثالة حمزة"
+    },
+    {
+      "code": "06034",
+      "wilayaCode": "06",
+      "nameFr": "Barbacha",
+      "nameAr": "برباشة"
+    },
+    {
+      "code": "06035",
+      "wilayaCode": "06",
+      "nameFr": "Beni Ksila",
+      "nameAr": "بنى كسيلة"
+    },
+    {
+      "code": "06036",
+      "wilayaCode": "06",
+      "nameFr": "Ouzallaguen",
+      "nameAr": "أوزلاقن"
+    },
+    {
+      "code": "06037",
+      "wilayaCode": "06",
+      "nameFr": "Bouhamza",
+      "nameAr": "بوحمزة"
+    },
+    {
+      "code": "06038",
+      "wilayaCode": "06",
+      "nameFr": "Beni Melikeche",
+      "nameAr": "بنى مليكش"
+    },
+    {
+      "code": "06039",
+      "wilayaCode": "06",
+      "nameFr": "Sidi Aich",
+      "nameAr": "سيدي عيش"
+    },
+    {
+      "code": "06040",
+      "wilayaCode": "06",
+      "nameFr": "El Kseur",
+      "nameAr": "القصر"
+    },
+    {
+      "code": "06041",
+      "wilayaCode": "06",
+      "nameFr": "Melbou",
+      "nameAr": "ملبو"
+    },
+    {
+      "code": "06042",
+      "wilayaCode": "06",
+      "nameFr": "Akfadou",
+      "nameAr": "اكفادو"
+    },
+    {
+      "code": "06043",
+      "wilayaCode": "06",
+      "nameFr": "Leflaye",
+      "nameAr": "لفلاى"
+    },
+    {
+      "code": "06044",
+      "wilayaCode": "06",
+      "nameFr": "Kherrata",
+      "nameAr": "خراطة"
+    },
+    {
+      "code": "06045",
+      "wilayaCode": "06",
+      "nameFr": "Draa Kaid",
+      "nameAr": "ذراع القايد"
+    },
+    {
+      "code": "06046",
+      "wilayaCode": "06",
+      "nameFr": "Tamridjet",
+      "nameAr": "تامريجت"
+    },
+    {
+      "code": "06047",
+      "wilayaCode": "06",
+      "nameFr": "Ait Smail",
+      "nameAr": "آيت سماعيل"
+    },
+    {
+      "code": "06048",
+      "wilayaCode": "06",
+      "nameFr": "Boukhelifa",
+      "nameAr": "بوخليفة"
+    },
+    {
+      "code": "06049",
+      "wilayaCode": "06",
+      "nameFr": "Tizi N'berber",
+      "nameAr": "تيزى نبربر"
+    },
+    {
+      "code": "06050",
+      "wilayaCode": "06",
+      "nameFr": "Beni Maouch",
+      "nameAr": "بني معوش"
+    },
+    {
+      "code": "06051",
+      "wilayaCode": "06",
+      "nameFr": "Oued Ghir",
+      "nameAr": "وادي غير"
+    },
+    {
+      "code": "06052",
+      "wilayaCode": "06",
+      "nameFr": "Boudjellil",
+      "nameAr": "بوجليل"
+    },
+    {
+      "code": "07001",
+      "wilayaCode": "07",
+      "nameFr": "Biskra",
+      "nameAr": "بسكرة"
+    },
+    {
+      "code": "07002",
+      "wilayaCode": "07",
+      "nameFr": "Oumache",
+      "nameAr": "أوماش"
+    },
+    {
+      "code": "07003",
+      "wilayaCode": "07",
+      "nameFr": "Branis",
+      "nameAr": "البرانس"
+    },
+    {
+      "code": "07004",
+      "wilayaCode": "07",
+      "nameFr": "Chetma",
+      "nameAr": "شتمة"
+    },
+    {
+      "code": "07005",
+      "wilayaCode": "07",
+      "nameFr": "Ouled Djellal",
+      "nameAr": "أولاد جلال"
+    },
+    {
+      "code": "07006",
+      "wilayaCode": "07",
+      "nameFr": "Ras El Miaad",
+      "nameAr": "راس الميعاد"
+    },
+    {
+      "code": "07007",
+      "wilayaCode": "07",
+      "nameFr": "Besbes",
+      "nameAr": "البسباس"
+    },
+    {
+      "code": "07008",
+      "wilayaCode": "07",
+      "nameFr": "Sidi Khaled",
+      "nameAr": "سيدي خالد"
+    },
+    {
+      "code": "07009",
+      "wilayaCode": "07",
+      "nameFr": "Doucen",
+      "nameAr": "الدوسن"
+    },
+    {
+      "code": "07010",
+      "wilayaCode": "07",
+      "nameFr": "Ech Chaiba",
+      "nameAr": "أولاد رحمة"
+    },
+    {
+      "code": "07011",
+      "wilayaCode": "07",
+      "nameFr": "Sidi Okba",
+      "nameAr": "سيدي عقبة"
+    },
+    {
+      "code": "07012",
+      "wilayaCode": "07",
+      "nameFr": "Mchouneche",
+      "nameAr": "مشونش"
+    },
+    {
+      "code": "07013",
+      "wilayaCode": "07",
+      "nameFr": "El Haouch",
+      "nameAr": "الحوش"
+    },
+    {
+      "code": "07014",
+      "wilayaCode": "07",
+      "nameFr": "Ain Naga",
+      "nameAr": "عين الناقة"
+    },
+    {
+      "code": "07015",
+      "wilayaCode": "07",
+      "nameFr": "Zeribet El Oued",
+      "nameAr": "زريبة الوادي"
+    },
+    {
+      "code": "07016",
+      "wilayaCode": "07",
+      "nameFr": "El Feidh",
+      "nameAr": "الفيض"
+    },
+    {
+      "code": "07017",
+      "wilayaCode": "07",
+      "nameFr": "El Kantara",
+      "nameAr": "القنطرة"
+    },
+    {
+      "code": "07018",
+      "wilayaCode": "07",
+      "nameFr": "Ain Zaatout",
+      "nameAr": "عين زعطوط"
+    },
+    {
+      "code": "07019",
+      "wilayaCode": "07",
+      "nameFr": "El Outaya",
+      "nameAr": "لوطاية"
+    },
+    {
+      "code": "07020",
+      "wilayaCode": "07",
+      "nameFr": "Djemorah",
+      "nameAr": "جمورة"
+    },
+    {
+      "code": "07021",
+      "wilayaCode": "07",
+      "nameFr": "Tolga",
+      "nameAr": "طولقة"
+    },
+    {
+      "code": "07022",
+      "wilayaCode": "07",
+      "nameFr": "Lioua",
+      "nameAr": "لواء"
+    },
+    {
+      "code": "07023",
+      "wilayaCode": "07",
+      "nameFr": "Lichana",
+      "nameAr": "لشانة"
+    },
+    {
+      "code": "07024",
+      "wilayaCode": "07",
+      "nameFr": "Ourlal",
+      "nameAr": "أورلال"
+    },
+    {
+      "code": "07025",
+      "wilayaCode": "07",
+      "nameFr": "M'lili",
+      "nameAr": "مليلي"
+    },
+    {
+      "code": "07026",
+      "wilayaCode": "07",
+      "nameFr": "Foughala",
+      "nameAr": "فوغالة"
+    },
+    {
+      "code": "07027",
+      "wilayaCode": "07",
+      "nameFr": "Bordj Ben Azzouz",
+      "nameAr": "برج بن عزوز"
+    },
+    {
+      "code": "07028",
+      "wilayaCode": "07",
+      "nameFr": "M'ziraa",
+      "nameAr": "مزيرعة"
+    },
+    {
+      "code": "07029",
+      "wilayaCode": "07",
+      "nameFr": "Bouchagroun",
+      "nameAr": "بوشقرون"
+    },
+    {
+      "code": "07030",
+      "wilayaCode": "07",
+      "nameFr": "Mekhadma",
+      "nameAr": "مخادمة"
+    },
+    {
+      "code": "07031",
+      "wilayaCode": "07",
+      "nameFr": "El Ghrous",
+      "nameAr": "الغروس"
+    },
+    {
+      "code": "07032",
+      "wilayaCode": "07",
+      "nameFr": "El Hadjab",
+      "nameAr": "الحاجب"
+    },
+    {
+      "code": "07033",
+      "wilayaCode": "07",
+      "nameFr": "Khanguet Sidinadji",
+      "nameAr": "خنڨة سيدي ناجي"
+    },
+    {
+      "code": "08001",
+      "wilayaCode": "08",
+      "nameFr": "Béchar",
+      "nameAr": "بشار"
+    },
+    {
+      "code": "08002",
+      "wilayaCode": "08",
+      "nameFr": "Erg Ferradj",
+      "nameAr": "عرق فراج"
+    },
+    {
+      "code": "08003",
+      "wilayaCode": "08",
+      "nameFr": "Ouled Khoudir",
+      "nameAr": "أولاد خدير"
+    },
+    {
+      "code": "08004",
+      "wilayaCode": "08",
+      "nameFr": "Meridja",
+      "nameAr": "مريجة"
+    },
+    {
+      "code": "08005",
+      "wilayaCode": "08",
+      "nameFr": "Timoudi",
+      "nameAr": "تيمودى"
+    },
+    {
+      "code": "08006",
+      "wilayaCode": "08",
+      "nameFr": "Lahmar",
+      "nameAr": "لحمر"
+    },
+    {
+      "code": "08007",
+      "wilayaCode": "08",
+      "nameFr": "Beni Abbes",
+      "nameAr": "بني عباس"
+    },
+    {
+      "code": "08008",
+      "wilayaCode": "08",
+      "nameFr": "Beni Ikhlef",
+      "nameAr": "بني يخلف"
+    },
+    {
+      "code": "08009",
+      "wilayaCode": "08",
+      "nameFr": "Mechraa Houari Boumedienne",
+      "nameAr": "مشرع ھوارى بومدين"
+    },
+    {
+      "code": "08010",
+      "wilayaCode": "08",
+      "nameFr": "Kenedsa",
+      "nameAr": "القنادسة"
+    },
+    {
+      "code": "08011",
+      "wilayaCode": "08",
+      "nameFr": "Igli",
+      "nameAr": "إقلي"
+    },
+    {
+      "code": "08012",
+      "wilayaCode": "08",
+      "nameFr": "Tabalbala",
+      "nameAr": "تبلبالة"
+    },
+    {
+      "code": "08013",
+      "wilayaCode": "08",
+      "nameFr": "Taghit",
+      "nameAr": "تــــاغـيــث"
+    },
+    {
+      "code": "08014",
+      "wilayaCode": "08",
+      "nameFr": "El Ouata",
+      "nameAr": "الوطى"
+    },
+    {
+      "code": "08015",
+      "wilayaCode": "08",
+      "nameFr": "Boukais",
+      "nameAr": "بوكايس"
+    },
+    {
+      "code": "08016",
+      "wilayaCode": "08",
+      "nameFr": "Mogheul",
+      "nameAr": "موغل"
+    },
+    {
+      "code": "08017",
+      "wilayaCode": "08",
+      "nameFr": "Abadla",
+      "nameAr": "العبادلة"
+    },
+    {
+      "code": "08018",
+      "wilayaCode": "08",
+      "nameFr": "Kerzaz",
+      "nameAr": "كرزاز"
+    },
+    {
+      "code": "08019",
+      "wilayaCode": "08",
+      "nameFr": "Ksabi",
+      "nameAr": "قصابى"
+    },
+    {
+      "code": "08020",
+      "wilayaCode": "08",
+      "nameFr": "Tamtert",
+      "nameAr": "تامترت"
+    },
+    {
+      "code": "08021",
+      "wilayaCode": "08",
+      "nameFr": "Beni Ounif",
+      "nameAr": "بني ونيف"
+    },
+    {
+      "code": "09001",
+      "wilayaCode": "09",
+      "nameFr": "Blida",
+      "nameAr": "البليدة‎"
+    },
+    {
+      "code": "09002",
+      "wilayaCode": "09",
+      "nameFr": "Chebli",
+      "nameAr": "الشبلي"
+    },
+    {
+      "code": "09003",
+      "wilayaCode": "09",
+      "nameFr": "Bouinan",
+      "nameAr": "بوعينان"
+    },
+    {
+      "code": "09004",
+      "wilayaCode": "09",
+      "nameFr": "Oued El Alleug",
+      "nameAr": "واد العلايڨ"
+    },
+    {
+      "code": "09007",
+      "wilayaCode": "09",
+      "nameFr": "Ouled Yaich",
+      "nameAr": "اولاد يعيش"
+    },
+    {
+      "code": "09008",
+      "wilayaCode": "09",
+      "nameFr": "Chrea",
+      "nameAr": "الشريعة"
+    },
+    {
+      "code": "09010",
+      "wilayaCode": "09",
+      "nameFr": "El Affroun",
+      "nameAr": "العفرون"
+    },
+    {
+      "code": "09011",
+      "wilayaCode": "09",
+      "nameFr": "Chiffa",
+      "nameAr": "الشفة"
+    },
+    {
+      "code": "09012",
+      "wilayaCode": "09",
+      "nameFr": "Hammam Melouane",
+      "nameAr": "حمام ملوان"
+    },
+    {
+      "code": "09013",
+      "wilayaCode": "09",
+      "nameFr": "Ben Khlil",
+      "nameAr": "بني خليل"
+    },
+    {
+      "code": "09014",
+      "wilayaCode": "09",
+      "nameFr": "Soumaa",
+      "nameAr": "صومعة"
+    },
+    {
+      "code": "09016",
+      "wilayaCode": "09",
+      "nameFr": "Mouzaia",
+      "nameAr": "موزاية"
+    },
+    {
+      "code": "09017",
+      "wilayaCode": "09",
+      "nameFr": "Souhane",
+      "nameAr": "صوحان"
+    },
+    {
+      "code": "09018",
+      "wilayaCode": "09",
+      "nameFr": "Meftah",
+      "nameAr": "مفتاح"
+    },
+    {
+      "code": "09019",
+      "wilayaCode": "09",
+      "nameFr": "Ouled Selama",
+      "nameAr": "أولاد سلامة"
+    },
+    {
+      "code": "09020",
+      "wilayaCode": "09",
+      "nameFr": "Boufarik",
+      "nameAr": "بوفاريك"
+    },
+    {
+      "code": "09021",
+      "wilayaCode": "09",
+      "nameFr": "Larbaa",
+      "nameAr": "الاربعاء"
+    },
+    {
+      "code": "09022",
+      "wilayaCode": "09",
+      "nameFr": "Oued Djer",
+      "nameAr": "واد جر"
+    },
+    {
+      "code": "09023",
+      "wilayaCode": "09",
+      "nameFr": "Beni Tamou",
+      "nameAr": "بني تامو"
+    },
+    {
+      "code": "09024",
+      "wilayaCode": "09",
+      "nameFr": "Bouarfa",
+      "nameAr": "بوعرفة"
+    },
+    {
+      "code": "09025",
+      "wilayaCode": "09",
+      "nameFr": "Beni Mered",
+      "nameAr": "بني مراد"
+    },
+    {
+      "code": "09026",
+      "wilayaCode": "09",
+      "nameFr": "Bougara",
+      "nameAr": "بوڨرة"
+    },
+    {
+      "code": "09027",
+      "wilayaCode": "09",
+      "nameFr": "Guerrouaou",
+      "nameAr": "ڨرواو"
+    },
+    {
+      "code": "09028",
+      "wilayaCode": "09",
+      "nameFr": "Ain Romana",
+      "nameAr": "عين الرمانة"
+    },
+    {
+      "code": "09029",
+      "wilayaCode": "09",
+      "nameFr": "Djebabra",
+      "nameAr": "جبابرة"
+    },
+    {
+      "code": "10001",
+      "wilayaCode": "10",
+      "nameFr": "Bouira",
+      "nameAr": "البويرة"
+    },
+    {
+      "code": "10002",
+      "wilayaCode": "10",
+      "nameFr": "El Asnam",
+      "nameAr": "الأصنام"
+    },
+    {
+      "code": "10003",
+      "wilayaCode": "10",
+      "nameFr": "Guerrouma",
+      "nameAr": "قرومة"
+    },
+    {
+      "code": "10004",
+      "wilayaCode": "10",
+      "nameFr": "Souk El Khemis",
+      "nameAr": "سوق الخميس"
+    },
+    {
+      "code": "10005",
+      "wilayaCode": "10",
+      "nameFr": "Kadiria",
+      "nameAr": "قادرية"
+    },
+    {
+      "code": "10006",
+      "wilayaCode": "10",
+      "nameFr": "Hanif",
+      "nameAr": "احنيف"
+    },
+    {
+      "code": "10007",
+      "wilayaCode": "10",
+      "nameFr": "Dirah",
+      "nameAr": "ديــرة"
+    },
+    {
+      "code": "10008",
+      "wilayaCode": "10",
+      "nameFr": "Ait Laaziz",
+      "nameAr": "آيت لعزيز"
+    },
+    {
+      "code": "10009",
+      "wilayaCode": "10",
+      "nameFr": "Taghzout",
+      "nameAr": "تاغزوت"
+    },
+    {
+      "code": "10010",
+      "wilayaCode": "10",
+      "nameFr": "Raouraoua",
+      "nameAr": "الروراوة"
+    },
+    {
+      "code": "10011",
+      "wilayaCode": "10",
+      "nameFr": "Mezdour",
+      "nameAr": "مسدور"
+    },
+    {
+      "code": "10012",
+      "wilayaCode": "10",
+      "nameFr": "Haizer",
+      "nameAr": "حيزر"
+    },
+    {
+      "code": "10013",
+      "wilayaCode": "10",
+      "nameFr": "Lakhdaria",
+      "nameAr": "الأخضرية"
+    },
+    {
+      "code": "10014",
+      "wilayaCode": "10",
+      "nameFr": "Maala",
+      "nameAr": "معالة"
+    },
+    {
+      "code": "10015",
+      "wilayaCode": "10",
+      "nameFr": "El Hachimia",
+      "nameAr": "الھاشمية"
+    },
+    {
+      "code": "10016",
+      "wilayaCode": "10",
+      "nameFr": "Aomar",
+      "nameAr": "أعمر"
+    },
+    {
+      "code": "10017",
+      "wilayaCode": "10",
+      "nameFr": "Chorfa",
+      "nameAr": "الشرفاء"
+    },
+    {
+      "code": "10018",
+      "wilayaCode": "10",
+      "nameFr": "Bordj Oukhriss",
+      "nameAr": "برج أوخريص"
+    },
+    {
+      "code": "10019",
+      "wilayaCode": "10",
+      "nameFr": "El Adjiba",
+      "nameAr": "العجيبة"
+    },
+    {
+      "code": "10020",
+      "wilayaCode": "10",
+      "nameFr": "El Hakimia",
+      "nameAr": "الحاكمية"
+    },
+    {
+      "code": "10021",
+      "wilayaCode": "10",
+      "nameFr": "El Khebouzia",
+      "nameAr": "الخبوزية"
+    },
+    {
+      "code": "10022",
+      "wilayaCode": "10",
+      "nameFr": "Ahl El Ksar",
+      "nameAr": "أھل القصر"
+    },
+    {
+      "code": "10023",
+      "wilayaCode": "10",
+      "nameFr": "Bouderbala",
+      "nameAr": "بودربالة"
+    },
+    {
+      "code": "10024",
+      "wilayaCode": "10",
+      "nameFr": "Zbarbar",
+      "nameAr": "زبربر"
+    },
+    {
+      "code": "10025",
+      "wilayaCode": "10",
+      "nameFr": "Ain El Hadjar",
+      "nameAr": "عين الحجر"
+    },
+    {
+      "code": "10026",
+      "wilayaCode": "10",
+      "nameFr": "Djebahia",
+      "nameAr": "الجباحية"
+    },
+    {
+      "code": "10027",
+      "wilayaCode": "10",
+      "nameFr": "Aghbalou",
+      "nameAr": "أغبالو"
+    },
+    {
+      "code": "10028",
+      "wilayaCode": "10",
+      "nameFr": "Taguedit",
+      "nameAr": "تاڨديت"
+    },
+    {
+      "code": "10029",
+      "wilayaCode": "10",
+      "nameFr": "Ain Turk",
+      "nameAr": "عين الترك"
+    },
+    {
+      "code": "10030",
+      "wilayaCode": "10",
+      "nameFr": "Saharidj",
+      "nameAr": "الصهاريج"
+    },
+    {
+      "code": "10031",
+      "wilayaCode": "10",
+      "nameFr": "Dechmia",
+      "nameAr": "الدشمية"
+    },
+    {
+      "code": "10032",
+      "wilayaCode": "10",
+      "nameFr": "Ridane",
+      "nameAr": "ريدان"
+    },
+    {
+      "code": "10033",
+      "wilayaCode": "10",
+      "nameFr": "Bechloul",
+      "nameAr": "بشلول"
+    },
+    {
+      "code": "10034",
+      "wilayaCode": "10",
+      "nameFr": "Boukram",
+      "nameAr": "بوكرام"
+    },
+    {
+      "code": "10035",
+      "wilayaCode": "10",
+      "nameFr": "Ain Bessam",
+      "nameAr": "عين بسام"
+    },
+    {
+      "code": "10036",
+      "wilayaCode": "10",
+      "nameFr": "Bir Ghbalou",
+      "nameAr": "بئر غبالو"
+    },
+    {
+      "code": "10037",
+      "wilayaCode": "10",
+      "nameFr": "Mchedallah",
+      "nameAr": "مشدا الله"
+    },
+    {
+      "code": "10038",
+      "wilayaCode": "10",
+      "nameFr": "Sour El Ghozlane",
+      "nameAr": "سور الغزلان"
+    },
+    {
+      "code": "10039",
+      "wilayaCode": "10",
+      "nameFr": "Maamora",
+      "nameAr": "المعمورة"
+    },
+    {
+      "code": "10040",
+      "wilayaCode": "10",
+      "nameFr": "Ouled Rached",
+      "nameAr": "أولاد راشد"
+    },
+    {
+      "code": "10041",
+      "wilayaCode": "10",
+      "nameFr": "Ain Laloui",
+      "nameAr": "عين العلوي"
+    },
+    {
+      "code": "10042",
+      "wilayaCode": "10",
+      "nameFr": "Hadjera Zerga",
+      "nameAr": "الحجرة الزرقاء"
+    },
+    {
+      "code": "10043",
+      "wilayaCode": "10",
+      "nameFr": "Ath Mansour",
+      "nameAr": "آث منصور"
+    },
+    {
+      "code": "10044",
+      "wilayaCode": "10",
+      "nameFr": "El Mokrani",
+      "nameAr": "المقراني"
+    },
+    {
+      "code": "10045",
+      "wilayaCode": "10",
+      "nameFr": "Oued El Berdi",
+      "nameAr": "وادى البردي"
+    },
+    {
+      "code": "11001",
+      "wilayaCode": "11",
+      "nameFr": "Tamanghasset",
+      "nameAr": "تمنراست"
+    },
+    {
+      "code": "11002",
+      "wilayaCode": "11",
+      "nameFr": "Abalessa",
+      "nameAr": "أبلسة"
+    },
+    {
+      "code": "11003",
+      "wilayaCode": "11",
+      "nameFr": "In Ghar",
+      "nameAr": "عـيـن غــار"
+    },
+    {
+      "code": "11004",
+      "wilayaCode": "11",
+      "nameFr": "In Guezzam",
+      "nameAr": "عين قزام"
+    },
+    {
+      "code": "11005",
+      "wilayaCode": "11",
+      "nameFr": "Idles",
+      "nameAr": "إدلس"
+    },
+    {
+      "code": "11006",
+      "wilayaCode": "11",
+      "nameFr": "Tazouk",
+      "nameAr": "تاظروك"
+    },
+    {
+      "code": "11007",
+      "wilayaCode": "11",
+      "nameFr": "Tinzaouatine",
+      "nameAr": "تين زاوتين"
+    },
+    {
+      "code": "11008",
+      "wilayaCode": "11",
+      "nameFr": "In Salah",
+      "nameAr": "عين صالح"
+    },
+    {
+      "code": "11009",
+      "wilayaCode": "11",
+      "nameFr": "In Amguel",
+      "nameAr": "ان أمقل"
+    },
+    {
+      "code": "11010",
+      "wilayaCode": "11",
+      "nameFr": "Foggaret Ezzaouia",
+      "nameAr": "فقارة الزوى"
+    },
+    {
+      "code": "12001",
+      "wilayaCode": "12",
+      "nameFr": "Tebessa",
+      "nameAr": "تبسة"
+    },
+    {
+      "code": "12002",
+      "wilayaCode": "12",
+      "nameFr": "Bir El Ater",
+      "nameAr": "بئر العاتر"
+    },
+    {
+      "code": "12003",
+      "wilayaCode": "12",
+      "nameFr": "Cheria",
+      "nameAr": "الــشــريــعـة"
+    },
+    {
+      "code": "12004",
+      "wilayaCode": "12",
+      "nameFr": "Stah Guentis",
+      "nameAr": "سطح قنطيس"
+    },
+    {
+      "code": "12005",
+      "wilayaCode": "12",
+      "nameFr": "El Aouinet",
+      "nameAr": "العوينات"
+    },
+    {
+      "code": "12006",
+      "wilayaCode": "12",
+      "nameFr": "Lahouidjbet",
+      "nameAr": "الحويجبات"
+    },
+    {
+      "code": "12007",
+      "wilayaCode": "12",
+      "nameFr": "Safsaf El Ouesra",
+      "nameAr": "صفصاف الوسرة"
+    },
+    {
+      "code": "12008",
+      "wilayaCode": "12",
+      "nameFr": "Hammamet",
+      "nameAr": "الحمامات"
+    },
+    {
+      "code": "12009",
+      "wilayaCode": "12",
+      "nameFr": "Negrine",
+      "nameAr": "نقرين"
+    },
+    {
+      "code": "12010",
+      "wilayaCode": "12",
+      "nameFr": "Bir El Mokadem",
+      "nameAr": "بــئــر مــقـدم"
+    },
+    {
+      "code": "12011",
+      "wilayaCode": "12",
+      "nameFr": "El Kouif",
+      "nameAr": "الكويف"
+    },
+    {
+      "code": "12012",
+      "wilayaCode": "12",
+      "nameFr": "Morsott",
+      "nameAr": "مرسط"
+    },
+    {
+      "code": "12013",
+      "wilayaCode": "12",
+      "nameFr": "El Ogla",
+      "nameAr": "العقلة"
+    },
+    {
+      "code": "12014",
+      "wilayaCode": "12",
+      "nameFr": "Bir Dheb",
+      "nameAr": "بٔير الذھب"
+    },
+    {
+      "code": "12015",
+      "wilayaCode": "12",
+      "nameFr": "El Ogla",
+      "nameAr": "العقلة"
+    },
+    {
+      "code": "12016",
+      "wilayaCode": "12",
+      "nameFr": "Gorriguer",
+      "nameAr": "قوريقر"
+    },
+    {
+      "code": "12017",
+      "wilayaCode": "12",
+      "nameFr": "Bekkaria",
+      "nameAr": "بكارية"
+    },
+    {
+      "code": "12018",
+      "wilayaCode": "12",
+      "nameFr": "Boukhadra",
+      "nameAr": "بوخضرة"
+    },
+    {
+      "code": "12019",
+      "wilayaCode": "12",
+      "nameFr": "Ouenza",
+      "nameAr": "الونزة"
+    },
+    {
+      "code": "12020",
+      "wilayaCode": "12",
+      "nameFr": "El Ma El Biodh",
+      "nameAr": "الماء الأبيض"
+    },
+    {
+      "code": "12021",
+      "wilayaCode": "12",
+      "nameFr": "Oum Ali",
+      "nameAr": "أم على"
+    },
+    {
+      "code": "12022",
+      "wilayaCode": "12",
+      "nameFr": "Tlidjene",
+      "nameAr": "ثليجان"
+    },
+    {
+      "code": "12023",
+      "wilayaCode": "12",
+      "nameFr": "Ain Zerga",
+      "nameAr": "عين الزرقاء"
+    },
+    {
+      "code": "12024",
+      "wilayaCode": "12",
+      "nameFr": "El Meridj",
+      "nameAr": "المريج"
+    },
+    {
+      "code": "12025",
+      "wilayaCode": "12",
+      "nameFr": "Boulhaf Dyr",
+      "nameAr": "بولحاف الدير"
+    },
+    {
+      "code": "12026",
+      "wilayaCode": "12",
+      "nameFr": "Bedjene",
+      "nameAr": "بجن"
+    },
+    {
+      "code": "12027",
+      "wilayaCode": "12",
+      "nameFr": "El Mazeraa",
+      "nameAr": "المزرعة"
+    },
+    {
+      "code": "12028",
+      "wilayaCode": "12",
+      "nameFr": "Ferkane",
+      "nameAr": "فـــــــركـــــان"
+    },
+    {
+      "code": "13001",
+      "wilayaCode": "13",
+      "nameFr": "Tlemcen",
+      "nameAr": "تلمسان"
+    },
+    {
+      "code": "13002",
+      "wilayaCode": "13",
+      "nameFr": "Beni Mester",
+      "nameAr": "بني مستار"
+    },
+    {
+      "code": "13003",
+      "wilayaCode": "13",
+      "nameFr": "Ain Tallout",
+      "nameAr": "عين تالوت"
+    },
+    {
+      "code": "13004",
+      "wilayaCode": "13",
+      "nameFr": "Remchi",
+      "nameAr": "الرمشي"
+    },
+    {
+      "code": "13005",
+      "wilayaCode": "13",
+      "nameFr": "El Fehoul",
+      "nameAr": "الفحول"
+    },
+    {
+      "code": "13006",
+      "wilayaCode": "13",
+      "nameFr": "Sabra",
+      "nameAr": "صبرة"
+    },
+    {
+      "code": "13007",
+      "wilayaCode": "13",
+      "nameFr": "Ghazaouet",
+      "nameAr": "الغزوات"
+    },
+    {
+      "code": "13008",
+      "wilayaCode": "13",
+      "nameFr": "Souani",
+      "nameAr": "السواني"
+    },
+    {
+      "code": "13009",
+      "wilayaCode": "13",
+      "nameFr": "Djebala",
+      "nameAr": "جبالة"
+    },
+    {
+      "code": "13010",
+      "wilayaCode": "13",
+      "nameFr": "El Gor",
+      "nameAr": "الغور"
+    },
+    {
+      "code": "13011",
+      "wilayaCode": "13",
+      "nameFr": "Oued Chouly",
+      "nameAr": "وادى الشولى"
+    },
+    {
+      "code": "13012",
+      "wilayaCode": "13",
+      "nameFr": "Ain Fezza",
+      "nameAr": "عين فزّة"
+    },
+    {
+      "code": "13013",
+      "wilayaCode": "13",
+      "nameFr": "Ouled Mimoun",
+      "nameAr": "أولاد ميمون"
+    },
+    {
+      "code": "13014",
+      "wilayaCode": "13",
+      "nameFr": "Amieur",
+      "nameAr": "عمير"
+    },
+    {
+      "code": "13015",
+      "wilayaCode": "13",
+      "nameFr": "Ain Youcef",
+      "nameAr": "عين يوسف"
+    },
+    {
+      "code": "13016",
+      "wilayaCode": "13",
+      "nameFr": "Zenata",
+      "nameAr": "زناتة"
+    },
+    {
+      "code": "13017",
+      "wilayaCode": "13",
+      "nameFr": "Beni Snous",
+      "nameAr": "بنى سنوس"
+    },
+    {
+      "code": "13018",
+      "wilayaCode": "13",
+      "nameFr": "Bab El Assa",
+      "nameAr": "باب العسة"
+    },
+    {
+      "code": "13019",
+      "wilayaCode": "13",
+      "nameFr": "Dar Yaghmouracene",
+      "nameAr": "دار يغمراسن"
+    },
+    {
+      "code": "13020",
+      "wilayaCode": "13",
+      "nameFr": "Fellaoucene",
+      "nameAr": "فلاوسن"
+    },
+    {
+      "code": "13021",
+      "wilayaCode": "13",
+      "nameFr": "Azails",
+      "nameAr": "العزايل"
+    },
+    {
+      "code": "13022",
+      "wilayaCode": "13",
+      "nameFr": "Sebbaa Chioukh",
+      "nameAr": "سبعة شيوخ"
+    },
+    {
+      "code": "13023",
+      "wilayaCode": "13",
+      "nameFr": "Terni Beni Hediel",
+      "nameAr": "تيرني بني هديل"
+    },
+    {
+      "code": "13024",
+      "wilayaCode": "13",
+      "nameFr": "Bensekrane",
+      "nameAr": "بن سكران"
+    },
+    {
+      "code": "13025",
+      "wilayaCode": "13",
+      "nameFr": "Ain Nehala",
+      "nameAr": "عين نحالة"
+    },
+    {
+      "code": "13026",
+      "wilayaCode": "13",
+      "nameFr": "Hennaya",
+      "nameAr": "الحناية"
+    },
+    {
+      "code": "13027",
+      "wilayaCode": "13",
+      "nameFr": "Maghnia",
+      "nameAr": "مغنية"
+    },
+    {
+      "code": "13028",
+      "wilayaCode": "13",
+      "nameFr": "Hammam Boughrara",
+      "nameAr": "حمام بوغرارة"
+    },
+    {
+      "code": "13029",
+      "wilayaCode": "13",
+      "nameFr": "Souahlia",
+      "nameAr": "تونان"
+    },
+    {
+      "code": "13030",
+      "wilayaCode": "13",
+      "nameFr": "Msirda Fouaga",
+      "nameAr": "مسيردة الفواقة"
+    },
+    {
+      "code": "13031",
+      "wilayaCode": "13",
+      "nameFr": "Ain Fetah",
+      "nameAr": "عين فتاح"
+    },
+    {
+      "code": "13032",
+      "wilayaCode": "13",
+      "nameFr": "El Aricha",
+      "nameAr": "العريشة"
+    },
+    {
+      "code": "13033",
+      "wilayaCode": "13",
+      "nameFr": "Souk Thlata",
+      "nameAr": "سوق الثلاثاء"
+    },
+    {
+      "code": "13034",
+      "wilayaCode": "13",
+      "nameFr": "Sidi Abdelli",
+      "nameAr": "سيدي العبدلي"
+    },
+    {
+      "code": "13035",
+      "wilayaCode": "13",
+      "nameFr": "Sebdou",
+      "nameAr": "سبدو"
+    },
+    {
+      "code": "13036",
+      "wilayaCode": "13",
+      "nameFr": "Beni Ouarsous",
+      "nameAr": "برج عريمة"
+    },
+    {
+      "code": "13037",
+      "wilayaCode": "13",
+      "nameFr": "Sidi Medjahed",
+      "nameAr": "سيدي مجاهد"
+    },
+    {
+      "code": "13038",
+      "wilayaCode": "13",
+      "nameFr": "Beni Boussaid",
+      "nameAr": "بني بوسعيد"
+    },
+    {
+      "code": "13039",
+      "wilayaCode": "13",
+      "nameFr": "Marsa Ben Mhidi",
+      "nameAr": "مرسى بن مھيدي"
+    },
+    {
+      "code": "13040",
+      "wilayaCode": "13",
+      "nameFr": "Nedroma",
+      "nameAr": "ندرومة"
+    },
+    {
+      "code": "13041",
+      "wilayaCode": "13",
+      "nameFr": "Sidi Djillali",
+      "nameAr": "سيدي الجيلالي"
+    },
+    {
+      "code": "13042",
+      "wilayaCode": "13",
+      "nameFr": "Beni Bahdel",
+      "nameAr": "بني بهدل"
+    },
+    {
+      "code": "13043",
+      "wilayaCode": "13",
+      "nameFr": "El Bouihi",
+      "nameAr": "البويھي"
+    },
+    {
+      "code": "13044",
+      "wilayaCode": "13",
+      "nameFr": "Honaine",
+      "nameAr": "هنين"
+    },
+    {
+      "code": "13045",
+      "wilayaCode": "13",
+      "nameFr": "Tianet",
+      "nameAr": "تيانت"
+    },
+    {
+      "code": "13046",
+      "wilayaCode": "13",
+      "nameFr": "Ouled Riyah",
+      "nameAr": "أولاد رياح"
+    },
+    {
+      "code": "13047",
+      "wilayaCode": "13",
+      "nameFr": "Bouhlou",
+      "nameAr": "بوحلو"
+    },
+    {
+      "code": "13048",
+      "wilayaCode": "13",
+      "nameFr": "Souk El Khemis",
+      "nameAr": "سوق الخميس"
+    },
+    {
+      "code": "13049",
+      "wilayaCode": "13",
+      "nameFr": "Ain Ghoraba",
+      "nameAr": "عين غرابة"
+    },
+    {
+      "code": "13050",
+      "wilayaCode": "13",
+      "nameFr": "Chetouane",
+      "nameAr": "شتوان"
+    },
+    {
+      "code": "13051",
+      "wilayaCode": "13",
+      "nameFr": "Mansourah",
+      "nameAr": "المنصورة"
+    },
+    {
+      "code": "13052",
+      "wilayaCode": "13",
+      "nameFr": "Beni Semiel",
+      "nameAr": "بني مستار"
+    },
+    {
+      "code": "13053",
+      "wilayaCode": "13",
+      "nameFr": "Ain Kebira",
+      "nameAr": "عين الكبيرة"
+    },
+    {
+      "code": "14001",
+      "wilayaCode": "14",
+      "nameFr": "Tiaret",
+      "nameAr": "تيارت‎"
+    },
+    {
+      "code": "14002",
+      "wilayaCode": "14",
+      "nameFr": "Medroussa",
+      "nameAr": "مدروسة"
+    },
+    {
+      "code": "14003",
+      "wilayaCode": "14",
+      "nameFr": "Ain Bouchekif",
+      "nameAr": "بوشقيف"
+    },
+    {
+      "code": "14004",
+      "wilayaCode": "14",
+      "nameFr": "Sidi Ali Mellal",
+      "nameAr": "سيدي علي ملال"
+    },
+    {
+      "code": "14005",
+      "wilayaCode": "14",
+      "nameFr": "Ain Zarit",
+      "nameAr": "عين زاريت"
+    },
+    {
+      "code": "14006",
+      "wilayaCode": "14",
+      "nameFr": "Ain Deheb",
+      "nameAr": "عين الذهب"
+    },
+    {
+      "code": "14007",
+      "wilayaCode": "14",
+      "nameFr": "Sidi Bakhti",
+      "nameAr": "سيدي بختي"
+    },
+    {
+      "code": "14008",
+      "wilayaCode": "14",
+      "nameFr": "Medrissa",
+      "nameAr": "مدريسة"
+    },
+    {
+      "code": "14009",
+      "wilayaCode": "14",
+      "nameFr": "Zmalet El Emir Aek",
+      "nameAr": "زمالة الأمير عبد القادر"
+    },
+    {
+      "code": "14010",
+      "wilayaCode": "14",
+      "nameFr": "Madna",
+      "nameAr": "مادنة"
+    },
+    {
+      "code": "14011",
+      "wilayaCode": "14",
+      "nameFr": "Sebt",
+      "nameAr": "السبت"
+    },
+    {
+      "code": "14012",
+      "wilayaCode": "14",
+      "nameFr": "Mellakou",
+      "nameAr": "ملاكو"
+    },
+    {
+      "code": "14013",
+      "wilayaCode": "14",
+      "nameFr": "Dahmouni",
+      "nameAr": "دحموني"
+    },
+    {
+      "code": "14014",
+      "wilayaCode": "14",
+      "nameFr": "Rahouia",
+      "nameAr": "رحوية"
+    },
+    {
+      "code": "14015",
+      "wilayaCode": "14",
+      "nameFr": "Mahdia",
+      "nameAr": "المھدية"
+    },
+    {
+      "code": "14016",
+      "wilayaCode": "14",
+      "nameFr": "Sougueur",
+      "nameAr": "سوقر"
+    },
+    {
+      "code": "14017",
+      "wilayaCode": "14",
+      "nameFr": "Sidi Abdelghani",
+      "nameAr": "سيدي عبد الغنى"
+    },
+    {
+      "code": "14018",
+      "wilayaCode": "14",
+      "nameFr": "Ain El Hadid",
+      "nameAr": "عين الحديد"
+    },
+    {
+      "code": "14019",
+      "wilayaCode": "14",
+      "nameFr": "Ouled Djerad",
+      "nameAr": "اولاد جراد"
+    },
+    {
+      "code": "14020",
+      "wilayaCode": "14",
+      "nameFr": "Naima",
+      "nameAr": "نعيمة"
+    },
+    {
+      "code": "14021",
+      "wilayaCode": "14",
+      "nameFr": "Meghila",
+      "nameAr": "مغيلة"
+    },
+    {
+      "code": "14022",
+      "wilayaCode": "14",
+      "nameFr": "Guertoufa",
+      "nameAr": "قرطوفة"
+    },
+    {
+      "code": "14023",
+      "wilayaCode": "14",
+      "nameFr": "Sidi Hosni",
+      "nameAr": "سيدي حسني"
+    },
+    {
+      "code": "14024",
+      "wilayaCode": "14",
+      "nameFr": "Djillali Ben Amar",
+      "nameAr": "جيلالي بن عمار"
+    },
+    {
+      "code": "14025",
+      "wilayaCode": "14",
+      "nameFr": "Sebaine",
+      "nameAr": "سبعين"
+    },
+    {
+      "code": "14026",
+      "wilayaCode": "14",
+      "nameFr": "Tousnina",
+      "nameAr": "توسنينة"
+    },
+    {
+      "code": "14027",
+      "wilayaCode": "14",
+      "nameFr": "Frenda",
+      "nameAr": "فرندة"
+    },
+    {
+      "code": "14028",
+      "wilayaCode": "14",
+      "nameFr": "Ain Kermes",
+      "nameAr": "عين كرمس"
+    },
+    {
+      "code": "14029",
+      "wilayaCode": "14",
+      "nameFr": "Ksar Chellala",
+      "nameAr": "قصر الشلالة"
+    },
+    {
+      "code": "14030",
+      "wilayaCode": "14",
+      "nameFr": "Rechaiga",
+      "nameAr": "الرشايقة"
+    },
+    {
+      "code": "14031",
+      "wilayaCode": "14",
+      "nameFr": "Nadorah",
+      "nameAr": "ملاكو"
+    },
+    {
+      "code": "14032",
+      "wilayaCode": "14",
+      "nameFr": "Tagdemt",
+      "nameAr": "تاقدمت"
+    },
+    {
+      "code": "14033",
+      "wilayaCode": "14",
+      "nameFr": "Oued Lilli",
+      "nameAr": "وادى ليلى"
+    },
+    {
+      "code": "14034",
+      "wilayaCode": "14",
+      "nameFr": "Mechraa Safa",
+      "nameAr": "مشرع الصفاء"
+    },
+    {
+      "code": "14035",
+      "wilayaCode": "14",
+      "nameFr": "Hamadia",
+      "nameAr": "الحمادية"
+    },
+    {
+      "code": "14036",
+      "wilayaCode": "14",
+      "nameFr": "Chehaima",
+      "nameAr": "شحيمة"
+    },
+    {
+      "code": "14037",
+      "wilayaCode": "14",
+      "nameFr": "Takhemaret",
+      "nameAr": "تاخمرت"
+    },
+    {
+      "code": "14038",
+      "wilayaCode": "14",
+      "nameFr": "Sidi Abderrahmane",
+      "nameAr": "سيدي عبدالرحمان"
+    },
+    {
+      "code": "14039",
+      "wilayaCode": "14",
+      "nameFr": "Serghine",
+      "nameAr": "سرغين"
+    },
+    {
+      "code": "14040",
+      "wilayaCode": "14",
+      "nameFr": "Bougara",
+      "nameAr": "بوقرة"
+    },
+    {
+      "code": "14041",
+      "wilayaCode": "14",
+      "nameFr": "Faidja",
+      "nameAr": "الفايجة"
+    },
+    {
+      "code": "14042",
+      "wilayaCode": "14",
+      "nameFr": "Tidda",
+      "nameAr": "تيدة"
+    },
+    {
+      "code": "15001",
+      "wilayaCode": "15",
+      "nameFr": "Tizi Ouzou",
+      "nameAr": "تيزي وزو"
+    },
+    {
+      "code": "15002",
+      "wilayaCode": "15",
+      "nameFr": "Ain El Hammam",
+      "nameAr": "عين الحمام"
+    },
+    {
+      "code": "15003",
+      "wilayaCode": "15",
+      "nameFr": "Akbil",
+      "nameAr": "أقبيل"
+    },
+    {
+      "code": "15004",
+      "wilayaCode": "15",
+      "nameFr": "Freha",
+      "nameAr": "فريحة"
+    },
+    {
+      "code": "15005",
+      "wilayaCode": "15",
+      "nameFr": "Souamaa",
+      "nameAr": "صوامع"
+    },
+    {
+      "code": "15006",
+      "wilayaCode": "15",
+      "nameFr": "Mechtrass",
+      "nameAr": "مشطراس"
+    },
+    {
+      "code": "15007",
+      "wilayaCode": "15",
+      "nameFr": "Irdjen",
+      "nameAr": "إرجن"
+    },
+    {
+      "code": "15008",
+      "wilayaCode": "15",
+      "nameFr": "Timizart",
+      "nameAr": "تيميزارت"
+    },
+    {
+      "code": "15009",
+      "wilayaCode": "15",
+      "nameFr": "Makouda",
+      "nameAr": "ماكودة"
+    },
+    {
+      "code": "15010",
+      "wilayaCode": "15",
+      "nameFr": "Draa El Mizan",
+      "nameAr": "ذراع الميزان"
+    },
+    {
+      "code": "15011",
+      "wilayaCode": "15",
+      "nameFr": "Tizi Ghenif",
+      "nameAr": "تيزي غنيف"
+    },
+    {
+      "code": "15012",
+      "wilayaCode": "15",
+      "nameFr": "Bounouh",
+      "nameAr": "بونوح"
+    },
+    {
+      "code": "15013",
+      "wilayaCode": "15",
+      "nameFr": "Ait Chaffaa",
+      "nameAr": "آيت شفعة"
+    },
+    {
+      "code": "15014",
+      "wilayaCode": "15",
+      "nameFr": "Frikat",
+      "nameAr": "فريقات"
+    },
+    {
+      "code": "15015",
+      "wilayaCode": "15",
+      "nameFr": "Beni Aissi",
+      "nameAr": "بني عيسي"
+    },
+    {
+      "code": "15016",
+      "wilayaCode": "15",
+      "nameFr": "Beni Zmenzer",
+      "nameAr": "أيت زمنزر"
+    },
+    {
+      "code": "15017",
+      "wilayaCode": "15",
+      "nameFr": "Iferhounene",
+      "nameAr": "إيفرحونن"
+    },
+    {
+      "code": "15018",
+      "wilayaCode": "15",
+      "nameFr": "Azazga",
+      "nameAr": "عزازقة"
+    },
+    {
+      "code": "15019",
+      "wilayaCode": "15",
+      "nameFr": "Iloula Oumalou",
+      "nameAr": "إيلولة أمالو"
+    },
+    {
+      "code": "15020",
+      "wilayaCode": "15",
+      "nameFr": "Yakouren",
+      "nameAr": "اعكورن"
+    },
+    {
+      "code": "15021",
+      "wilayaCode": "15",
+      "nameFr": "Larba Nait Irathen",
+      "nameAr": "الأربعاء نايت إيراثن"
+    },
+    {
+      "code": "15022",
+      "wilayaCode": "15",
+      "nameFr": "Tizi Rached",
+      "nameAr": "تيزي راشد"
+    },
+    {
+      "code": "15023",
+      "wilayaCode": "15",
+      "nameFr": "Zekri",
+      "nameAr": "زكري"
+    },
+    {
+      "code": "15024",
+      "wilayaCode": "15",
+      "nameFr": "Ouaguenoun",
+      "nameAr": "واقنون"
+    },
+    {
+      "code": "15025",
+      "wilayaCode": "15",
+      "nameFr": "Ain Zaouia",
+      "nameAr": "عين الزاوية"
+    },
+    {
+      "code": "15026",
+      "wilayaCode": "15",
+      "nameFr": "Mkira",
+      "nameAr": "مكيرة"
+    },
+    {
+      "code": "15027",
+      "wilayaCode": "15",
+      "nameFr": "Ait Yahia",
+      "nameAr": "أيت يحي"
+    },
+    {
+      "code": "15028",
+      "wilayaCode": "15",
+      "nameFr": "Ait Mahmoud",
+      "nameAr": "أيت محمود"
+    },
+    {
+      "code": "15029",
+      "wilayaCode": "15",
+      "nameFr": "Maatka",
+      "nameAr": "المعاتقة"
+    },
+    {
+      "code": "15030",
+      "wilayaCode": "15",
+      "nameFr": "Ait Boumehdi",
+      "nameAr": "آيت بومھدى"
+    },
+    {
+      "code": "15031",
+      "wilayaCode": "15",
+      "nameFr": "Abi Youcef",
+      "nameAr": "أبي يوسف"
+    },
+    {
+      "code": "15032",
+      "wilayaCode": "15",
+      "nameFr": "Beni Douala",
+      "nameAr": "بني دوالة"
+    },
+    {
+      "code": "15033",
+      "wilayaCode": "15",
+      "nameFr": "Illilten",
+      "nameAr": "إليلتن"
+    },
+    {
+      "code": "15034",
+      "wilayaCode": "15",
+      "nameFr": "Bouzguen",
+      "nameAr": "بوزقن"
+    },
+    {
+      "code": "15035",
+      "wilayaCode": "15",
+      "nameFr": "Ait Aggouacha",
+      "nameAr": "أيت أقواشة"
+    },
+    {
+      "code": "15036",
+      "wilayaCode": "15",
+      "nameFr": "Ouadhia",
+      "nameAr": "واضية"
+    },
+    {
+      "code": "15037",
+      "wilayaCode": "15",
+      "nameFr": "Azzefoun",
+      "nameAr": "أزفون"
+    },
+    {
+      "code": "15038",
+      "wilayaCode": "15",
+      "nameFr": "Tigzirt",
+      "nameAr": "تقزيرت"
+    },
+    {
+      "code": "15039",
+      "wilayaCode": "15",
+      "nameFr": "Ait Aissa Mimoun",
+      "nameAr": "آيت عيسى ميمون"
+    },
+    {
+      "code": "15040",
+      "wilayaCode": "15",
+      "nameFr": "Boghni",
+      "nameAr": "بوغني"
+    },
+    {
+      "code": "15041",
+      "wilayaCode": "15",
+      "nameFr": "Ifigha",
+      "nameAr": "ايفيغاء"
+    },
+    {
+      "code": "15042",
+      "wilayaCode": "15",
+      "nameFr": "Ait Oumalou",
+      "nameAr": "آيت أومالو"
+    },
+    {
+      "code": "15043",
+      "wilayaCode": "15",
+      "nameFr": "Tirmitine",
+      "nameAr": "ترمتين"
+    },
+    {
+      "code": "15044",
+      "wilayaCode": "15",
+      "nameFr": "Akerrou",
+      "nameAr": "أقرو"
+    },
+    {
+      "code": "15045",
+      "wilayaCode": "15",
+      "nameFr": "Yatafen",
+      "nameAr": "يطافن"
+    },
+    {
+      "code": "15046",
+      "wilayaCode": "15",
+      "nameFr": "Beni Ziki",
+      "nameAr": "بنى زيكى"
+    },
+    {
+      "code": "15047",
+      "wilayaCode": "15",
+      "nameFr": "Draa Ben Khedda",
+      "nameAr": "ذراع بن خدة"
+    },
+    {
+      "code": "15048",
+      "wilayaCode": "15",
+      "nameFr": "Ouacif",
+      "nameAr": "واسيف"
+    },
+    {
+      "code": "15049",
+      "wilayaCode": "15",
+      "nameFr": "Idjeur",
+      "nameAr": "آجر"
+    },
+    {
+      "code": "15050",
+      "wilayaCode": "15",
+      "nameFr": "Mekla",
+      "nameAr": "مقلع"
+    },
+    {
+      "code": "15051",
+      "wilayaCode": "15",
+      "nameFr": "Tizi Nthlata",
+      "nameAr": "تيزي نثلاثة"
+    },
+    {
+      "code": "15052",
+      "wilayaCode": "15",
+      "nameFr": "Beni Yenni",
+      "nameAr": "بني يني"
+    },
+    {
+      "code": "15053",
+      "wilayaCode": "15",
+      "nameFr": "Aghrib",
+      "nameAr": "أغريب"
+    },
+    {
+      "code": "15054",
+      "wilayaCode": "15",
+      "nameFr": "Iflissen",
+      "nameAr": "إفليسن"
+    },
+    {
+      "code": "15055",
+      "wilayaCode": "15",
+      "nameFr": "Boudjima",
+      "nameAr": "بوجيمة"
+    },
+    {
+      "code": "15056",
+      "wilayaCode": "15",
+      "nameFr": "Ait Yahia Moussa",
+      "nameAr": "أيت يحي موسى"
+    },
+    {
+      "code": "15057",
+      "wilayaCode": "15",
+      "nameFr": "Souk El Thenine",
+      "nameAr": "سوق الإثنين"
+    },
+    {
+      "code": "15058",
+      "wilayaCode": "15",
+      "nameFr": "Ait Khelil",
+      "nameAr": "أيت خليلي"
+    },
+    {
+      "code": "15059",
+      "wilayaCode": "15",
+      "nameFr": "Sidi Naamane",
+      "nameAr": "سيدي نعمان"
+    },
+    {
+      "code": "15060",
+      "wilayaCode": "15",
+      "nameFr": "Iboudraren",
+      "nameAr": "أبودرارن"
+    },
+    {
+      "code": "15061",
+      "wilayaCode": "15",
+      "nameFr": "Agouni Gueghrane",
+      "nameAr": "آقنى قغران"
+    },
+    {
+      "code": "15062",
+      "wilayaCode": "15",
+      "nameFr": "Mizrana",
+      "nameAr": "مزرانة"
+    },
+    {
+      "code": "15063",
+      "wilayaCode": "15",
+      "nameFr": "Imsouhal",
+      "nameAr": "إمسوحال"
+    },
+    {
+      "code": "15064",
+      "wilayaCode": "15",
+      "nameFr": "Tadmait",
+      "nameAr": "تادمايت"
+    },
+    {
+      "code": "15065",
+      "wilayaCode": "15",
+      "nameFr": "Ait Bouadou",
+      "nameAr": "أيت بوعدو"
+    },
+    {
+      "code": "15066",
+      "wilayaCode": "15",
+      "nameFr": "Assi Youcef",
+      "nameAr": "أسي يوسف"
+    },
+    {
+      "code": "15067",
+      "wilayaCode": "15",
+      "nameFr": "Ait Toudert",
+      "nameAr": "أيت تودرت"
+    },
+    {
+      "code": "16001",
+      "wilayaCode": "16",
+      "nameFr": "Alger Centre",
+      "nameAr": "الجزائر الوسطى"
+    },
+    {
+      "code": "16002",
+      "wilayaCode": "16",
+      "nameFr": "Sidi Mhamed",
+      "nameAr": "سيدي امحمد"
+    },
+    {
+      "code": "16003",
+      "wilayaCode": "16",
+      "nameFr": "El Madania",
+      "nameAr": "المدنية"
+    },
+    {
+      "code": "16004",
+      "wilayaCode": "16",
+      "nameFr": "Belouizdad",
+      "nameAr": "بلوزداد"
+    },
+    {
+      "code": "16005",
+      "wilayaCode": "16",
+      "nameFr": "Bab El Oued",
+      "nameAr": "باب الواد"
+    },
+    {
+      "code": "16006",
+      "wilayaCode": "16",
+      "nameFr": "Bologhine",
+      "nameAr": "بولوغين"
+    },
+    {
+      "code": "16007",
+      "wilayaCode": "16",
+      "nameFr": "Casbah",
+      "nameAr": "القصبة"
+    },
+    {
+      "code": "16008",
+      "wilayaCode": "16",
+      "nameFr": "Oued Koriche",
+      "nameAr": "وادي قريش"
+    },
+    {
+      "code": "16009",
+      "wilayaCode": "16",
+      "nameFr": "Bir Mourad Rais",
+      "nameAr": "بير مراد رايس"
+    },
+    {
+      "code": "16010",
+      "wilayaCode": "16",
+      "nameFr": "El Biar",
+      "nameAr": "الآبيار"
+    },
+    {
+      "code": "16011",
+      "wilayaCode": "16",
+      "nameFr": "Bouzareah",
+      "nameAr": "بوزريعة"
+    },
+    {
+      "code": "16012",
+      "wilayaCode": "16",
+      "nameFr": "Birkhadem",
+      "nameAr": "بئر خادم"
+    },
+    {
+      "code": "16013",
+      "wilayaCode": "16",
+      "nameFr": "El Harrach",
+      "nameAr": "الحراش"
+    },
+    {
+      "code": "16014",
+      "wilayaCode": "16",
+      "nameFr": "Baraki",
+      "nameAr": "براقي"
+    },
+    {
+      "code": "16015",
+      "wilayaCode": "16",
+      "nameFr": "Oued Smar",
+      "nameAr": "وادي سمار"
+    },
+    {
+      "code": "16016",
+      "wilayaCode": "16",
+      "nameFr": "Bourouba",
+      "nameAr": "بوروبة"
+    },
+    {
+      "code": "16017",
+      "wilayaCode": "16",
+      "nameFr": "Hussein Dey",
+      "nameAr": "حسين داي"
+    },
+    {
+      "code": "16018",
+      "wilayaCode": "16",
+      "nameFr": "Kouba",
+      "nameAr": "القبة"
+    },
+    {
+      "code": "16019",
+      "wilayaCode": "16",
+      "nameFr": "Bachedjerah",
+      "nameAr": "باش جراح"
+    },
+    {
+      "code": "16020",
+      "wilayaCode": "16",
+      "nameFr": "Dar El Beida",
+      "nameAr": "الدار البيضاء"
+    },
+    {
+      "code": "16021",
+      "wilayaCode": "16",
+      "nameFr": "Bab Azzouar",
+      "nameAr": "باب الزوار"
+    },
+    {
+      "code": "16022",
+      "wilayaCode": "16",
+      "nameFr": "Ben Aknoun",
+      "nameAr": "بن عكنون"
+    },
+    {
+      "code": "16023",
+      "wilayaCode": "16",
+      "nameFr": "Dely Ibrahim",
+      "nameAr": "دالي ابراهيم"
+    },
+    {
+      "code": "16024",
+      "wilayaCode": "16",
+      "nameFr": "El Hammamet",
+      "nameAr": "الحمامات"
+    },
+    {
+      "code": "16025",
+      "wilayaCode": "16",
+      "nameFr": "Rais Hamidou",
+      "nameAr": "الرايس حميدو"
+    },
+    {
+      "code": "16026",
+      "wilayaCode": "16",
+      "nameFr": "Djasr Kasentina",
+      "nameAr": "جسر قسنطينة"
+    },
+    {
+      "code": "16027",
+      "wilayaCode": "16",
+      "nameFr": "El Mouradia",
+      "nameAr": "المرادية"
+    },
+    {
+      "code": "16028",
+      "wilayaCode": "16",
+      "nameFr": "Hydra",
+      "nameAr": "حيدرة"
+    },
+    {
+      "code": "16029",
+      "wilayaCode": "16",
+      "nameFr": "Mohammadia",
+      "nameAr": "المحمدية"
+    },
+    {
+      "code": "16030",
+      "wilayaCode": "16",
+      "nameFr": "Bordj El Kiffan",
+      "nameAr": "برج الكيفان"
+    },
+    {
+      "code": "16031",
+      "wilayaCode": "16",
+      "nameFr": "El Magharia",
+      "nameAr": "المقرية"
+    },
+    {
+      "code": "16032",
+      "wilayaCode": "16",
+      "nameFr": "Beni Messous",
+      "nameAr": "بني مسوس"
+    },
+    {
+      "code": "16033",
+      "wilayaCode": "16",
+      "nameFr": "Les Eucalyptus",
+      "nameAr": "الكليتوس"
+    },
+    {
+      "code": "16034",
+      "wilayaCode": "16",
+      "nameFr": "Birtouta",
+      "nameAr": "بئر توتة"
+    },
+    {
+      "code": "16035",
+      "wilayaCode": "16",
+      "nameFr": "Tassala El Merdja",
+      "nameAr": "تسالة المرجة"
+    },
+    {
+      "code": "16036",
+      "wilayaCode": "16",
+      "nameFr": "Ouled Chebel",
+      "nameAr": "أولاد الشبل"
+    },
+    {
+      "code": "16037",
+      "wilayaCode": "16",
+      "nameFr": "Sidi Moussa",
+      "nameAr": "سيدي موسى"
+    },
+    {
+      "code": "16038",
+      "wilayaCode": "16",
+      "nameFr": "Ain Taya",
+      "nameAr": "عين طاية"
+    },
+    {
+      "code": "16039",
+      "wilayaCode": "16",
+      "nameFr": "Bordj El Bahri",
+      "nameAr": "برج البحري"
+    },
+    {
+      "code": "16040",
+      "wilayaCode": "16",
+      "nameFr": "Marsa",
+      "nameAr": "المرسى"
+    },
+    {
+      "code": "16041",
+      "wilayaCode": "16",
+      "nameFr": "Haraoua",
+      "nameAr": "هراوة"
+    },
+    {
+      "code": "16042",
+      "wilayaCode": "16",
+      "nameFr": "Rouiba",
+      "nameAr": "رويبة"
+    },
+    {
+      "code": "16043",
+      "wilayaCode": "16",
+      "nameFr": "Reghaia",
+      "nameAr": "الرغاية"
+    },
+    {
+      "code": "16044",
+      "wilayaCode": "16",
+      "nameFr": "Ain Benian",
+      "nameAr": "عين بنيان"
+    },
+    {
+      "code": "16045",
+      "wilayaCode": "16",
+      "nameFr": "Staoueli",
+      "nameAr": "سطاوالي"
+    },
+    {
+      "code": "16046",
+      "wilayaCode": "16",
+      "nameFr": "Zeralda",
+      "nameAr": "زرالدة"
+    },
+    {
+      "code": "16047",
+      "wilayaCode": "16",
+      "nameFr": "Mahelma",
+      "nameAr": "محالمة"
+    },
+    {
+      "code": "16048",
+      "wilayaCode": "16",
+      "nameFr": "Rahmania",
+      "nameAr": "رحمانية"
+    },
+    {
+      "code": "16049",
+      "wilayaCode": "16",
+      "nameFr": "Souidania",
+      "nameAr": "سويدانية"
+    },
+    {
+      "code": "16050",
+      "wilayaCode": "16",
+      "nameFr": "Cheraga",
+      "nameAr": "شراقة"
+    },
+    {
+      "code": "16051",
+      "wilayaCode": "16",
+      "nameFr": "Ouled Fayet",
+      "nameAr": "أولاد فايت"
+    },
+    {
+      "code": "16052",
+      "wilayaCode": "16",
+      "nameFr": "El Achour",
+      "nameAr": "العاشور"
+    },
+    {
+      "code": "16053",
+      "wilayaCode": "16",
+      "nameFr": "Draria",
+      "nameAr": "درارية"
+    },
+    {
+      "code": "16054",
+      "wilayaCode": "16",
+      "nameFr": "Douera",
+      "nameAr": "دويرة"
+    },
+    {
+      "code": "16055",
+      "wilayaCode": "16",
+      "nameFr": "Baba Hassen",
+      "nameAr": "بابا حسن"
+    },
+    {
+      "code": "16056",
+      "wilayaCode": "16",
+      "nameFr": "Khracia",
+      "nameAr": "خرايسية"
+    },
+    {
+      "code": "16057",
+      "wilayaCode": "16",
+      "nameFr": "Saoula",
+      "nameAr": "السحاولة"
+    },
+    {
+      "code": "17001",
+      "wilayaCode": "17",
+      "nameFr": "Djelfa",
+      "nameAr": "الجلفة"
+    },
+    {
+      "code": "17002",
+      "wilayaCode": "17",
+      "nameFr": "Moudjebara",
+      "nameAr": "مجبرة"
+    },
+    {
+      "code": "17003",
+      "wilayaCode": "17",
+      "nameFr": "El Guedid",
+      "nameAr": "القديد"
+    },
+    {
+      "code": "17004",
+      "wilayaCode": "17",
+      "nameFr": "Hassi Bahbah",
+      "nameAr": "حاسي بحبح"
+    },
+    {
+      "code": "17005",
+      "wilayaCode": "17",
+      "nameFr": "Ain Maabed",
+      "nameAr": "عين معبد"
+    },
+    {
+      "code": "17006",
+      "wilayaCode": "17",
+      "nameFr": "Sed Rahal",
+      "nameAr": "سد رحال"
+    },
+    {
+      "code": "17007",
+      "wilayaCode": "17",
+      "nameFr": "Feidh El Botma",
+      "nameAr": "فيض البطمة"
+    },
+    {
+      "code": "17008",
+      "wilayaCode": "17",
+      "nameFr": "Birine",
+      "nameAr": "البيرين"
+    },
+    {
+      "code": "17009",
+      "wilayaCode": "17",
+      "nameFr": "Bouira Lahdeb",
+      "nameAr": "بويرة الأحداب"
+    },
+    {
+      "code": "17010",
+      "wilayaCode": "17",
+      "nameFr": "Zaccar",
+      "nameAr": "زكار"
+    },
+    {
+      "code": "17011",
+      "wilayaCode": "17",
+      "nameFr": "El Khemis",
+      "nameAr": "الخميس"
+    },
+    {
+      "code": "17012",
+      "wilayaCode": "17",
+      "nameFr": "Sidi Baizid",
+      "nameAr": "سيدي بايزيد"
+    },
+    {
+      "code": "17013",
+      "wilayaCode": "17",
+      "nameFr": "M'Liliha",
+      "nameAr": "المليليحة"
+    },
+    {
+      "code": "17014",
+      "wilayaCode": "17",
+      "nameFr": "El Idrissia",
+      "nameAr": "الإدريسية"
+    },
+    {
+      "code": "17015",
+      "wilayaCode": "17",
+      "nameFr": "Douis",
+      "nameAr": "الدويس"
+    },
+    {
+      "code": "17016",
+      "wilayaCode": "17",
+      "nameFr": "Hassi El Euch",
+      "nameAr": "حاسي العش"
+    },
+    {
+      "code": "17017",
+      "wilayaCode": "17",
+      "nameFr": "Messaad",
+      "nameAr": "مسعد"
+    },
+    {
+      "code": "17018",
+      "wilayaCode": "17",
+      "nameFr": "Guettara",
+      "nameAr": "قتارة"
+    },
+    {
+      "code": "17019",
+      "wilayaCode": "17",
+      "nameFr": "Sidi Ladjel",
+      "nameAr": "سيدي لعجال"
+    },
+    {
+      "code": "17020",
+      "wilayaCode": "17",
+      "nameFr": "Had Sahary",
+      "nameAr": "حد الصحاري"
+    },
+    {
+      "code": "17021",
+      "wilayaCode": "17",
+      "nameFr": "Guernini",
+      "nameAr": "القرنيني"
+    },
+    {
+      "code": "17022",
+      "wilayaCode": "17",
+      "nameFr": "Selmana",
+      "nameAr": "سلمانة"
+    },
+    {
+      "code": "17023",
+      "wilayaCode": "17",
+      "nameFr": "Ain Chouhada",
+      "nameAr": "عين الشهداء"
+    },
+    {
+      "code": "17024",
+      "wilayaCode": "17",
+      "nameFr": "Oum Laadham",
+      "nameAr": "ام العظام"
+    },
+    {
+      "code": "17025",
+      "wilayaCode": "17",
+      "nameFr": "Dar Chouikh",
+      "nameAr": "دار الشيوخ"
+    },
+    {
+      "code": "17026",
+      "wilayaCode": "17",
+      "nameFr": "Charef",
+      "nameAr": "الشارف"
+    },
+    {
+      "code": "17027",
+      "wilayaCode": "17",
+      "nameFr": "Beni Yacoub",
+      "nameAr": "بن يعقوب"
+    },
+    {
+      "code": "17028",
+      "wilayaCode": "17",
+      "nameFr": "Zaafrane",
+      "nameAr": "الزعفران"
+    },
+    {
+      "code": "17029",
+      "wilayaCode": "17",
+      "nameFr": "Deldoul",
+      "nameAr": "دلدول"
+    },
+    {
+      "code": "17030",
+      "wilayaCode": "17",
+      "nameFr": "Ain El Ibel",
+      "nameAr": "عين الابل"
+    },
+    {
+      "code": "17031",
+      "wilayaCode": "17",
+      "nameFr": "Ain Oussera",
+      "nameAr": "عين وسارة"
+    },
+    {
+      "code": "17032",
+      "wilayaCode": "17",
+      "nameFr": "Benhar",
+      "nameAr": "بنهار"
+    },
+    {
+      "code": "17033",
+      "wilayaCode": "17",
+      "nameFr": "Hassi Fedoul",
+      "nameAr": "حاسي فدول"
+    },
+    {
+      "code": "17034",
+      "wilayaCode": "17",
+      "nameFr": "Amourah",
+      "nameAr": "عمورة"
+    },
+    {
+      "code": "17035",
+      "wilayaCode": "17",
+      "nameFr": "Ain Fekka",
+      "nameAr": "عين افقة"
+    },
+    {
+      "code": "17036",
+      "wilayaCode": "17",
+      "nameFr": "Tadmit",
+      "nameAr": "تعضميت"
+    },
+    {
+      "code": "18001",
+      "wilayaCode": "18",
+      "nameFr": "Jijel",
+      "nameAr": "جيجل"
+    },
+    {
+      "code": "18002",
+      "wilayaCode": "18",
+      "nameFr": "Erraguene",
+      "nameAr": "إراڨن"
+    },
+    {
+      "code": "18003",
+      "wilayaCode": "18",
+      "nameFr": "El Aouana",
+      "nameAr": "العوانة"
+    },
+    {
+      "code": "18004",
+      "wilayaCode": "18",
+      "nameFr": "Ziamma Mansouriah",
+      "nameAr": "زيامة منصورية"
+    },
+    {
+      "code": "18005",
+      "wilayaCode": "18",
+      "nameFr": "Taher",
+      "nameAr": "الطاهير"
+    },
+    {
+      "code": "18006",
+      "wilayaCode": "18",
+      "nameFr": "Emir Abdelkader",
+      "nameAr": "الامير عبد القادر"
+    },
+    {
+      "code": "18007",
+      "wilayaCode": "18",
+      "nameFr": "Chekfa",
+      "nameAr": "الشقفة"
+    },
+    {
+      "code": "18008",
+      "wilayaCode": "18",
+      "nameFr": "Chahna",
+      "nameAr": "الشحنة"
+    },
+    {
+      "code": "18009",
+      "wilayaCode": "18",
+      "nameFr": "El Milia",
+      "nameAr": "الميلية"
+    },
+    {
+      "code": "18010",
+      "wilayaCode": "18",
+      "nameFr": "Sidi Maarouf",
+      "nameAr": "سيدي معروف"
+    },
+    {
+      "code": "18011",
+      "wilayaCode": "18",
+      "nameFr": "Settara",
+      "nameAr": "السطارة"
+    },
+    {
+      "code": "18012",
+      "wilayaCode": "18",
+      "nameFr": "El Ancer",
+      "nameAr": "العنصر"
+    },
+    {
+      "code": "18013",
+      "wilayaCode": "18",
+      "nameFr": "Sidi Abdelaziz",
+      "nameAr": "سيدي عبد العزيز"
+    },
+    {
+      "code": "18014",
+      "wilayaCode": "18",
+      "nameFr": "Kaous",
+      "nameAr": "قاوس"
+    },
+    {
+      "code": "18015",
+      "wilayaCode": "18",
+      "nameFr": "Ghebala",
+      "nameAr": "غبالة"
+    },
+    {
+      "code": "18016",
+      "wilayaCode": "18",
+      "nameFr": "Bouraoui Belhadef",
+      "nameAr": "بوراوي بلهادف"
+    },
+    {
+      "code": "18017",
+      "wilayaCode": "18",
+      "nameFr": "Djmila",
+      "nameAr": "جيملة"
+    },
+    {
+      "code": "18018",
+      "wilayaCode": "18",
+      "nameFr": "Selma Benziada",
+      "nameAr": "سلمى بن زيادة"
+    },
+    {
+      "code": "18019",
+      "wilayaCode": "18",
+      "nameFr": "Boussif Ouled Askeur",
+      "nameAr": "أولاد عسكر"
+    },
+    {
+      "code": "18020",
+      "wilayaCode": "18",
+      "nameFr": "El Kennar Nouchfi",
+      "nameAr": "القنار"
+    },
+    {
+      "code": "18021",
+      "wilayaCode": "18",
+      "nameFr": "Ouled Yahia Khadrouch",
+      "nameAr": "اولاد يحيى"
+    },
+    {
+      "code": "18022",
+      "wilayaCode": "18",
+      "nameFr": "Boudria Beni Yadjis",
+      "nameAr": "بودريعة بن ياجيس"
+    },
+    {
+      "code": "18023",
+      "wilayaCode": "18",
+      "nameFr": "Kemir Oued Adjoul",
+      "nameAr": "بني بلعيد"
+    },
+    {
+      "code": "18024",
+      "wilayaCode": "18",
+      "nameFr": "Texena",
+      "nameAr": "تاكسنة"
+    },
+    {
+      "code": "18025",
+      "wilayaCode": "18",
+      "nameFr": "Djemaa Beni Habibi",
+      "nameAr": "الجمعة بني حبيبي"
+    },
+    {
+      "code": "18026",
+      "wilayaCode": "18",
+      "nameFr": "Bordj T'her",
+      "nameAr": "برج الطهر"
+    },
+    {
+      "code": "18027",
+      "wilayaCode": "18",
+      "nameFr": "Ouled Rabah",
+      "nameAr": "ولاد رابح"
+    },
+    {
+      "code": "18028",
+      "wilayaCode": "18",
+      "nameFr": "Ouadjana",
+      "nameAr": "وجانة"
+    },
+    {
+      "code": "19001",
+      "wilayaCode": "19",
+      "nameFr": "Setif",
+      "nameAr": "سطيف‎"
+    },
+    {
+      "code": "19002",
+      "wilayaCode": "19",
+      "nameFr": "Ain El Kebira",
+      "nameAr": "عين الكبيرة"
+    },
+    {
+      "code": "19003",
+      "wilayaCode": "19",
+      "nameFr": "Beni Aziz",
+      "nameAr": "بني عزيز"
+    },
+    {
+      "code": "19004",
+      "wilayaCode": "19",
+      "nameFr": "Ouled Sidi Ahmed",
+      "nameAr": "أولاد سي أحمد"
+    },
+    {
+      "code": "19005",
+      "wilayaCode": "19",
+      "nameFr": "Boutaleb",
+      "nameAr": "بوطالب"
+    },
+    {
+      "code": "19006",
+      "wilayaCode": "19",
+      "nameFr": "Ain Roua",
+      "nameAr": "عين الروى"
+    },
+    {
+      "code": "19007",
+      "wilayaCode": "19",
+      "nameFr": "Draa Kebila",
+      "nameAr": "ذراع قبيلة"
+    },
+    {
+      "code": "19008",
+      "wilayaCode": "19",
+      "nameFr": "Bir El Arch",
+      "nameAr": "بئر العرش"
+    },
+    {
+      "code": "19009",
+      "wilayaCode": "19",
+      "nameFr": "Beni Chebana",
+      "nameAr": "بني شبانة"
+    },
+    {
+      "code": "19010",
+      "wilayaCode": "19",
+      "nameFr": "Ouled Tebben",
+      "nameAr": "أولاد تبــان"
+    },
+    {
+      "code": "19011",
+      "wilayaCode": "19",
+      "nameFr": "Hamma",
+      "nameAr": "حــامة"
+    },
+    {
+      "code": "19012",
+      "wilayaCode": "19",
+      "nameFr": "Maaouia",
+      "nameAr": "معـاويـة"
+    },
+    {
+      "code": "19013",
+      "wilayaCode": "19",
+      "nameFr": "Ain Legraj",
+      "nameAr": "عين لڨراج"
+    },
+    {
+      "code": "19014",
+      "wilayaCode": "19",
+      "nameFr": "Ain Abessa",
+      "nameAr": "عين عباسـة"
+    },
+    {
+      "code": "19015",
+      "wilayaCode": "19",
+      "nameFr": "Dehamcha",
+      "nameAr": "الدهامشة"
+    },
+    {
+      "code": "19016",
+      "wilayaCode": "19",
+      "nameFr": "Babor",
+      "nameAr": "بابور"
+    },
+    {
+      "code": "19017",
+      "wilayaCode": "19",
+      "nameFr": "Guidjel",
+      "nameAr": "قجــال"
+    },
+    {
+      "code": "19018",
+      "wilayaCode": "19",
+      "nameFr": "Ain Lahdjar",
+      "nameAr": "عين لحجـر"
+    },
+    {
+      "code": "19019",
+      "wilayaCode": "19",
+      "nameFr": "Bousselam",
+      "nameAr": "بوسلام"
+    },
+    {
+      "code": "19020",
+      "wilayaCode": "19",
+      "nameFr": "El Eulma",
+      "nameAr": "العلمة"
+    },
+    {
+      "code": "19021",
+      "wilayaCode": "19",
+      "nameFr": "Djemila",
+      "nameAr": "جميلـة"
+    },
+    {
+      "code": "19022",
+      "wilayaCode": "19",
+      "nameFr": "Beni Ouartilane",
+      "nameAr": "بني ورتيلان"
+    },
+    {
+      "code": "19023",
+      "wilayaCode": "19",
+      "nameFr": "Rosfa",
+      "nameAr": "الرصفة"
+    },
+    {
+      "code": "19024",
+      "wilayaCode": "19",
+      "nameFr": "Ouled Addouane",
+      "nameAr": "أولاد عدوان"
+    },
+    {
+      "code": "19025",
+      "wilayaCode": "19",
+      "nameFr": "Belaa",
+      "nameAr": "البلاعة"
+    },
+    {
+      "code": "19026",
+      "wilayaCode": "19",
+      "nameFr": "Ain Arnat",
+      "nameAr": "عين أرنـات"
+    },
+    {
+      "code": "19027",
+      "wilayaCode": "19",
+      "nameFr": "Amoucha",
+      "nameAr": "عموشة"
+    },
+    {
+      "code": "19028",
+      "wilayaCode": "19",
+      "nameFr": "Ain Oulmane",
+      "nameAr": "عين ولمان"
+    },
+    {
+      "code": "19029",
+      "wilayaCode": "19",
+      "nameFr": "Beidha Bordj",
+      "nameAr": "بيضاء برج"
+    },
+    {
+      "code": "19030",
+      "wilayaCode": "19",
+      "nameFr": "Bouandas",
+      "nameAr": "بوعنداس"
+    },
+    {
+      "code": "19031",
+      "wilayaCode": "19",
+      "nameFr": "Bazer Sakhra",
+      "nameAr": "بازر الصخرة"
+    },
+    {
+      "code": "19032",
+      "wilayaCode": "19",
+      "nameFr": "Hammam Essokhna",
+      "nameAr": "حمــام السخنة"
+    },
+    {
+      "code": "19033",
+      "wilayaCode": "19",
+      "nameFr": "Mezloug",
+      "nameAr": "مزلوق"
+    },
+    {
+      "code": "19034",
+      "wilayaCode": "19",
+      "nameFr": "Bir Haddada",
+      "nameAr": "بئر حدادة"
+    },
+    {
+      "code": "19035",
+      "wilayaCode": "19",
+      "nameFr": "Serdj El Ghoul",
+      "nameAr": "سرج الغول"
+    },
+    {
+      "code": "19036",
+      "wilayaCode": "19",
+      "nameFr": "Harbil",
+      "nameAr": "حربيل"
+    },
+    {
+      "code": "19037",
+      "wilayaCode": "19",
+      "nameFr": "El Ouricia",
+      "nameAr": "الأورسية"
+    },
+    {
+      "code": "19038",
+      "wilayaCode": "19",
+      "nameFr": "Tizi Nbechar",
+      "nameAr": "تيزي نبشار"
+    },
+    {
+      "code": "19039",
+      "wilayaCode": "19",
+      "nameFr": "Salah Bey",
+      "nameAr": "صـالح باي"
+    },
+    {
+      "code": "19040",
+      "wilayaCode": "19",
+      "nameFr": "Ain Azal",
+      "nameAr": "عين أزال"
+    },
+    {
+      "code": "19041",
+      "wilayaCode": "19",
+      "nameFr": "Guenzet",
+      "nameAr": "ڨنزات"
+    },
+    {
+      "code": "19042",
+      "wilayaCode": "19",
+      "nameFr": "Talaifacene",
+      "nameAr": "تالة إيفاسن"
+    },
+    {
+      "code": "19043",
+      "wilayaCode": "19",
+      "nameFr": "Bougaa",
+      "nameAr": "بوقاعـة"
+    },
+    {
+      "code": "19044",
+      "wilayaCode": "19",
+      "nameFr": "Beni Fouda",
+      "nameAr": "بني فودة"
+    },
+    {
+      "code": "19045",
+      "wilayaCode": "19",
+      "nameFr": "Tachouda",
+      "nameAr": "تاشودة"
+    },
+    {
+      "code": "19046",
+      "wilayaCode": "19",
+      "nameFr": "Beni Mouhli",
+      "nameAr": "إيث موحلي"
+    },
+    {
+      "code": "19047",
+      "wilayaCode": "19",
+      "nameFr": "Ouled Sabor",
+      "nameAr": "أولاد صـابر"
+    },
+    {
+      "code": "19048",
+      "wilayaCode": "19",
+      "nameFr": "Guellal",
+      "nameAr": "قلال"
+    },
+    {
+      "code": "19049",
+      "wilayaCode": "19",
+      "nameFr": "Ain Sebt",
+      "nameAr": "عين السبت"
+    },
+    {
+      "code": "19050",
+      "wilayaCode": "19",
+      "nameFr": "Hammam Guergour",
+      "nameAr": "حمام قرقور"
+    },
+    {
+      "code": "19051",
+      "wilayaCode": "19",
+      "nameFr": "Ait Naoual Mezada",
+      "nameAr": "آيت نوال مزادة"
+    },
+    {
+      "code": "19052",
+      "wilayaCode": "19",
+      "nameFr": "Ksar El Abtal",
+      "nameAr": "قصرالأبطال"
+    },
+    {
+      "code": "19053",
+      "wilayaCode": "19",
+      "nameFr": "Beni Hocine",
+      "nameAr": "بني حسين"
+    },
+    {
+      "code": "19054",
+      "wilayaCode": "19",
+      "nameFr": "Ait Tizi",
+      "nameAr": "آيت تيزي"
+    },
+    {
+      "code": "19055",
+      "wilayaCode": "19",
+      "nameFr": "Maouklane",
+      "nameAr": "موكلان"
+    },
+    {
+      "code": "19056",
+      "wilayaCode": "19",
+      "nameFr": "Guelta Zerka",
+      "nameAr": "القلتة الزرقاء"
+    },
+    {
+      "code": "19057",
+      "wilayaCode": "19",
+      "nameFr": "Oued El Barad",
+      "nameAr": "واد البارد"
+    },
+    {
+      "code": "19058",
+      "wilayaCode": "19",
+      "nameFr": "Taya",
+      "nameAr": "طاية"
+    },
+    {
+      "code": "19059",
+      "wilayaCode": "19",
+      "nameFr": "El Ouldja",
+      "nameAr": "الولجـة"
+    },
+    {
+      "code": "19060",
+      "wilayaCode": "19",
+      "nameFr": "Tella",
+      "nameAr": "التلة"
+    },
+    {
+      "code": "20001",
+      "wilayaCode": "20",
+      "nameFr": "Saida",
+      "nameAr": "سعيدة"
+    },
+    {
+      "code": "20002",
+      "wilayaCode": "20",
+      "nameFr": "Doui Thabet",
+      "nameAr": "دوى ثابت"
+    },
+    {
+      "code": "20003",
+      "wilayaCode": "20",
+      "nameFr": "Ain El Hadjar",
+      "nameAr": "عين الحجر"
+    },
+    {
+      "code": "20004",
+      "wilayaCode": "20",
+      "nameFr": "Ouled Khaled",
+      "nameAr": "أولاد خالد"
+    },
+    {
+      "code": "20005",
+      "wilayaCode": "20",
+      "nameFr": "Moulay Larbi",
+      "nameAr": "موالي العربي"
+    },
+    {
+      "code": "20006",
+      "wilayaCode": "20",
+      "nameFr": "Youb",
+      "nameAr": "يوب"
+    },
+    {
+      "code": "20007",
+      "wilayaCode": "20",
+      "nameFr": "Hounet",
+      "nameAr": "هونت"
+    },
+    {
+      "code": "20008",
+      "wilayaCode": "20",
+      "nameFr": "Sidi Amar",
+      "nameAr": "يدي عمر"
+    },
+    {
+      "code": "20009",
+      "wilayaCode": "20",
+      "nameFr": "Sidi Boubekeur",
+      "nameAr": "سيدي بوبكر"
+    },
+    {
+      "code": "20010",
+      "wilayaCode": "20",
+      "nameFr": "El Hassasna",
+      "nameAr": "حساسنة"
+    },
+    {
+      "code": "20011",
+      "wilayaCode": "20",
+      "nameFr": "Maamora",
+      "nameAr": "معمورة"
+    },
+    {
+      "code": "20012",
+      "wilayaCode": "20",
+      "nameFr": "Sidi Ahmed",
+      "nameAr": "سيدي أحمد"
+    },
+    {
+      "code": "20013",
+      "wilayaCode": "20",
+      "nameFr": "Ain Sekhouna",
+      "nameAr": "العين السخونة"
+    },
+    {
+      "code": "20014",
+      "wilayaCode": "20",
+      "nameFr": "Ouled Brahim",
+      "nameAr": "أولاد ابراھيم"
+    },
+    {
+      "code": "20015",
+      "wilayaCode": "20",
+      "nameFr": "Tircine",
+      "nameAr": "تيرسين"
+    },
+    {
+      "code": "20016",
+      "wilayaCode": "20",
+      "nameFr": "Ain Soltane",
+      "nameAr": "عين السلطان"
+    },
+    {
+      "code": "21001",
+      "wilayaCode": "21",
+      "nameFr": "Skikda",
+      "nameAr": "سكيكدة"
+    },
+    {
+      "code": "21002",
+      "wilayaCode": "21",
+      "nameFr": "Ain Zouit",
+      "nameAr": "عين زويت"
+    },
+    {
+      "code": "21003",
+      "wilayaCode": "21",
+      "nameFr": "El Hadaik",
+      "nameAr": "الحدايق"
+    },
+    {
+      "code": "21004",
+      "wilayaCode": "21",
+      "nameFr": "Azzaba",
+      "nameAr": "عزابة"
+    },
+    {
+      "code": "21005",
+      "wilayaCode": "21",
+      "nameFr": "Djendel",
+      "nameAr": "جندل"
+    },
+    {
+      "code": "21006",
+      "wilayaCode": "21",
+      "nameFr": "Ain Cherchar",
+      "nameAr": "عين شرشار"
+    },
+    {
+      "code": "21007",
+      "wilayaCode": "21",
+      "nameFr": "Bekkouche Lakhdar",
+      "nameAr": "بكوش لخضر"
+    },
+    {
+      "code": "21008",
+      "wilayaCode": "21",
+      "nameFr": "Ben Azzouz",
+      "nameAr": "بن عزوز"
+    },
+    {
+      "code": "21009",
+      "wilayaCode": "21",
+      "nameFr": "Es Sebt",
+      "nameAr": "السبت"
+    },
+    {
+      "code": "21010",
+      "wilayaCode": "21",
+      "nameFr": "Collo",
+      "nameAr": "القل"
+    },
+    {
+      "code": "21011",
+      "wilayaCode": "21",
+      "nameFr": "Beni Zid",
+      "nameAr": "بنى زيد"
+    },
+    {
+      "code": "21012",
+      "wilayaCode": "21",
+      "nameFr": "Kerkera",
+      "nameAr": "كركرة"
+    },
+    {
+      "code": "21013",
+      "wilayaCode": "21",
+      "nameFr": "Ouled Attia",
+      "nameAr": "أولاد عطية"
+    },
+    {
+      "code": "21014",
+      "wilayaCode": "21",
+      "nameFr": "Oued Zehour",
+      "nameAr": "وادي الزهور"
+    },
+    {
+      "code": "21015",
+      "wilayaCode": "21",
+      "nameFr": "Zitouna",
+      "nameAr": "الزيتونة"
+    },
+    {
+      "code": "21016",
+      "wilayaCode": "21",
+      "nameFr": "El Harrouch",
+      "nameAr": "الحروش"
+    },
+    {
+      "code": "21017",
+      "wilayaCode": "21",
+      "nameFr": "Zerdazas",
+      "nameAr": "زردازة"
+    },
+    {
+      "code": "21018",
+      "wilayaCode": "21",
+      "nameFr": "Ouled Hebaba",
+      "nameAr": "أولاد حبابة"
+    },
+    {
+      "code": "21019",
+      "wilayaCode": "21",
+      "nameFr": "Sidi Mezghiche",
+      "nameAr": "سيدي مزغيش"
+    },
+    {
+      "code": "21020",
+      "wilayaCode": "21",
+      "nameFr": "Emdjez Edchich",
+      "nameAr": "مجاز الدشيش"
+    },
+    {
+      "code": "21021",
+      "wilayaCode": "21",
+      "nameFr": "Beni Oulbane",
+      "nameAr": "بني والبان"
+    },
+    {
+      "code": "21022",
+      "wilayaCode": "21",
+      "nameFr": "Ain Bouziane",
+      "nameAr": "عين بوزيان"
+    },
+    {
+      "code": "21023",
+      "wilayaCode": "21",
+      "nameFr": "Ramdane Djamel",
+      "nameAr": "رمضان جمال"
+    },
+    {
+      "code": "21024",
+      "wilayaCode": "21",
+      "nameFr": "Beni Bachir",
+      "nameAr": "بني بشير"
+    },
+    {
+      "code": "21025",
+      "wilayaCode": "21",
+      "nameFr": "Salah Bouchaour",
+      "nameAr": "صالح بوالشعور"
+    },
+    {
+      "code": "21026",
+      "wilayaCode": "21",
+      "nameFr": "Tamalous",
+      "nameAr": "تمالوس"
+    },
+    {
+      "code": "21027",
+      "wilayaCode": "21",
+      "nameFr": "Ain Kechra",
+      "nameAr": "عين قشرة"
+    },
+    {
+      "code": "21028",
+      "wilayaCode": "21",
+      "nameFr": "Oum Toub",
+      "nameAr": "أم الطوب"
+    },
+    {
+      "code": "21029",
+      "wilayaCode": "21",
+      "nameFr": "Bein El Ouiden",
+      "nameAr": "بين الويدان"
+    },
+    {
+      "code": "21030",
+      "wilayaCode": "21",
+      "nameFr": "Filfila",
+      "nameAr": "فلفلة"
+    },
+    {
+      "code": "21031",
+      "wilayaCode": "21",
+      "nameFr": "Cheraia",
+      "nameAr": "الشرايع"
+    },
+    {
+      "code": "21032",
+      "wilayaCode": "21",
+      "nameFr": "Kanoua",
+      "nameAr": "قنواع"
+    },
+    {
+      "code": "21033",
+      "wilayaCode": "21",
+      "nameFr": "El Ghedir",
+      "nameAr": "الغدير"
+    },
+    {
+      "code": "21034",
+      "wilayaCode": "21",
+      "nameFr": "Bouchtata",
+      "nameAr": "بوشطاطة"
+    },
+    {
+      "code": "21035",
+      "wilayaCode": "21",
+      "nameFr": "Ouldja Boulbalout",
+      "nameAr": "الولجة بو البلوط"
+    },
+    {
+      "code": "21036",
+      "wilayaCode": "21",
+      "nameFr": "Kheneg Mayoum",
+      "nameAr": "خنق مايوم"
+    },
+    {
+      "code": "21037",
+      "wilayaCode": "21",
+      "nameFr": "Hamadi Krouma",
+      "nameAr": "حمادي كرومة"
+    },
+    {
+      "code": "21038",
+      "wilayaCode": "21",
+      "nameFr": "El Marsa",
+      "nameAr": "المرسى"
+    },
+    {
+      "code": "22001",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Bel Abbès",
+      "nameAr": "سيدي بلعباس"
+    },
+    {
+      "code": "22002",
+      "wilayaCode": "22",
+      "nameFr": "Tessala",
+      "nameAr": "تسالة"
+    },
+    {
+      "code": "22003",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Brahim",
+      "nameAr": "سيدي ابراهيم"
+    },
+    {
+      "code": "22004",
+      "wilayaCode": "22",
+      "nameFr": "Mostefa Ben Brahim",
+      "nameAr": "مصطفى بن ابراهيم"
+    },
+    {
+      "code": "22005",
+      "wilayaCode": "22",
+      "nameFr": "Telagh",
+      "nameAr": "تلاغ"
+    },
+    {
+      "code": "22006",
+      "wilayaCode": "22",
+      "nameFr": "Mezaourou",
+      "nameAr": "مزاورو"
+    },
+    {
+      "code": "22007",
+      "wilayaCode": "22",
+      "nameFr": "Boukhanafis",
+      "nameAr": "بوخنفيس"
+    },
+    {
+      "code": "22008",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Ali Boussidi",
+      "nameAr": "سيدي علي بوسيدي"
+    },
+    {
+      "code": "22009",
+      "wilayaCode": "22",
+      "nameFr": "Badredine El Mokrani",
+      "nameAr": "بدر الدين المقراني"
+    },
+    {
+      "code": "22010",
+      "wilayaCode": "22",
+      "nameFr": "Marhoum",
+      "nameAr": "مرحوم"
+    },
+    {
+      "code": "22011",
+      "wilayaCode": "22",
+      "nameFr": "Tafissour",
+      "nameAr": "تفسور"
+    },
+    {
+      "code": "22012",
+      "wilayaCode": "22",
+      "nameFr": "Amarnas",
+      "nameAr": "العمارنة"
+    },
+    {
+      "code": "22013",
+      "wilayaCode": "22",
+      "nameFr": "Tilmouni",
+      "nameAr": "تلموني"
+    },
+    {
+      "code": "22014",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Lahcene",
+      "nameAr": "سيدي لحسن"
+    },
+    {
+      "code": "22015",
+      "wilayaCode": "22",
+      "nameFr": "Ain Thrid",
+      "nameAr": "عين التريد"
+    },
+    {
+      "code": "22016",
+      "wilayaCode": "22",
+      "nameFr": "Makedra",
+      "nameAr": "مكدرة"
+    },
+    {
+      "code": "22017",
+      "wilayaCode": "22",
+      "nameFr": "Tenira",
+      "nameAr": "تنيرة"
+    },
+    {
+      "code": "22018",
+      "wilayaCode": "22",
+      "nameFr": "Moulay Slissen",
+      "nameAr": "مولاي سليسن"
+    },
+    {
+      "code": "22019",
+      "wilayaCode": "22",
+      "nameFr": "El Hacaiba",
+      "nameAr": "الحصيبة"
+    },
+    {
+      "code": "22020",
+      "wilayaCode": "22",
+      "nameFr": "Hassi Zehana",
+      "nameAr": "حاسي زهانة"
+    },
+    {
+      "code": "22021",
+      "wilayaCode": "22",
+      "nameFr": "Tabia",
+      "nameAr": "طابية"
+    },
+    {
+      "code": "22022",
+      "wilayaCode": "22",
+      "nameFr": "Merine",
+      "nameAr": "مرين"
+    },
+    {
+      "code": "22023",
+      "wilayaCode": "22",
+      "nameFr": "Ras El Ma",
+      "nameAr": "رأس الماء"
+    },
+    {
+      "code": "22024",
+      "wilayaCode": "22",
+      "nameFr": "Ain Tindamine",
+      "nameAr": "عين تندامين"
+    },
+    {
+      "code": "22025",
+      "wilayaCode": "22",
+      "nameFr": "Ain Kada",
+      "nameAr": "عين قادة"
+    },
+    {
+      "code": "22026",
+      "wilayaCode": "22",
+      "nameFr": "Mcid",
+      "nameAr": "مسيد"
+    },
+    {
+      "code": "22027",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Khaled",
+      "nameAr": "سيدي خالد"
+    },
+    {
+      "code": "22028",
+      "wilayaCode": "22",
+      "nameFr": "Ain El Berd",
+      "nameAr": "عين البرد"
+    },
+    {
+      "code": "22029",
+      "wilayaCode": "22",
+      "nameFr": "Sfissef",
+      "nameAr": "سفيزف"
+    },
+    {
+      "code": "22030",
+      "wilayaCode": "22",
+      "nameFr": "Ain Adden",
+      "nameAr": "عين عدان"
+    },
+    {
+      "code": "22031",
+      "wilayaCode": "22",
+      "nameFr": "Oued Taourira",
+      "nameAr": "واد تاوريرة"
+    },
+    {
+      "code": "22032",
+      "wilayaCode": "22",
+      "nameFr": "Dhaya",
+      "nameAr": "الظاية"
+    },
+    {
+      "code": "22033",
+      "wilayaCode": "22",
+      "nameFr": "Zerouala",
+      "nameAr": "زروالة"
+    },
+    {
+      "code": "22034",
+      "wilayaCode": "22",
+      "nameFr": "Lamtar",
+      "nameAr": "لمطار"
+    },
+    {
+      "code": "22035",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Chaib",
+      "nameAr": "سيدي شعيب"
+    },
+    {
+      "code": "22036",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Dahou",
+      "nameAr": "سيدي دحو"
+    },
+    {
+      "code": "22037",
+      "wilayaCode": "22",
+      "nameFr": "Oued Sbaa",
+      "nameAr": "واد السبع"
+    },
+    {
+      "code": "22038",
+      "wilayaCode": "22",
+      "nameFr": "Boudjebaa El Bordj",
+      "nameAr": "بوجبهة البرج"
+    },
+    {
+      "code": "22039",
+      "wilayaCode": "22",
+      "nameFr": "Sehala Thaoura",
+      "nameAr": "سهالة الثورة"
+    },
+    {
+      "code": "22040",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Yacoub",
+      "nameAr": "سيدي يعقوب"
+    },
+    {
+      "code": "22041",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Hamadouche",
+      "nameAr": "سيدي حمادوش"
+    },
+    {
+      "code": "22042",
+      "wilayaCode": "22",
+      "nameFr": "Belarbi",
+      "nameAr": "بلعربي"
+    },
+    {
+      "code": "22043",
+      "wilayaCode": "22",
+      "nameFr": "Oued Sefioun",
+      "nameAr": "واد سفيون"
+    },
+    {
+      "code": "22044",
+      "wilayaCode": "22",
+      "nameFr": "Teghalimet",
+      "nameAr": "تغاليمت"
+    },
+    {
+      "code": "22045",
+      "wilayaCode": "22",
+      "nameFr": "Ben Badis",
+      "nameAr": "ابن باديس"
+    },
+    {
+      "code": "22046",
+      "wilayaCode": "22",
+      "nameFr": "Sidi Ali Benyoub",
+      "nameAr": "سيدي علي بن يوب"
+    },
+    {
+      "code": "22047",
+      "wilayaCode": "22",
+      "nameFr": "Chetouane Belaila",
+      "nameAr": "شطوان بلايلة"
+    },
+    {
+      "code": "22048",
+      "wilayaCode": "22",
+      "nameFr": "Bir El Hammam",
+      "nameAr": "بئر الحمام"
+    },
+    {
+      "code": "22049",
+      "wilayaCode": "22",
+      "nameFr": "Taoudmout",
+      "nameAr": "تاودموت"
+    },
+    {
+      "code": "22050",
+      "wilayaCode": "22",
+      "nameFr": "Redjem Demouche",
+      "nameAr": "رجم دموش"
+    },
+    {
+      "code": "22051",
+      "wilayaCode": "22",
+      "nameFr": "Benachiba Chelia",
+      "nameAr": "بن عشيبة شلية"
+    },
+    {
+      "code": "22052",
+      "wilayaCode": "22",
+      "nameFr": "Hassi Dahou",
+      "nameAr": "حاسي دحو"
+    },
+    {
+      "code": "23001",
+      "wilayaCode": "23",
+      "nameFr": "Annaba",
+      "nameAr": "عنابة"
+    },
+    {
+      "code": "23002",
+      "wilayaCode": "23",
+      "nameFr": "Berrahel",
+      "nameAr": "برحال"
+    },
+    {
+      "code": "23003",
+      "wilayaCode": "23",
+      "nameFr": "El Hadjar",
+      "nameAr": "الحجار"
+    },
+    {
+      "code": "23004",
+      "wilayaCode": "23",
+      "nameFr": "Eulma",
+      "nameAr": "العلمة"
+    },
+    {
+      "code": "23005",
+      "wilayaCode": "23",
+      "nameFr": "El Bouni",
+      "nameAr": "البوني"
+    },
+    {
+      "code": "23006",
+      "wilayaCode": "23",
+      "nameFr": "Oued El Aneb",
+      "nameAr": "وادي العنب"
+    },
+    {
+      "code": "23007",
+      "wilayaCode": "23",
+      "nameFr": "Cheurfa",
+      "nameAr": "الشرفة"
+    },
+    {
+      "code": "23008",
+      "wilayaCode": "23",
+      "nameFr": "Seraidi",
+      "nameAr": "سرايدي"
+    },
+    {
+      "code": "23009",
+      "wilayaCode": "23",
+      "nameFr": "Ain Berda",
+      "nameAr": "عين الباردة"
+    },
+    {
+      "code": "23010",
+      "wilayaCode": "23",
+      "nameFr": "Chetaibi",
+      "nameAr": "شطايبي"
+    },
+    {
+      "code": "23011",
+      "wilayaCode": "23",
+      "nameFr": "Sidi Amer",
+      "nameAr": "سيدي عمار"
+    },
+    {
+      "code": "23012",
+      "wilayaCode": "23",
+      "nameFr": "Treat",
+      "nameAr": "التريعات"
+    },
+    {
+      "code": "24001",
+      "wilayaCode": "24",
+      "nameFr": "Guelma",
+      "nameAr": "قالمة"
+    },
+    {
+      "code": "24002",
+      "wilayaCode": "24",
+      "nameFr": "Nechmaya",
+      "nameAr": "نشماية"
+    },
+    {
+      "code": "24003",
+      "wilayaCode": "24",
+      "nameFr": "Bouati Mahmoud",
+      "nameAr": "بوعاتي محمود"
+    },
+    {
+      "code": "24004",
+      "wilayaCode": "24",
+      "nameFr": "Oued Zenati",
+      "nameAr": "وادي الزناتي"
+    },
+    {
+      "code": "24005",
+      "wilayaCode": "24",
+      "nameFr": "Tamlouka",
+      "nameAr": "تاملوكة"
+    },
+    {
+      "code": "24006",
+      "wilayaCode": "24",
+      "nameFr": "Oued Fragha",
+      "nameAr": "وادي فراغة"
+    },
+    {
+      "code": "24007",
+      "wilayaCode": "24",
+      "nameFr": "Ain Sandel",
+      "nameAr": "عين صندل"
+    },
+    {
+      "code": "24008",
+      "wilayaCode": "24",
+      "nameFr": "Ras El Agba",
+      "nameAr": "راس العقبة"
+    },
+    {
+      "code": "24009",
+      "wilayaCode": "24",
+      "nameFr": "Dahouara",
+      "nameAr": "الدهوارة"
+    },
+    {
+      "code": "24010",
+      "wilayaCode": "24",
+      "nameFr": "Belkhir",
+      "nameAr": "بلخير"
+    },
+    {
+      "code": "24011",
+      "wilayaCode": "24",
+      "nameFr": "Ben Djarah",
+      "nameAr": "بن جراح"
+    },
+    {
+      "code": "24012",
+      "wilayaCode": "24",
+      "nameFr": "Bou Hamdane",
+      "nameAr": "بوحمدان"
+    },
+    {
+      "code": "24013",
+      "wilayaCode": "24",
+      "nameFr": "Ain Makhlouf",
+      "nameAr": "عين مخلوف"
+    },
+    {
+      "code": "24014",
+      "wilayaCode": "24",
+      "nameFr": "Ain Ben Beida",
+      "nameAr": "عين بن بيضاء"
+    },
+    {
+      "code": "24015",
+      "wilayaCode": "24",
+      "nameFr": "Khezara",
+      "nameAr": "خزارة"
+    },
+    {
+      "code": "24016",
+      "wilayaCode": "24",
+      "nameFr": "Beni Mezline",
+      "nameAr": "بني مزلين"
+    },
+    {
+      "code": "24017",
+      "wilayaCode": "24",
+      "nameFr": "Bou Hachana",
+      "nameAr": "بوحشانة"
+    },
+    {
+      "code": "24018",
+      "wilayaCode": "24",
+      "nameFr": "Guelaat Bou Sbaa",
+      "nameAr": "قلعة بوصبع"
+    },
+    {
+      "code": "24019",
+      "wilayaCode": "24",
+      "nameFr": "Hammam Maskhoutine",
+      "nameAr": "حمام مسخوطين"
+    },
+    {
+      "code": "24020",
+      "wilayaCode": "24",
+      "nameFr": "El Fedjoudj",
+      "nameAr": "الفجوج"
+    },
+    {
+      "code": "24021",
+      "wilayaCode": "24",
+      "nameFr": "Bordj Sabat",
+      "nameAr": "برج صباط"
+    },
+    {
+      "code": "24022",
+      "wilayaCode": "24",
+      "nameFr": "Hamman Nbail",
+      "nameAr": "حمام النبايل"
+    },
+    {
+      "code": "24023",
+      "wilayaCode": "24",
+      "nameFr": "Ain Larbi",
+      "nameAr": "عين العربى"
+    },
+    {
+      "code": "24024",
+      "wilayaCode": "24",
+      "nameFr": "Medjez Amar",
+      "nameAr": "مجاز عمار"
+    },
+    {
+      "code": "24025",
+      "wilayaCode": "24",
+      "nameFr": "Bouchegouf",
+      "nameAr": "بوشقوف"
+    },
+    {
+      "code": "24026",
+      "wilayaCode": "24",
+      "nameFr": "Heliopolis",
+      "nameAr": "ھيليوبوليس"
+    },
+    {
+      "code": "24027",
+      "wilayaCode": "24",
+      "nameFr": "Houari Boumediene",
+      "nameAr": "هواري بومدين"
+    },
+    {
+      "code": "24028",
+      "wilayaCode": "24",
+      "nameFr": "Roknia",
+      "nameAr": "الركنية"
+    },
+    {
+      "code": "24029",
+      "wilayaCode": "24",
+      "nameFr": "Salaoua Announa",
+      "nameAr": "سلاوة عنونة"
+    },
+    {
+      "code": "24030",
+      "wilayaCode": "24",
+      "nameFr": "Medjez Sfa",
+      "nameAr": "مجاز الصفاء"
+    },
+    {
+      "code": "24031",
+      "wilayaCode": "24",
+      "nameFr": "Boumahra Ahmed",
+      "nameAr": "بومهرة أحمد"
+    },
+    {
+      "code": "24032",
+      "wilayaCode": "24",
+      "nameFr": "Ain Reggada",
+      "nameAr": "عين رقادة"
+    },
+    {
+      "code": "24033",
+      "wilayaCode": "24",
+      "nameFr": "Oued Cheham",
+      "nameAr": "وادي الشحم"
+    },
+    {
+      "code": "24034",
+      "wilayaCode": "24",
+      "nameFr": "Djeballah Khemissi",
+      "nameAr": "جبالة لخميسي"
+    },
+    {
+      "code": "25001",
+      "wilayaCode": "25",
+      "nameFr": "Constantine",
+      "nameAr": "قسنطينة"
+    },
+    {
+      "code": "25002",
+      "wilayaCode": "25",
+      "nameFr": "Hamma Bouziane",
+      "nameAr": "حامة بوزيان"
+    },
+    {
+      "code": "25003",
+      "wilayaCode": "25",
+      "nameFr": "Ibn Badis",
+      "nameAr": "إبن باديس"
+    },
+    {
+      "code": "25004",
+      "wilayaCode": "25",
+      "nameFr": "Zighoud Youcef",
+      "nameAr": "زيغود يوسف"
+    },
+    {
+      "code": "25005",
+      "wilayaCode": "25",
+      "nameFr": "Didouche Mourad",
+      "nameAr": "ديدوش مراد"
+    },
+    {
+      "code": "25006",
+      "wilayaCode": "25",
+      "nameFr": "El Khroub",
+      "nameAr": "الخروب"
+    },
+    {
+      "code": "25007",
+      "wilayaCode": "25",
+      "nameFr": "Ain Abid",
+      "nameAr": "عين عبيد"
+    },
+    {
+      "code": "25008",
+      "wilayaCode": "25",
+      "nameFr": "Beni Hamiden",
+      "nameAr": "بني حميدان"
+    },
+    {
+      "code": "25009",
+      "wilayaCode": "25",
+      "nameFr": "Ouled Rahmoune",
+      "nameAr": "أولاد رحمون"
+    },
+    {
+      "code": "25010",
+      "wilayaCode": "25",
+      "nameFr": "Ain Smara",
+      "nameAr": "عين سمارة"
+    },
+    {
+      "code": "25011",
+      "wilayaCode": "25",
+      "nameFr": "Mesaoud Boudjeriou",
+      "nameAr": "مسعود بوجريو"
+    },
+    {
+      "code": "25012",
+      "wilayaCode": "25",
+      "nameFr": "Ibn Ziad",
+      "nameAr": "ابن زياد"
+    },
+    {
+      "code": "26001",
+      "wilayaCode": "26",
+      "nameFr": "Médéa",
+      "nameAr": "المدية"
+    },
+    {
+      "code": "26002",
+      "wilayaCode": "26",
+      "nameFr": "Ouzera",
+      "nameAr": "وزرة"
+    },
+    {
+      "code": "26003",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Maaref",
+      "nameAr": "أولاد معرف"
+    },
+    {
+      "code": "26004",
+      "wilayaCode": "26",
+      "nameFr": "Ain Boucif",
+      "nameAr": "عين بوسيف"
+    },
+    {
+      "code": "26005",
+      "wilayaCode": "26",
+      "nameFr": "Aissaouia",
+      "nameAr": "العيساوية"
+    },
+    {
+      "code": "26006",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Deide",
+      "nameAr": "أولاد دايد"
+    },
+    {
+      "code": "26007",
+      "wilayaCode": "26",
+      "nameFr": "El Omaria",
+      "nameAr": "العمارية"
+    },
+    {
+      "code": "26008",
+      "wilayaCode": "26",
+      "nameFr": "Derrag",
+      "nameAr": "دراڨ"
+    },
+    {
+      "code": "26009",
+      "wilayaCode": "26",
+      "nameFr": "El Guelbelkebir",
+      "nameAr": "القلب الكبير"
+    },
+    {
+      "code": "26010",
+      "wilayaCode": "26",
+      "nameFr": "Bouaiche",
+      "nameAr": "بوعيش"
+    },
+    {
+      "code": "26011",
+      "wilayaCode": "26",
+      "nameFr": "Mezerena",
+      "nameAr": "مزغنة"
+    },
+    {
+      "code": "26012",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Brahim",
+      "nameAr": "أولاد إبراهيم"
+    },
+    {
+      "code": "26013",
+      "wilayaCode": "26",
+      "nameFr": "Tizi Mahdi",
+      "nameAr": "تيزي المهدي"
+    },
+    {
+      "code": "26014",
+      "wilayaCode": "26",
+      "nameFr": "Sidi Ziane",
+      "nameAr": "سيدي زيان"
+    },
+    {
+      "code": "26015",
+      "wilayaCode": "26",
+      "nameFr": "Tamesguida",
+      "nameAr": "تمزڨيدة"
+    },
+    {
+      "code": "26016",
+      "wilayaCode": "26",
+      "nameFr": "El Hamdania",
+      "nameAr": "الحمدانية"
+    },
+    {
+      "code": "26017",
+      "wilayaCode": "26",
+      "nameFr": "Kef Lakhdar",
+      "nameAr": "الكاف الأخضر"
+    },
+    {
+      "code": "26018",
+      "wilayaCode": "26",
+      "nameFr": "Chelalet El Adhaoura",
+      "nameAr": "شلالة العذاورة"
+    },
+    {
+      "code": "26019",
+      "wilayaCode": "26",
+      "nameFr": "Bouskene",
+      "nameAr": "بوسكن"
+    },
+    {
+      "code": "26020",
+      "wilayaCode": "26",
+      "nameFr": "Rebaia",
+      "nameAr": "الربعية"
+    },
+    {
+      "code": "26021",
+      "wilayaCode": "26",
+      "nameFr": "Bouchrahil",
+      "nameAr": "بوشراحيل"
+    },
+    {
+      "code": "26022",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Hellal",
+      "nameAr": "أولاد هلال"
+    },
+    {
+      "code": "26023",
+      "wilayaCode": "26",
+      "nameFr": "Tafraout",
+      "nameAr": "تافراوت"
+    },
+    {
+      "code": "26024",
+      "wilayaCode": "26",
+      "nameFr": "Baata",
+      "nameAr": "بعطة"
+    },
+    {
+      "code": "26025",
+      "wilayaCode": "26",
+      "nameFr": "Boghar",
+      "nameAr": "بوغار"
+    },
+    {
+      "code": "26026",
+      "wilayaCode": "26",
+      "nameFr": "Sidi Naamane",
+      "nameAr": "سيدي نعمان"
+    },
+    {
+      "code": "26027",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Bouachra",
+      "nameAr": "أولاد بوعشرة"
+    },
+    {
+      "code": "26028",
+      "wilayaCode": "26",
+      "nameFr": "Sidi Zahar",
+      "nameAr": "سيدي زهار"
+    },
+    {
+      "code": "26029",
+      "wilayaCode": "26",
+      "nameFr": "Oued Harbil",
+      "nameAr": "وادي حربيل"
+    },
+    {
+      "code": "26030",
+      "wilayaCode": "26",
+      "nameFr": "Benchicao",
+      "nameAr": "بن شكاو"
+    },
+    {
+      "code": "26031",
+      "wilayaCode": "26",
+      "nameFr": "Sidi Damed",
+      "nameAr": "سيدي دامد"
+    },
+    {
+      "code": "26032",
+      "wilayaCode": "26",
+      "nameFr": "Aziz",
+      "nameAr": "عزيز"
+    },
+    {
+      "code": "26033",
+      "wilayaCode": "26",
+      "nameFr": "Souagui",
+      "nameAr": "السواڨي"
+    },
+    {
+      "code": "26034",
+      "wilayaCode": "26",
+      "nameFr": "Zoubiria",
+      "nameAr": "الزبيرية"
+    },
+    {
+      "code": "26035",
+      "wilayaCode": "26",
+      "nameFr": "Ksar El Boukhari",
+      "nameAr": "قصر البخاري"
+    },
+    {
+      "code": "26036",
+      "wilayaCode": "26",
+      "nameFr": "El Azizia",
+      "nameAr": "العزيزية"
+    },
+    {
+      "code": "26037",
+      "wilayaCode": "26",
+      "nameFr": "Djouab",
+      "nameAr": "جواب"
+    },
+    {
+      "code": "26038",
+      "wilayaCode": "26",
+      "nameFr": "Chahbounia",
+      "nameAr": "الشهبونية"
+    },
+    {
+      "code": "26039",
+      "wilayaCode": "26",
+      "nameFr": "Meghraoua",
+      "nameAr": "مغراوة"
+    },
+    {
+      "code": "26040",
+      "wilayaCode": "26",
+      "nameFr": "Cheniguel",
+      "nameAr": "شنيڨل"
+    },
+    {
+      "code": "26041",
+      "wilayaCode": "26",
+      "nameFr": "Ain Ouksir",
+      "nameAr": "عين القصير"
+    },
+    {
+      "code": "26042",
+      "wilayaCode": "26",
+      "nameFr": "Oum El Djalil",
+      "nameAr": "أم الجليل"
+    },
+    {
+      "code": "26043",
+      "wilayaCode": "26",
+      "nameFr": "Ouamri",
+      "nameAr": "عوامري"
+    },
+    {
+      "code": "26044",
+      "wilayaCode": "26",
+      "nameFr": "Si Mahdjoub",
+      "nameAr": "سى المحجوب"
+    },
+    {
+      "code": "26045",
+      "wilayaCode": "26",
+      "nameFr": "Tlatet Eddouair",
+      "nameAr": "ثلاثة الدوائر"
+    },
+    {
+      "code": "26046",
+      "wilayaCode": "26",
+      "nameFr": "Beni Slimane",
+      "nameAr": "بني سليمان"
+    },
+    {
+      "code": "26047",
+      "wilayaCode": "26",
+      "nameFr": "Berrouaghia",
+      "nameAr": "البرواڨية"
+    },
+    {
+      "code": "26048",
+      "wilayaCode": "26",
+      "nameFr": "Seghouane",
+      "nameAr": "سغوان"
+    },
+    {
+      "code": "26049",
+      "wilayaCode": "26",
+      "nameFr": "Meftaha",
+      "nameAr": "المفاتحة"
+    },
+    {
+      "code": "26050",
+      "wilayaCode": "26",
+      "nameFr": "Mihoub",
+      "nameAr": "ميهوب"
+    },
+    {
+      "code": "26051",
+      "wilayaCode": "26",
+      "nameFr": "Boughezoul",
+      "nameAr": "بوغزول"
+    },
+    {
+      "code": "26052",
+      "wilayaCode": "26",
+      "nameFr": "Tablat",
+      "nameAr": "تابلاط"
+    },
+    {
+      "code": "26053",
+      "wilayaCode": "26",
+      "nameFr": "Deux Bassins",
+      "nameAr": "فج الحوضين"
+    },
+    {
+      "code": "26054",
+      "wilayaCode": "26",
+      "nameFr": "Draa Essamar",
+      "nameAr": "ذراع السمار"
+    },
+    {
+      "code": "26055",
+      "wilayaCode": "26",
+      "nameFr": "Sidi Errabia",
+      "nameAr": "سيدي الربيع"
+    },
+    {
+      "code": "26056",
+      "wilayaCode": "26",
+      "nameFr": "Bir Ben Laabed",
+      "nameAr": "بئر بن العابد"
+    },
+    {
+      "code": "26057",
+      "wilayaCode": "26",
+      "nameFr": "El Ouinet",
+      "nameAr": "العوينات"
+    },
+    {
+      "code": "26058",
+      "wilayaCode": "26",
+      "nameFr": "Ouled Antar",
+      "nameAr": "أولاد عنتر"
+    },
+    {
+      "code": "26059",
+      "wilayaCode": "26",
+      "nameFr": "Bouaichoune",
+      "nameAr": "بوعيشون"
+    },
+    {
+      "code": "26060",
+      "wilayaCode": "26",
+      "nameFr": "Hannacha",
+      "nameAr": "حناشة"
+    },
+    {
+      "code": "26061",
+      "wilayaCode": "26",
+      "nameFr": "Sedraia",
+      "nameAr": "سدراية"
+    },
+    {
+      "code": "26062",
+      "wilayaCode": "26",
+      "nameFr": "Medjebar",
+      "nameAr": "مجبر"
+    },
+    {
+      "code": "26063",
+      "wilayaCode": "26",
+      "nameFr": "Khams Djouamaa",
+      "nameAr": "خمس جوامع"
+    },
+    {
+      "code": "26064",
+      "wilayaCode": "26",
+      "nameFr": "Saneg",
+      "nameAr": "سانڨ"
+    },
+    {
+      "code": "27001",
+      "wilayaCode": "27",
+      "nameFr": "Mostaganem",
+      "nameAr": "مستغانم"
+    },
+    {
+      "code": "27002",
+      "wilayaCode": "27",
+      "nameFr": "Sayada",
+      "nameAr": "صيادة"
+    },
+    {
+      "code": "27003",
+      "wilayaCode": "27",
+      "nameFr": "Fornaka",
+      "nameAr": "فرناكة"
+    },
+    {
+      "code": "27004",
+      "wilayaCode": "27",
+      "nameFr": "Stidia",
+      "nameAr": "ستيدية"
+    },
+    {
+      "code": "27005",
+      "wilayaCode": "27",
+      "nameFr": "Ain Nouissy",
+      "nameAr": "عين نويسي"
+    },
+    {
+      "code": "27006",
+      "wilayaCode": "27",
+      "nameFr": "Hassi Maameche",
+      "nameAr": "حاسي مماش"
+    },
+    {
+      "code": "27007",
+      "wilayaCode": "27",
+      "nameFr": "Ain Tadles",
+      "nameAr": "عين تادلس"
+    },
+    {
+      "code": "27008",
+      "wilayaCode": "27",
+      "nameFr": "Sour",
+      "nameAr": "صور"
+    },
+    {
+      "code": "27009",
+      "wilayaCode": "27",
+      "nameFr": "Oued El Kheir",
+      "nameAr": "واد الخير"
+    },
+    {
+      "code": "27010",
+      "wilayaCode": "27",
+      "nameFr": "Sidi Bellater",
+      "nameAr": "سيدي بلعاتر"
+    },
+    {
+      "code": "27011",
+      "wilayaCode": "27",
+      "nameFr": "Kheiredine",
+      "nameAr": "خير الدين"
+    },
+    {
+      "code": "27012",
+      "wilayaCode": "27",
+      "nameFr": "Sidi Ali",
+      "nameAr": "سيدي علي"
+    },
+    {
+      "code": "27013",
+      "wilayaCode": "27",
+      "nameFr": "Abdelmalek Ramdane",
+      "nameAr": "عبد المالك رمضان"
+    },
+    {
+      "code": "27014",
+      "wilayaCode": "27",
+      "nameFr": "Hadjadj",
+      "nameAr": "حجاج"
+    },
+    {
+      "code": "27015",
+      "wilayaCode": "27",
+      "nameFr": "Nekmaria",
+      "nameAr": "نقمارية"
+    },
+    {
+      "code": "27016",
+      "wilayaCode": "27",
+      "nameFr": "Sidi Lakhdar",
+      "nameAr": "سيدي لخضر"
+    },
+    {
+      "code": "27017",
+      "wilayaCode": "27",
+      "nameFr": "Achaacha",
+      "nameAr": "عشعاشة"
+    },
+    {
+      "code": "27018",
+      "wilayaCode": "27",
+      "nameFr": "Khadra",
+      "nameAr": "خضراء"
+    },
+    {
+      "code": "27019",
+      "wilayaCode": "27",
+      "nameFr": "Bouguirat",
+      "nameAr": "بوقيراط"
+    },
+    {
+      "code": "27020",
+      "wilayaCode": "27",
+      "nameFr": "Sirat",
+      "nameAr": "سيرات"
+    },
+    {
+      "code": "27021",
+      "wilayaCode": "27",
+      "nameFr": "Ain Sidi Cherif",
+      "nameAr": "عين سيدي شريف"
+    },
+    {
+      "code": "27022",
+      "wilayaCode": "27",
+      "nameFr": "Mesra",
+      "nameAr": "ماسرة"
+    },
+    {
+      "code": "27023",
+      "wilayaCode": "27",
+      "nameFr": "Mansourah",
+      "nameAr": "منصورة"
+    },
+    {
+      "code": "27024",
+      "wilayaCode": "27",
+      "nameFr": "Souaflia",
+      "nameAr": "سوافلية"
+    },
+    {
+      "code": "27025",
+      "wilayaCode": "27",
+      "nameFr": "Ouled Boughalem",
+      "nameAr": "أوالد بوغالم"
+    },
+    {
+      "code": "27026",
+      "wilayaCode": "27",
+      "nameFr": "Ouled Maallah",
+      "nameAr": "أولاد مع اللّه"
+    },
+    {
+      "code": "27027",
+      "wilayaCode": "27",
+      "nameFr": "Mezghrane",
+      "nameAr": "مزغران"
+    },
+    {
+      "code": "27028",
+      "wilayaCode": "27",
+      "nameFr": "Ain Boudinar",
+      "nameAr": "عين بودينار"
+    },
+    {
+      "code": "27029",
+      "wilayaCode": "27",
+      "nameFr": "Tazgait",
+      "nameAr": "تزقايت"
+    },
+    {
+      "code": "27030",
+      "wilayaCode": "27",
+      "nameFr": "Safsaf",
+      "nameAr": "صفصاف"
+    },
+    {
+      "code": "27031",
+      "wilayaCode": "27",
+      "nameFr": "Touahria",
+      "nameAr": "طواھيرية"
+    },
+    {
+      "code": "27032",
+      "wilayaCode": "27",
+      "nameFr": "El Hassiane",
+      "nameAr": "الحسيان"
+    },
+    {
+      "code": "28001",
+      "wilayaCode": "28",
+      "nameFr": "Msila",
+      "nameAr": "المسيلة"
+    },
+    {
+      "code": "28002",
+      "wilayaCode": "28",
+      "nameFr": "Maadid",
+      "nameAr": "المعاضيد"
+    },
+    {
+      "code": "28003",
+      "wilayaCode": "28",
+      "nameFr": "Hammam Dhalaa",
+      "nameAr": "حمـام الضلعة"
+    },
+    {
+      "code": "28004",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Derradj",
+      "nameAr": "أولاد دراج"
+    },
+    {
+      "code": "28005",
+      "wilayaCode": "28",
+      "nameFr": "Tarmount",
+      "nameAr": "تارمونت"
+    },
+    {
+      "code": "28006",
+      "wilayaCode": "28",
+      "nameFr": "Mtarfa",
+      "nameAr": "مطارفة"
+    },
+    {
+      "code": "28007",
+      "wilayaCode": "28",
+      "nameFr": "Khoubana",
+      "nameAr": "خبانة"
+    },
+    {
+      "code": "28008",
+      "wilayaCode": "28",
+      "nameFr": "M'cif",
+      "nameAr": "مسيف"
+    },
+    {
+      "code": "28009",
+      "wilayaCode": "28",
+      "nameFr": "Chellal",
+      "nameAr": "شلال"
+    },
+    {
+      "code": "28010",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Madhi",
+      "nameAr": "أولاد مـاضي"
+    },
+    {
+      "code": "28011",
+      "wilayaCode": "28",
+      "nameFr": "Magra",
+      "nameAr": "مقرة"
+    },
+    {
+      "code": "28012",
+      "wilayaCode": "28",
+      "nameFr": "Berhoum",
+      "nameAr": "برهوم"
+    },
+    {
+      "code": "28013",
+      "wilayaCode": "28",
+      "nameFr": "Ain Khadra",
+      "nameAr": "عين الخضراء"
+    },
+    {
+      "code": "28014",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Addi Guebala",
+      "nameAr": "اولاد عدي لقبالة"
+    },
+    {
+      "code": "28015",
+      "wilayaCode": "28",
+      "nameFr": "Belaiba",
+      "nameAr": "بلعايبة"
+    },
+    {
+      "code": "28016",
+      "wilayaCode": "28",
+      "nameFr": "Sidi Aissa",
+      "nameAr": "سيدي عيسى"
+    },
+    {
+      "code": "28017",
+      "wilayaCode": "28",
+      "nameFr": "Ain El Hadjel",
+      "nameAr": "عين الحجل"
+    },
+    {
+      "code": "28018",
+      "wilayaCode": "28",
+      "nameFr": "Sidi Hadjeres",
+      "nameAr": "سيدي ھجرس"
+    },
+    {
+      "code": "28019",
+      "wilayaCode": "28",
+      "nameFr": "Ouanougha",
+      "nameAr": "ونوغة"
+    },
+    {
+      "code": "28020",
+      "wilayaCode": "28",
+      "nameFr": "Bou Saada",
+      "nameAr": "بوسعادة"
+    },
+    {
+      "code": "28021",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Sidi Brahim",
+      "nameAr": "أولاد سيدي ابراهيم"
+    },
+    {
+      "code": "28022",
+      "wilayaCode": "28",
+      "nameFr": "Sidi Ameur",
+      "nameAr": "سيدي عامر"
+    },
+    {
+      "code": "28023",
+      "wilayaCode": "28",
+      "nameFr": "Tamsa",
+      "nameAr": "تامسة"
+    },
+    {
+      "code": "28024",
+      "wilayaCode": "28",
+      "nameFr": "Ben Srour",
+      "nameAr": "بن سرور"
+    },
+    {
+      "code": "28025",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Slimane",
+      "nameAr": "أولاد سليمان"
+    },
+    {
+      "code": "28026",
+      "wilayaCode": "28",
+      "nameFr": "El Houamed",
+      "nameAr": "الحوامد"
+    },
+    {
+      "code": "28027",
+      "wilayaCode": "28",
+      "nameFr": "El Hamel",
+      "nameAr": "الهامل"
+    },
+    {
+      "code": "28028",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Mansour",
+      "nameAr": "أولاد منصور"
+    },
+    {
+      "code": "28029",
+      "wilayaCode": "28",
+      "nameFr": "Maarif",
+      "nameAr": "المعاريف"
+    },
+    {
+      "code": "28030",
+      "wilayaCode": "28",
+      "nameFr": "Dehahna",
+      "nameAr": "الدهاهنة"
+    },
+    {
+      "code": "28031",
+      "wilayaCode": "28",
+      "nameFr": "Bouti Sayah",
+      "nameAr": "بوطي السايح"
+    },
+    {
+      "code": "28032",
+      "wilayaCode": "28",
+      "nameFr": "Khettouti Sed Djir",
+      "nameAr": "خطوطي سد الجير"
+    },
+    {
+      "code": "28033",
+      "wilayaCode": "28",
+      "nameFr": "Zarzour",
+      "nameAr": "الزرزور"
+    },
+    {
+      "code": "28034",
+      "wilayaCode": "28",
+      "nameFr": "Oued Chair",
+      "nameAr": "محمد بوضياف"
+    },
+    {
+      "code": "28035",
+      "wilayaCode": "28",
+      "nameFr": "Benzouh",
+      "nameAr": "بن الزوه"
+    },
+    {
+      "code": "28036",
+      "wilayaCode": "28",
+      "nameFr": "Bir Foda",
+      "nameAr": "بير الفضة"
+    },
+    {
+      "code": "28037",
+      "wilayaCode": "28",
+      "nameFr": "Ain Fares",
+      "nameAr": "عين فارس"
+    },
+    {
+      "code": "28038",
+      "wilayaCode": "28",
+      "nameFr": "Sidi Mhamed",
+      "nameAr": "سيدي محمد"
+    },
+    {
+      "code": "28039",
+      "wilayaCode": "28",
+      "nameFr": "Ouled Atia",
+      "nameAr": "منعة"
+    },
+    {
+      "code": "28040",
+      "wilayaCode": "28",
+      "nameFr": "Souamaa",
+      "nameAr": "الصوامع"
+    },
+    {
+      "code": "28041",
+      "wilayaCode": "28",
+      "nameFr": "Ain El Melh",
+      "nameAr": "عين الملح"
+    },
+    {
+      "code": "28042",
+      "wilayaCode": "28",
+      "nameFr": "Medjedel",
+      "nameAr": "مجدل"
+    },
+    {
+      "code": "28043",
+      "wilayaCode": "28",
+      "nameFr": "Slim",
+      "nameAr": "سليم"
+    },
+    {
+      "code": "28044",
+      "wilayaCode": "28",
+      "nameFr": "Ain Errich",
+      "nameAr": "عين الريش"
+    },
+    {
+      "code": "28045",
+      "wilayaCode": "28",
+      "nameFr": "Beni Ilmane",
+      "nameAr": "بنى يلمان"
+    },
+    {
+      "code": "28046",
+      "wilayaCode": "28",
+      "nameFr": "Oultene",
+      "nameAr": "ولتام"
+    },
+    {
+      "code": "28047",
+      "wilayaCode": "28",
+      "nameFr": "Djebel Messaad",
+      "nameAr": "جبل مساعد"
+    },
+    {
+      "code": "29001",
+      "wilayaCode": "29",
+      "nameFr": "Mascara",
+      "nameAr": "مـعـسـكـر"
+    },
+    {
+      "code": "29002",
+      "wilayaCode": "29",
+      "nameFr": "Bou Hanifia",
+      "nameAr": "بوحنيفية"
+    },
+    {
+      "code": "29003",
+      "wilayaCode": "29",
+      "nameFr": "Tizi",
+      "nameAr": "تيزي"
+    },
+    {
+      "code": "29004",
+      "wilayaCode": "29",
+      "nameFr": "Hacine",
+      "nameAr": "حسين"
+    },
+    {
+      "code": "29005",
+      "wilayaCode": "29",
+      "nameFr": "Maoussa",
+      "nameAr": "ماوسة"
+    },
+    {
+      "code": "29006",
+      "wilayaCode": "29",
+      "nameFr": "Teghennif",
+      "nameAr": "تيغنيف"
+    },
+    {
+      "code": "29007",
+      "wilayaCode": "29",
+      "nameFr": "El Hachem",
+      "nameAr": "الهاشم"
+    },
+    {
+      "code": "29008",
+      "wilayaCode": "29",
+      "nameFr": "Sidi Kada",
+      "nameAr": "سيدي قادة"
+    },
+    {
+      "code": "29009",
+      "wilayaCode": "29",
+      "nameFr": "Zelmata",
+      "nameAr": "زلماطة"
+    },
+    {
+      "code": "29010",
+      "wilayaCode": "29",
+      "nameFr": "Oued El Abtal",
+      "nameAr": "واد الأبطال"
+    },
+    {
+      "code": "29011",
+      "wilayaCode": "29",
+      "nameFr": "Ain Ferah",
+      "nameAr": "عين فراح"
+    },
+    {
+      "code": "29012",
+      "wilayaCode": "29",
+      "nameFr": "Ghriss",
+      "nameAr": "غريس"
+    },
+    {
+      "code": "29013",
+      "wilayaCode": "29",
+      "nameFr": "Froha",
+      "nameAr": "فروحة"
+    },
+    {
+      "code": "29014",
+      "wilayaCode": "29",
+      "nameFr": "Matemore",
+      "nameAr": "مطمور"
+    },
+    {
+      "code": "29015",
+      "wilayaCode": "29",
+      "nameFr": "Makdha",
+      "nameAr": "ماقضة"
+    },
+    {
+      "code": "29016",
+      "wilayaCode": "29",
+      "nameFr": "Sidi Boussaid",
+      "nameAr": "سيدي بوسعيد"
+    },
+    {
+      "code": "29017",
+      "wilayaCode": "29",
+      "nameFr": "El Bordj",
+      "nameAr": "البرج"
+    },
+    {
+      "code": "29018",
+      "wilayaCode": "29",
+      "nameFr": "Ain Fekan",
+      "nameAr": "عين فكان"
+    },
+    {
+      "code": "29019",
+      "wilayaCode": "29",
+      "nameFr": "Benian",
+      "nameAr": "بنيان"
+    },
+    {
+      "code": "29020",
+      "wilayaCode": "29",
+      "nameFr": "Khalouia",
+      "nameAr": "خلوية"
+    },
+    {
+      "code": "29021",
+      "wilayaCode": "29",
+      "nameFr": "El Menaouer",
+      "nameAr": "المناور"
+    },
+    {
+      "code": "29022",
+      "wilayaCode": "29",
+      "nameFr": "Oued Taria",
+      "nameAr": "واد التاغية"
+    },
+    {
+      "code": "29023",
+      "wilayaCode": "29",
+      "nameFr": "Aouf",
+      "nameAr": "عوف"
+    },
+    {
+      "code": "29024",
+      "wilayaCode": "29",
+      "nameFr": "Ain Fares",
+      "nameAr": "عين فارس"
+    },
+    {
+      "code": "29025",
+      "wilayaCode": "29",
+      "nameFr": "Ain Frass",
+      "nameAr": "عين فراس"
+    },
+    {
+      "code": "29026",
+      "wilayaCode": "29",
+      "nameFr": "Sig",
+      "nameAr": "سيڨ"
+    },
+    {
+      "code": "29027",
+      "wilayaCode": "29",
+      "nameFr": "Oggaz",
+      "nameAr": "عقاز"
+    },
+    {
+      "code": "29028",
+      "wilayaCode": "29",
+      "nameFr": "Alaimia",
+      "nameAr": "العلايمية"
+    },
+    {
+      "code": "29029",
+      "wilayaCode": "29",
+      "nameFr": "El Gaada",
+      "nameAr": "القعدة"
+    },
+    {
+      "code": "29030",
+      "wilayaCode": "29",
+      "nameFr": "Zahana",
+      "nameAr": "زھانة"
+    },
+    {
+      "code": "29031",
+      "wilayaCode": "29",
+      "nameFr": "Mohammadia",
+      "nameAr": "المحمدية"
+    },
+    {
+      "code": "29032",
+      "wilayaCode": "29",
+      "nameFr": "Sidi Abdelmoumene",
+      "nameAr": "سيدي عبد المومن"
+    },
+    {
+      "code": "29033",
+      "wilayaCode": "29",
+      "nameFr": "Ferraguig",
+      "nameAr": "فرقيق"
+    },
+    {
+      "code": "29034",
+      "wilayaCode": "29",
+      "nameFr": "El Ghomri",
+      "nameAr": "الغمري"
+    },
+    {
+      "code": "29035",
+      "wilayaCode": "29",
+      "nameFr": "Sedjerara",
+      "nameAr": "سجرارة"
+    },
+    {
+      "code": "29036",
+      "wilayaCode": "29",
+      "nameFr": "Moctadouz",
+      "nameAr": "مقطع الدوز"
+    },
+    {
+      "code": "29037",
+      "wilayaCode": "29",
+      "nameFr": "Bou Henni",
+      "nameAr": "بوهني"
+    },
+    {
+      "code": "29038",
+      "wilayaCode": "29",
+      "nameFr": "Guettena",
+      "nameAr": "القيطنة"
+    },
+    {
+      "code": "29039",
+      "wilayaCode": "29",
+      "nameFr": "El Mamounia",
+      "nameAr": "المامونية"
+    },
+    {
+      "code": "29040",
+      "wilayaCode": "29",
+      "nameFr": "El Keurt",
+      "nameAr": "الكرط"
+    },
+    {
+      "code": "29041",
+      "wilayaCode": "29",
+      "nameFr": "Gharrous",
+      "nameAr": "غروس"
+    },
+    {
+      "code": "29042",
+      "wilayaCode": "29",
+      "nameFr": "Gherdjoum",
+      "nameAr": "ڤرجوم"
+    },
+    {
+      "code": "29043",
+      "wilayaCode": "29",
+      "nameFr": "Chorfa",
+      "nameAr": "الشرفة"
+    },
+    {
+      "code": "29044",
+      "wilayaCode": "29",
+      "nameFr": "Ras Ain Amirouche",
+      "nameAr": "رأس العين عميروش"
+    },
+    {
+      "code": "29045",
+      "wilayaCode": "29",
+      "nameFr": "Nesmot",
+      "nameAr": "نسموط"
+    },
+    {
+      "code": "29046",
+      "wilayaCode": "29",
+      "nameFr": "Sidi Abdeldjebar",
+      "nameAr": "سيدي عبد الجبار"
+    },
+    {
+      "code": "29047",
+      "wilayaCode": "29",
+      "nameFr": "Sehailia",
+      "nameAr": "سحايلية"
+    },
+    {
+      "code": "30001",
+      "wilayaCode": "30",
+      "nameFr": "Ouargla",
+      "nameAr": "ورڨلة"
+    },
+    {
+      "code": "30002",
+      "wilayaCode": "30",
+      "nameFr": "Ain Beida",
+      "nameAr": "عين البيضاء"
+    },
+    {
+      "code": "30003",
+      "wilayaCode": "30",
+      "nameFr": "Ngoussa",
+      "nameAr": "نقوسة"
+    },
+    {
+      "code": "30004",
+      "wilayaCode": "30",
+      "nameFr": "Hassi Messaoud",
+      "nameAr": "حاسي مسعود"
+    },
+    {
+      "code": "30005",
+      "wilayaCode": "30",
+      "nameFr": "Rouissat",
+      "nameAr": "الرويسات"
+    },
+    {
+      "code": "30006",
+      "wilayaCode": "30",
+      "nameFr": "Balidat Ameur",
+      "nameAr": "بليدة عامر"
+    },
+    {
+      "code": "30007",
+      "wilayaCode": "30",
+      "nameFr": "Tebesbest",
+      "nameAr": "تبسبست"
+    },
+    {
+      "code": "30008",
+      "wilayaCode": "30",
+      "nameFr": "Nezla",
+      "nameAr": "نزلة"
+    },
+    {
+      "code": "30009",
+      "wilayaCode": "30",
+      "nameFr": "Zaouia El Abidia",
+      "nameAr": "الزاوية العابدية"
+    },
+    {
+      "code": "30010",
+      "wilayaCode": "30",
+      "nameFr": "Sidi Slimane",
+      "nameAr": "سيدي سليمان"
+    },
+    {
+      "code": "30011",
+      "wilayaCode": "30",
+      "nameFr": "Sidi Khouiled",
+      "nameAr": "سيدي خويلد"
+    },
+    {
+      "code": "30012",
+      "wilayaCode": "30",
+      "nameFr": "Hassi Ben Abdellah",
+      "nameAr": "حاسي بن عبد ﷲ"
+    },
+    {
+      "code": "30013",
+      "wilayaCode": "30",
+      "nameFr": "Touggourt",
+      "nameAr": "توقرت"
+    },
+    {
+      "code": "30014",
+      "wilayaCode": "30",
+      "nameFr": "El Hadjira",
+      "nameAr": "الحجيرة"
+    },
+    {
+      "code": "30015",
+      "wilayaCode": "30",
+      "nameFr": "Taibet",
+      "nameAr": "الطيبات"
+    },
+    {
+      "code": "30016",
+      "wilayaCode": "30",
+      "nameFr": "Tamacine",
+      "nameAr": "تماسين"
+    },
+    {
+      "code": "30017",
+      "wilayaCode": "30",
+      "nameFr": "Benaceur",
+      "nameAr": "بن ناصر"
+    },
+    {
+      "code": "30018",
+      "wilayaCode": "30",
+      "nameFr": "Mnaguer",
+      "nameAr": "المنقر"
+    },
+    {
+      "code": "30019",
+      "wilayaCode": "30",
+      "nameFr": "Megarine",
+      "nameAr": "المقارين"
+    },
+    {
+      "code": "30020",
+      "wilayaCode": "30",
+      "nameFr": "El Allia",
+      "nameAr": "العالية"
+    },
+    {
+      "code": "30021",
+      "wilayaCode": "30",
+      "nameFr": "El Borma",
+      "nameAr": "البرمة"
+    },
+    {
+      "code": "31001",
+      "wilayaCode": "31",
+      "nameFr": "Oran",
+      "nameAr": "وهران"
+    },
+    {
+      "code": "31002",
+      "wilayaCode": "31",
+      "nameFr": "Gdyel",
+      "nameAr": "ڨديل"
+    },
+    {
+      "code": "31003",
+      "wilayaCode": "31",
+      "nameFr": "Bir El Djir",
+      "nameAr": "بئر الجير"
+    },
+    {
+      "code": "31004",
+      "wilayaCode": "31",
+      "nameFr": "Hassi Bounif",
+      "nameAr": "حاسيْ بُونِيف"
+    },
+    {
+      "code": "31005",
+      "wilayaCode": "31",
+      "nameFr": "Es Senia",
+      "nameAr": "السانية"
+    },
+    {
+      "code": "31006",
+      "wilayaCode": "31",
+      "nameFr": "Arzew",
+      "nameAr": "أرزيو"
+    },
+    {
+      "code": "31007",
+      "wilayaCode": "31",
+      "nameFr": "Bethioua",
+      "nameAr": "ﺑﻃﻴﻭة"
+    },
+    {
+      "code": "31008",
+      "wilayaCode": "31",
+      "nameFr": "Marsat El Hadjadj",
+      "nameAr": "مَرس ألحَجَاج"
+    },
+    {
+      "code": "31009",
+      "wilayaCode": "31",
+      "nameFr": "Ain Turk",
+      "nameAr": "عيْن التُرْكْ"
+    },
+    {
+      "code": "31010",
+      "wilayaCode": "31",
+      "nameFr": "El Ancar",
+      "nameAr": "العنصر"
+    },
+    {
+      "code": "31011",
+      "wilayaCode": "31",
+      "nameFr": "Oued Tlelat",
+      "nameAr": "وادى تليلات"
+    },
+    {
+      "code": "31012",
+      "wilayaCode": "31",
+      "nameFr": "Tafraoui",
+      "nameAr": "طفراوي"
+    },
+    {
+      "code": "31013",
+      "wilayaCode": "31",
+      "nameFr": "Sidi Chami",
+      "nameAr": "سيدي الشحمي"
+    },
+    {
+      "code": "31014",
+      "wilayaCode": "31",
+      "nameFr": "Boufatis",
+      "nameAr": "بوفاطيس"
+    },
+    {
+      "code": "31015",
+      "wilayaCode": "31",
+      "nameFr": "Mers El Kebir",
+      "nameAr": "المرسى الكبير"
+    },
+    {
+      "code": "31016",
+      "wilayaCode": "31",
+      "nameFr": "Bousfer",
+      "nameAr": "بوسفر"
+    },
+    {
+      "code": "31017",
+      "wilayaCode": "31",
+      "nameFr": "El Karma",
+      "nameAr": "الكرمة"
+    },
+    {
+      "code": "31018",
+      "wilayaCode": "31",
+      "nameFr": "El Braya",
+      "nameAr": "ألبْرَيَ"
+    },
+    {
+      "code": "31019",
+      "wilayaCode": "31",
+      "nameFr": "Hassi Ben Okba",
+      "nameAr": "حاسي بن عقبة"
+    },
+    {
+      "code": "31020",
+      "wilayaCode": "31",
+      "nameFr": "Ben Freha",
+      "nameAr": "بن فريحة"
+    },
+    {
+      "code": "31021",
+      "wilayaCode": "31",
+      "nameFr": "Hassi Mefsoukh",
+      "nameAr": "حاسي مفسوخ"
+    },
+    {
+      "code": "31022",
+      "wilayaCode": "31",
+      "nameFr": "Sidi Ben Yabka",
+      "nameAr": "سيدي بن يبقى"
+    },
+    {
+      "code": "31023",
+      "wilayaCode": "31",
+      "nameFr": "Messerghin",
+      "nameAr": "مسرغين"
+    },
+    {
+      "code": "31024",
+      "wilayaCode": "31",
+      "nameFr": "Boutlelis",
+      "nameAr": "بوتليليس"
+    },
+    {
+      "code": "31025",
+      "wilayaCode": "31",
+      "nameFr": "Ain Kerma",
+      "nameAr": "عين الكرمة"
+    },
+    {
+      "code": "31026",
+      "wilayaCode": "31",
+      "nameFr": "Ain Biya",
+      "nameAr": "عين البية"
+    },
+    {
+      "code": "32001",
+      "wilayaCode": "32",
+      "nameFr": "El Bayadh",
+      "nameAr": "الـبـيـض"
+    },
+    {
+      "code": "32002",
+      "wilayaCode": "32",
+      "nameFr": "Rogassa",
+      "nameAr": "روقاصة"
+    },
+    {
+      "code": "32003",
+      "wilayaCode": "32",
+      "nameFr": "Stitten",
+      "nameAr": "ستيتين"
+    },
+    {
+      "code": "32004",
+      "wilayaCode": "32",
+      "nameFr": "Brezina",
+      "nameAr": "بريزينة"
+    },
+    {
+      "code": "32005",
+      "wilayaCode": "32",
+      "nameFr": "Ghassoul",
+      "nameAr": "غسول"
+    },
+    {
+      "code": "32006",
+      "wilayaCode": "32",
+      "nameFr": "Boualem",
+      "nameAr": "بوعلام"
+    },
+    {
+      "code": "32007",
+      "wilayaCode": "32",
+      "nameFr": "El Abiodh Sidi Cheikh",
+      "nameAr": "الابيض سيدي الشيخ"
+    },
+    {
+      "code": "32008",
+      "wilayaCode": "32",
+      "nameFr": "Ain El Orak",
+      "nameAr": "عين العراك"
+    },
+    {
+      "code": "32009",
+      "wilayaCode": "32",
+      "nameFr": "Arbaouat",
+      "nameAr": "أربوات"
+    },
+    {
+      "code": "32010",
+      "wilayaCode": "32",
+      "nameFr": "Bougtoub",
+      "nameAr": "بوقطب"
+    },
+    {
+      "code": "32011",
+      "wilayaCode": "32",
+      "nameFr": "El Kheither",
+      "nameAr": "الخيثر"
+    },
+    {
+      "code": "32012",
+      "wilayaCode": "32",
+      "nameFr": "Kef El Ahmar",
+      "nameAr": "الكاف الاحمر"
+    },
+    {
+      "code": "32013",
+      "wilayaCode": "32",
+      "nameFr": "Boussemghoun",
+      "nameAr": "بوسمغون"
+    },
+    {
+      "code": "32014",
+      "wilayaCode": "32",
+      "nameFr": "Chellala",
+      "nameAr": "شلالة"
+    },
+    {
+      "code": "32015",
+      "wilayaCode": "32",
+      "nameFr": "Krakda",
+      "nameAr": "كراكدة"
+    },
+    {
+      "code": "32016",
+      "wilayaCode": "32",
+      "nameFr": "El Bnoud",
+      "nameAr": "البنود"
+    },
+    {
+      "code": "32017",
+      "wilayaCode": "32",
+      "nameFr": "Cheguig",
+      "nameAr": "الشقيق"
+    },
+    {
+      "code": "32018",
+      "wilayaCode": "32",
+      "nameFr": "Sidi Ameur",
+      "nameAr": "سيدي عامر"
+    },
+    {
+      "code": "32019",
+      "wilayaCode": "32",
+      "nameFr": "El Mehara",
+      "nameAr": "المھارة"
+    },
+    {
+      "code": "32020",
+      "wilayaCode": "32",
+      "nameFr": "Tousmouline",
+      "nameAr": "توسمولين"
+    },
+    {
+      "code": "32021",
+      "wilayaCode": "32",
+      "nameFr": "Sidi Slimane",
+      "nameAr": "سيدي سليمان"
+    },
+    {
+      "code": "32022",
+      "wilayaCode": "32",
+      "nameFr": "Sidi Tifour",
+      "nameAr": "سيدي طيفور"
+    },
+    {
+      "code": "33001",
+      "wilayaCode": "33",
+      "nameFr": "Illizi",
+      "nameAr": "إلـيـزي"
+    },
+    {
+      "code": "33002",
+      "wilayaCode": "33",
+      "nameFr": "Djanet",
+      "nameAr": "جانت"
+    },
+    {
+      "code": "33003",
+      "wilayaCode": "33",
+      "nameFr": "Debdeb",
+      "nameAr": "دبداب"
+    },
+    {
+      "code": "33004",
+      "wilayaCode": "33",
+      "nameFr": "Bordj Omar Driss",
+      "nameAr": "برج عمر ادريس"
+    },
+    {
+      "code": "33005",
+      "wilayaCode": "33",
+      "nameFr": "Bordj El Haouasse",
+      "nameAr": "برج الحواس"
+    },
+    {
+      "code": "33006",
+      "wilayaCode": "33",
+      "nameFr": "In Amenas",
+      "nameAr": "إن أميناس"
+    },
+    {
+      "code": "34001",
+      "wilayaCode": "34",
+      "nameFr": "Bordj Bou Arreridj",
+      "nameAr": "برج بوعريريج"
+    },
+    {
+      "code": "34002",
+      "wilayaCode": "34",
+      "nameFr": "Ras El Oued",
+      "nameAr": "رأس الوادي"
+    },
+    {
+      "code": "34003",
+      "wilayaCode": "34",
+      "nameFr": "Bordj Zemoura",
+      "nameAr": "برج زمورة"
+    },
+    {
+      "code": "34004",
+      "wilayaCode": "34",
+      "nameFr": "Mansoura",
+      "nameAr": "منصورة"
+    },
+    {
+      "code": "34005",
+      "wilayaCode": "34",
+      "nameFr": "El Mhir",
+      "nameAr": "المھير"
+    },
+    {
+      "code": "34006",
+      "wilayaCode": "34",
+      "nameFr": "Ben Daoud",
+      "nameAr": "بن داود"
+    },
+    {
+      "code": "34007",
+      "wilayaCode": "34",
+      "nameFr": "El Achir",
+      "nameAr": "العشير"
+    },
+    {
+      "code": "34008",
+      "wilayaCode": "34",
+      "nameFr": "Ain Taghrout",
+      "nameAr": "عين تاغروت"
+    },
+    {
+      "code": "34009",
+      "wilayaCode": "34",
+      "nameFr": "Bordj Ghdir",
+      "nameAr": "برج غدير"
+    },
+    {
+      "code": "34010",
+      "wilayaCode": "34",
+      "nameFr": "Sidi Embarek",
+      "nameAr": "سيدي مبارك"
+    },
+    {
+      "code": "34011",
+      "wilayaCode": "34",
+      "nameFr": "El Hamadia",
+      "nameAr": "الحمادية"
+    },
+    {
+      "code": "34012",
+      "wilayaCode": "34",
+      "nameFr": "Belimour",
+      "nameAr": "بليمور"
+    },
+    {
+      "code": "34013",
+      "wilayaCode": "34",
+      "nameFr": "Medjana",
+      "nameAr": "مجانة"
+    },
+    {
+      "code": "34014",
+      "wilayaCode": "34",
+      "nameFr": "Teniet En Nasr",
+      "nameAr": "ثنية النصر"
+    },
+    {
+      "code": "34015",
+      "wilayaCode": "34",
+      "nameFr": "Djaafra",
+      "nameAr": "جعافرة"
+    },
+    {
+      "code": "34016",
+      "wilayaCode": "34",
+      "nameFr": "El Main",
+      "nameAr": "إلماين"
+    },
+    {
+      "code": "34017",
+      "wilayaCode": "34",
+      "nameFr": "Ouled Brahem",
+      "nameAr": "أولاد ابراھم"
+    },
+    {
+      "code": "34018",
+      "wilayaCode": "34",
+      "nameFr": "Ouled Dahmane",
+      "nameAr": "أولاد دحمان"
+    },
+    {
+      "code": "34019",
+      "wilayaCode": "34",
+      "nameFr": "Hasnaoua",
+      "nameAr": "حسناوة"
+    },
+    {
+      "code": "34020",
+      "wilayaCode": "34",
+      "nameFr": "Khelil",
+      "nameAr": "خليل"
+    },
+    {
+      "code": "34021",
+      "wilayaCode": "34",
+      "nameFr": "Taglait",
+      "nameAr": "تاقلعيت"
+    },
+    {
+      "code": "34022",
+      "wilayaCode": "34",
+      "nameFr": "Ksour",
+      "nameAr": "القصور"
+    },
+    {
+      "code": "34023",
+      "wilayaCode": "34",
+      "nameFr": "Ouled Sidi Brahim",
+      "nameAr": "آث سيذى پراهم."
+    },
+    {
+      "code": "34024",
+      "wilayaCode": "34",
+      "nameFr": "Tafreg",
+      "nameAr": "تفرڨ"
+    },
+    {
+      "code": "34025",
+      "wilayaCode": "34",
+      "nameFr": "Colla",
+      "nameAr": "القلة"
+    },
+    {
+      "code": "34026",
+      "wilayaCode": "34",
+      "nameFr": "Tixter",
+      "nameAr": "تقصطر"
+    },
+    {
+      "code": "34027",
+      "wilayaCode": "34",
+      "nameFr": "El Ach",
+      "nameAr": "العش"
+    },
+    {
+      "code": "34028",
+      "wilayaCode": "34",
+      "nameFr": "El Anseur",
+      "nameAr": "العناصر"
+    },
+    {
+      "code": "34029",
+      "wilayaCode": "34",
+      "nameFr": "Tesmart",
+      "nameAr": "تسمارت"
+    },
+    {
+      "code": "34030",
+      "wilayaCode": "34",
+      "nameFr": "Ain Tesra",
+      "nameAr": "عين تسرة"
+    },
+    {
+      "code": "34031",
+      "wilayaCode": "34",
+      "nameFr": "Bir Kasdali",
+      "nameAr": "بئر قصد علي"
+    },
+    {
+      "code": "34032",
+      "wilayaCode": "34",
+      "nameFr": "Ghilassa",
+      "nameAr": "غيلاسة"
+    },
+    {
+      "code": "34033",
+      "wilayaCode": "34",
+      "nameFr": "Rabta",
+      "nameAr": "الرابطة"
+    },
+    {
+      "code": "34034",
+      "wilayaCode": "34",
+      "nameFr": "Haraza",
+      "nameAr": "الحرازة"
+    },
+    {
+      "code": "35001",
+      "wilayaCode": "35",
+      "nameFr": "Boumerdès",
+      "nameAr": "بومرداس"
+    },
+    {
+      "code": "35002",
+      "wilayaCode": "35",
+      "nameFr": "Boudouaou",
+      "nameAr": "بودواو"
+    },
+    {
+      "code": "35004",
+      "wilayaCode": "35",
+      "nameFr": "Afir",
+      "nameAr": "أفير"
+    },
+    {
+      "code": "35005",
+      "wilayaCode": "35",
+      "nameFr": "Bordj Menaiel",
+      "nameAr": "برج منايل"
+    },
+    {
+      "code": "35006",
+      "wilayaCode": "35",
+      "nameFr": "Baghlia",
+      "nameAr": "بغلية"
+    },
+    {
+      "code": "35007",
+      "wilayaCode": "35",
+      "nameFr": "Sidi Daoud",
+      "nameAr": "سيدي داود"
+    },
+    {
+      "code": "35008",
+      "wilayaCode": "35",
+      "nameFr": "Naciria",
+      "nameAr": "الناصرية"
+    },
+    {
+      "code": "35009",
+      "wilayaCode": "35",
+      "nameFr": "Djinet",
+      "nameAr": "جنات"
+    },
+    {
+      "code": "35010",
+      "wilayaCode": "35",
+      "nameFr": "Isser",
+      "nameAr": "يسر"
+    },
+    {
+      "code": "35011",
+      "wilayaCode": "35",
+      "nameFr": "Zemmouri",
+      "nameAr": "زموري"
+    },
+    {
+      "code": "35012",
+      "wilayaCode": "35",
+      "nameFr": "Si Mustapha",
+      "nameAr": "سي مصطفى"
+    },
+    {
+      "code": "35013",
+      "wilayaCode": "35",
+      "nameFr": "Tidjelabine",
+      "nameAr": "تيجلابين"
+    },
+    {
+      "code": "35014",
+      "wilayaCode": "35",
+      "nameFr": "Chabet El Ameur",
+      "nameAr": "شعبة العامر"
+    },
+    {
+      "code": "35015",
+      "wilayaCode": "35",
+      "nameFr": "Thenia",
+      "nameAr": "الثنية"
+    },
+    {
+      "code": "35018",
+      "wilayaCode": "35",
+      "nameFr": "Timezrit",
+      "nameAr": "تمزريت"
+    },
+    {
+      "code": "35019",
+      "wilayaCode": "35",
+      "nameFr": "Corso",
+      "nameAr": "قورصو"
+    },
+    {
+      "code": "35020",
+      "wilayaCode": "35",
+      "nameFr": "Ouled Moussa",
+      "nameAr": "أولاد موسى"
+    },
+    {
+      "code": "35021",
+      "wilayaCode": "35",
+      "nameFr": "Larbatache",
+      "nameAr": "الأربعطاش"
+    },
+    {
+      "code": "35022",
+      "wilayaCode": "35",
+      "nameFr": "Bouzegza Keddara",
+      "nameAr": "بوزقزة قدارة"
+    },
+    {
+      "code": "35025",
+      "wilayaCode": "35",
+      "nameFr": "Taourga",
+      "nameAr": "تورقة"
+    },
+    {
+      "code": "35026",
+      "wilayaCode": "35",
+      "nameFr": "Ouled Aissa",
+      "nameAr": "أولاد عيسى"
+    },
+    {
+      "code": "35027",
+      "wilayaCode": "35",
+      "nameFr": "Ben Choud",
+      "nameAr": "بن شود"
+    },
+    {
+      "code": "35028",
+      "wilayaCode": "35",
+      "nameFr": "Dellys",
+      "nameAr": "دلس"
+    },
+    {
+      "code": "35029",
+      "wilayaCode": "35",
+      "nameFr": "Ammal",
+      "nameAr": "عمال"
+    },
+    {
+      "code": "35030",
+      "wilayaCode": "35",
+      "nameFr": "Beni Amrane",
+      "nameAr": "بنى عمران"
+    },
+    {
+      "code": "35031",
+      "wilayaCode": "35",
+      "nameFr": "Souk El Had",
+      "nameAr": "سوق الحد"
+    },
+    {
+      "code": "35032",
+      "wilayaCode": "35",
+      "nameFr": "Boudouaou El Bahri",
+      "nameAr": "بودواو البحرى"
+    },
+    {
+      "code": "35033",
+      "wilayaCode": "35",
+      "nameFr": "Ouled Hedadj",
+      "nameAr": "أولاد ھداج"
+    },
+    {
+      "code": "35035",
+      "wilayaCode": "35",
+      "nameFr": "Laghata",
+      "nameAr": "لقاطة"
+    },
+    {
+      "code": "35036",
+      "wilayaCode": "35",
+      "nameFr": "Hammedi",
+      "nameAr": "حمادى"
+    },
+    {
+      "code": "35037",
+      "wilayaCode": "35",
+      "nameFr": "Khemis El Khechna",
+      "nameAr": "خميس الخشنة"
+    },
+    {
+      "code": "35038",
+      "wilayaCode": "35",
+      "nameFr": "El Kharrouba",
+      "nameAr": "الخروبة"
+    },
+    {
+      "code": "36001",
+      "wilayaCode": "36",
+      "nameFr": "El Tarf",
+      "nameAr": "الطارف"
+    },
+    {
+      "code": "36002",
+      "wilayaCode": "36",
+      "nameFr": "Bouhadjar",
+      "nameAr": "بوحجار"
+    },
+    {
+      "code": "36003",
+      "wilayaCode": "36",
+      "nameFr": "Ben Mhidi",
+      "nameAr": "بن مهيدى"
+    },
+    {
+      "code": "36004",
+      "wilayaCode": "36",
+      "nameFr": "Bougous",
+      "nameAr": "بوقوس"
+    },
+    {
+      "code": "36005",
+      "wilayaCode": "36",
+      "nameFr": "El Kala",
+      "nameAr": "القالة"
+    },
+    {
+      "code": "36006",
+      "wilayaCode": "36",
+      "nameFr": "Ain El Assel",
+      "nameAr": "عين العسل"
+    },
+    {
+      "code": "36007",
+      "wilayaCode": "36",
+      "nameFr": "El Aioun",
+      "nameAr": "العيون"
+    },
+    {
+      "code": "36008",
+      "wilayaCode": "36",
+      "nameFr": "Bouteldja",
+      "nameAr": "بوثلجة"
+    },
+    {
+      "code": "36009",
+      "wilayaCode": "36",
+      "nameFr": "Souarekh",
+      "nameAr": "السوارخ"
+    },
+    {
+      "code": "36010",
+      "wilayaCode": "36",
+      "nameFr": "Berrihane",
+      "nameAr": "برحان"
+    },
+    {
+      "code": "36011",
+      "wilayaCode": "36",
+      "nameFr": "Lac Des Oiseaux",
+      "nameAr": "بحيرة الطيور"
+    },
+    {
+      "code": "36012",
+      "wilayaCode": "36",
+      "nameFr": "Chefia",
+      "nameAr": "الشافية"
+    },
+    {
+      "code": "36013",
+      "wilayaCode": "36",
+      "nameFr": "Drean",
+      "nameAr": "الذرعان"
+    },
+    {
+      "code": "36014",
+      "wilayaCode": "36",
+      "nameFr": "Chihani",
+      "nameAr": "شهانى"
+    },
+    {
+      "code": "36015",
+      "wilayaCode": "36",
+      "nameFr": "Chebaita Mokhtar",
+      "nameAr": "شبيطة مختار"
+    },
+    {
+      "code": "36016",
+      "wilayaCode": "36",
+      "nameFr": "Besbes",
+      "nameAr": "البسباس"
+    },
+    {
+      "code": "36017",
+      "wilayaCode": "36",
+      "nameFr": "Asfour",
+      "nameAr": "عصفور"
+    },
+    {
+      "code": "36018",
+      "wilayaCode": "36",
+      "nameFr": "Echatt",
+      "nameAr": "الشط"
+    },
+    {
+      "code": "36019",
+      "wilayaCode": "36",
+      "nameFr": "Zerizer",
+      "nameAr": "زريزر"
+    },
+    {
+      "code": "36020",
+      "wilayaCode": "36",
+      "nameFr": "Zitouna",
+      "nameAr": "الزيتونة"
+    },
+    {
+      "code": "36021",
+      "wilayaCode": "36",
+      "nameFr": "Ain Kerma",
+      "nameAr": "عين الكرمة"
+    },
+    {
+      "code": "36022",
+      "wilayaCode": "36",
+      "nameFr": "Oued Zitoun",
+      "nameAr": "وادى الزيتون"
+    },
+    {
+      "code": "36023",
+      "wilayaCode": "36",
+      "nameFr": "Hammam Beni Salah",
+      "nameAr": "حمام بنى صالح"
+    },
+    {
+      "code": "36024",
+      "wilayaCode": "36",
+      "nameFr": "Raml Souk",
+      "nameAr": "رمل سوق"
+    },
+    {
+      "code": "37001",
+      "wilayaCode": "37",
+      "nameFr": "Tindouf",
+      "nameAr": "تندوف"
+    },
+    {
+      "code": "37002",
+      "wilayaCode": "37",
+      "nameFr": "Oum El Assel",
+      "nameAr": "أم العسل"
+    },
+    {
+      "code": "38001",
+      "wilayaCode": "38",
+      "nameFr": "Tissemsilt",
+      "nameAr": "تـيـسـمـسـيـلـت"
+    },
+    {
+      "code": "38002",
+      "wilayaCode": "38",
+      "nameFr": "Bordj Bou Naama",
+      "nameAr": "برج بونعامة"
+    },
+    {
+      "code": "38003",
+      "wilayaCode": "38",
+      "nameFr": "Theniet El Had",
+      "nameAr": "ثنية الاحد"
+    },
+    {
+      "code": "38004",
+      "wilayaCode": "38",
+      "nameFr": "Lazharia",
+      "nameAr": "الازھرية"
+    },
+    {
+      "code": "38005",
+      "wilayaCode": "38",
+      "nameFr": "Beni Chaib",
+      "nameAr": "بنى شعيب"
+    },
+    {
+      "code": "38006",
+      "wilayaCode": "38",
+      "nameFr": "Lardjem",
+      "nameAr": "لارجم"
+    },
+    {
+      "code": "38007",
+      "wilayaCode": "38",
+      "nameFr": "Melaab",
+      "nameAr": "ملعب"
+    },
+    {
+      "code": "38008",
+      "wilayaCode": "38",
+      "nameFr": "Sidi Lantri",
+      "nameAr": "سيدي العنترى"
+    },
+    {
+      "code": "38009",
+      "wilayaCode": "38",
+      "nameFr": "Bordj El Emir Abdelkader",
+      "nameAr": "برج الامير عبد القادر"
+    },
+    {
+      "code": "38010",
+      "wilayaCode": "38",
+      "nameFr": "Layoune",
+      "nameAr": "العيون"
+    },
+    {
+      "code": "38011",
+      "wilayaCode": "38",
+      "nameFr": "Khemisti",
+      "nameAr": "خميستى"
+    },
+    {
+      "code": "38012",
+      "wilayaCode": "38",
+      "nameFr": "Ouled Bessem",
+      "nameAr": "أولاد بسام"
+    },
+    {
+      "code": "38013",
+      "wilayaCode": "38",
+      "nameFr": "Ammari",
+      "nameAr": "عمارى"
+    },
+    {
+      "code": "38014",
+      "wilayaCode": "38",
+      "nameFr": "Youssoufia",
+      "nameAr": "اليوسفية"
+    },
+    {
+      "code": "38015",
+      "wilayaCode": "38",
+      "nameFr": "Sidi Boutouchent",
+      "nameAr": "سيدي بوتوشنت"
+    },
+    {
+      "code": "38016",
+      "wilayaCode": "38",
+      "nameFr": "Larbaa",
+      "nameAr": "الاربعاء"
+    },
+    {
+      "code": "38017",
+      "wilayaCode": "38",
+      "nameFr": "Maasem",
+      "nameAr": "المعاصم"
+    },
+    {
+      "code": "38018",
+      "wilayaCode": "38",
+      "nameFr": "Sidi Abed",
+      "nameAr": "سيدي عابد"
+    },
+    {
+      "code": "38019",
+      "wilayaCode": "38",
+      "nameFr": "Tamalaht",
+      "nameAr": "تاملاحت"
+    },
+    {
+      "code": "38020",
+      "wilayaCode": "38",
+      "nameFr": "Sidi Slimane",
+      "nameAr": "سيدي سليمان"
+    },
+    {
+      "code": "38021",
+      "wilayaCode": "38",
+      "nameFr": "Boucaid",
+      "nameAr": "بوقايد"
+    },
+    {
+      "code": "38022",
+      "wilayaCode": "38",
+      "nameFr": "Beni Lahcene",
+      "nameAr": "بنى لحسن"
+    },
+    {
+      "code": "39001",
+      "wilayaCode": "39",
+      "nameFr": "El Oued",
+      "nameAr": "الوادي"
+    },
+    {
+      "code": "39002",
+      "wilayaCode": "39",
+      "nameFr": "Robbah",
+      "nameAr": "رباح"
+    },
+    {
+      "code": "39003",
+      "wilayaCode": "39",
+      "nameFr": "Oued El Alenda",
+      "nameAr": "وادى العلندة"
+    },
+    {
+      "code": "39004",
+      "wilayaCode": "39",
+      "nameFr": "Bayadha",
+      "nameAr": "البياضة"
+    },
+    {
+      "code": "39005",
+      "wilayaCode": "39",
+      "nameFr": "Nakhla",
+      "nameAr": "النخلة"
+    },
+    {
+      "code": "39006",
+      "wilayaCode": "39",
+      "nameFr": "Guemar",
+      "nameAr": "ڨمار"
+    },
+    {
+      "code": "39007",
+      "wilayaCode": "39",
+      "nameFr": "Kouinine",
+      "nameAr": "كوينين"
+    },
+    {
+      "code": "39008",
+      "wilayaCode": "39",
+      "nameFr": "Reguiba",
+      "nameAr": "الرڨيبة"
+    },
+    {
+      "code": "39009",
+      "wilayaCode": "39",
+      "nameFr": "Hamraia",
+      "nameAr": "الحمراية"
+    },
+    {
+      "code": "39010",
+      "wilayaCode": "39",
+      "nameFr": "Taghzout",
+      "nameAr": "تغزوت"
+    },
+    {
+      "code": "39011",
+      "wilayaCode": "39",
+      "nameFr": "Debila",
+      "nameAr": "الدبيلة"
+    },
+    {
+      "code": "39012",
+      "wilayaCode": "39",
+      "nameFr": "Hassani Abdelkrim",
+      "nameAr": "بلدية حساني عبد الكريم"
+    },
+    {
+      "code": "39013",
+      "wilayaCode": "39",
+      "nameFr": "Hassi Khelifa",
+      "nameAr": "حاسى خليفة"
+    },
+    {
+      "code": "39014",
+      "wilayaCode": "39",
+      "nameFr": "Taleb Larbi",
+      "nameAr": "طالب العربي"
+    },
+    {
+      "code": "39015",
+      "wilayaCode": "39",
+      "nameFr": "Douar El Ma",
+      "nameAr": "دوار الماء"
+    },
+    {
+      "code": "39016",
+      "wilayaCode": "39",
+      "nameFr": "Sidi Aoun",
+      "nameAr": "سيدي عون"
+    },
+    {
+      "code": "39017",
+      "wilayaCode": "39",
+      "nameFr": "Trifaoui",
+      "nameAr": "تريفاوى"
+    },
+    {
+      "code": "39018",
+      "wilayaCode": "39",
+      "nameFr": "Magrane",
+      "nameAr": "المڨرن"
+    },
+    {
+      "code": "39019",
+      "wilayaCode": "39",
+      "nameFr": "Beni Guecha",
+      "nameAr": "بن ڨشة"
+    },
+    {
+      "code": "39020",
+      "wilayaCode": "39",
+      "nameFr": "Ourmas",
+      "nameAr": "أورماس"
+    },
+    {
+      "code": "39021",
+      "wilayaCode": "39",
+      "nameFr": "Still",
+      "nameAr": "سطيل"
+    },
+    {
+      "code": "39022",
+      "wilayaCode": "39",
+      "nameFr": "Mrara",
+      "nameAr": "مرارة"
+    },
+    {
+      "code": "39023",
+      "wilayaCode": "39",
+      "nameFr": "Sidi Khellil",
+      "nameAr": "سيدي خليل"
+    },
+    {
+      "code": "39024",
+      "wilayaCode": "39",
+      "nameFr": "Tendla",
+      "nameAr": "تندلة"
+    },
+    {
+      "code": "39025",
+      "wilayaCode": "39",
+      "nameFr": "El Ogla",
+      "nameAr": "العقلة"
+    },
+    {
+      "code": "39026",
+      "wilayaCode": "39",
+      "nameFr": "Mih Ouansa",
+      "nameAr": "مية ونسة"
+    },
+    {
+      "code": "39027",
+      "wilayaCode": "39",
+      "nameFr": "El Mghair",
+      "nameAr": "المغير"
+    },
+    {
+      "code": "39028",
+      "wilayaCode": "39",
+      "nameFr": "Djamaa",
+      "nameAr": "جامعة"
+    },
+    {
+      "code": "39029",
+      "wilayaCode": "39",
+      "nameFr": "Oum Touyour",
+      "nameAr": "أم الطيور"
+    },
+    {
+      "code": "39030",
+      "wilayaCode": "39",
+      "nameFr": "Sidi Amrane",
+      "nameAr": "سيدي عمران"
+    },
+    {
+      "code": "40001",
+      "wilayaCode": "40",
+      "nameFr": "Khenchela",
+      "nameAr": "خنشلة"
+    },
+    {
+      "code": "40002",
+      "wilayaCode": "40",
+      "nameFr": "Mtoussa",
+      "nameAr": "متوسة"
+    },
+    {
+      "code": "40003",
+      "wilayaCode": "40",
+      "nameFr": "Kais",
+      "nameAr": "قايس"
+    },
+    {
+      "code": "40004",
+      "wilayaCode": "40",
+      "nameFr": "Baghai",
+      "nameAr": "بغاي"
+    },
+    {
+      "code": "40005",
+      "wilayaCode": "40",
+      "nameFr": "El Hamma",
+      "nameAr": "الحامة"
+    },
+    {
+      "code": "40006",
+      "wilayaCode": "40",
+      "nameFr": "Ain Touila",
+      "nameAr": "عين الطويلة"
+    },
+    {
+      "code": "40007",
+      "wilayaCode": "40",
+      "nameFr": "Taouzianat",
+      "nameAr": "تاوزيانت"
+    },
+    {
+      "code": "40008",
+      "wilayaCode": "40",
+      "nameFr": "Bouhmama",
+      "nameAr": "بوحمامة"
+    },
+    {
+      "code": "40009",
+      "wilayaCode": "40",
+      "nameFr": "El Oueldja",
+      "nameAr": "الولجة"
+    },
+    {
+      "code": "40010",
+      "wilayaCode": "40",
+      "nameFr": "Remila",
+      "nameAr": "الرميلة"
+    },
+    {
+      "code": "40011",
+      "wilayaCode": "40",
+      "nameFr": "Cherchar",
+      "nameAr": "ششار"
+    },
+    {
+      "code": "40012",
+      "wilayaCode": "40",
+      "nameFr": "Djellal",
+      "nameAr": "جلال"
+    },
+    {
+      "code": "40013",
+      "wilayaCode": "40",
+      "nameFr": "Babar",
+      "nameAr": "بابار"
+    },
+    {
+      "code": "40014",
+      "wilayaCode": "40",
+      "nameFr": "Tamza",
+      "nameAr": "تامزة"
+    },
+    {
+      "code": "40015",
+      "wilayaCode": "40",
+      "nameFr": "Ensigha",
+      "nameAr": "انسيغة"
+    },
+    {
+      "code": "40016",
+      "wilayaCode": "40",
+      "nameFr": "Ouled Rechache",
+      "nameAr": "أولاد رشاش"
+    },
+    {
+      "code": "40017",
+      "wilayaCode": "40",
+      "nameFr": "El Mahmal",
+      "nameAr": "المحمل"
+    },
+    {
+      "code": "40018",
+      "wilayaCode": "40",
+      "nameFr": "Msara",
+      "nameAr": "أمصارة"
+    },
+    {
+      "code": "40019",
+      "wilayaCode": "40",
+      "nameFr": "Yabous",
+      "nameAr": "يابوس"
+    },
+    {
+      "code": "40020",
+      "wilayaCode": "40",
+      "nameFr": "Khirane",
+      "nameAr": "خيران"
+    },
+    {
+      "code": "40021",
+      "wilayaCode": "40",
+      "nameFr": "Chelia",
+      "nameAr": "شلية"
+    },
+    {
+      "code": "41001",
+      "wilayaCode": "41",
+      "nameFr": "Souk Ahras",
+      "nameAr": "سوق أهراس"
+    },
+    {
+      "code": "41002",
+      "wilayaCode": "41",
+      "nameFr": "Sedrata",
+      "nameAr": "سدراتة"
+    },
+    {
+      "code": "41003",
+      "wilayaCode": "41",
+      "nameFr": "Hanancha",
+      "nameAr": "الحنانشة"
+    },
+    {
+      "code": "41004",
+      "wilayaCode": "41",
+      "nameFr": "Mechroha",
+      "nameAr": "المشروحة"
+    },
+    {
+      "code": "41005",
+      "wilayaCode": "41",
+      "nameFr": "Ouled Driss",
+      "nameAr": "أولاد ادريس"
+    },
+    {
+      "code": "41006",
+      "wilayaCode": "41",
+      "nameFr": "Tiffech",
+      "nameAr": "تيفاش"
+    },
+    {
+      "code": "41007",
+      "wilayaCode": "41",
+      "nameFr": "Zaarouria",
+      "nameAr": "الزعرورية"
+    },
+    {
+      "code": "41008",
+      "wilayaCode": "41",
+      "nameFr": "Taoura",
+      "nameAr": "تاورة"
+    },
+    {
+      "code": "41009",
+      "wilayaCode": "41",
+      "nameFr": "Drea",
+      "nameAr": "الدريعة"
+    },
+    {
+      "code": "41010",
+      "wilayaCode": "41",
+      "nameFr": "Haddada",
+      "nameAr": "الحدادة"
+    },
+    {
+      "code": "41011",
+      "wilayaCode": "41",
+      "nameFr": "Khedara",
+      "nameAr": "لخضارة"
+    },
+    {
+      "code": "41012",
+      "wilayaCode": "41",
+      "nameFr": "Merahna",
+      "nameAr": "المراهنة"
+    },
+    {
+      "code": "41013",
+      "wilayaCode": "41",
+      "nameFr": "Ouled Moumen",
+      "nameAr": "أولاد مؤمن"
+    },
+    {
+      "code": "41014",
+      "wilayaCode": "41",
+      "nameFr": "Bir Bouhouche",
+      "nameAr": "بئر بوحوش"
+    },
+    {
+      "code": "41015",
+      "wilayaCode": "41",
+      "nameFr": "Mdaourouche",
+      "nameAr": "مداوروش"
+    },
+    {
+      "code": "41016",
+      "wilayaCode": "41",
+      "nameFr": "Oum El Adhaim",
+      "nameAr": "أم العظائم"
+    },
+    {
+      "code": "41017",
+      "wilayaCode": "41",
+      "nameFr": "Ain Zana",
+      "nameAr": "عين الزانة"
+    },
+    {
+      "code": "41018",
+      "wilayaCode": "41",
+      "nameFr": "Ain Soltane",
+      "nameAr": "عين السلطان"
+    },
+    {
+      "code": "41019",
+      "wilayaCode": "41",
+      "nameFr": "Quillen",
+      "nameAr": "ويلان"
+    },
+    {
+      "code": "41020",
+      "wilayaCode": "41",
+      "nameFr": "Sidi Fredj",
+      "nameAr": "سيدي فرج"
+    },
+    {
+      "code": "41021",
+      "wilayaCode": "41",
+      "nameFr": "Safel El Ouiden",
+      "nameAr": "سافل الويدان"
+    },
+    {
+      "code": "41022",
+      "wilayaCode": "41",
+      "nameFr": "Ragouba",
+      "nameAr": "الرقوبة"
+    },
+    {
+      "code": "41023",
+      "wilayaCode": "41",
+      "nameFr": "Khemissa",
+      "nameAr": "خميسة"
+    },
+    {
+      "code": "41024",
+      "wilayaCode": "41",
+      "nameFr": "Oued Keberit",
+      "nameAr": "وادى الكبريت"
+    },
+    {
+      "code": "41025",
+      "wilayaCode": "41",
+      "nameFr": "Terraguelt",
+      "nameAr": "ترقالت"
+    },
+    {
+      "code": "41026",
+      "wilayaCode": "41",
+      "nameFr": "Zouabi",
+      "nameAr": "الزوابى"
+    },
+    {
+      "code": "42001",
+      "wilayaCode": "42",
+      "nameFr": "Tipaza",
+      "nameAr": "تيبازة"
+    },
+    {
+      "code": "42002",
+      "wilayaCode": "42",
+      "nameFr": "Menaceur",
+      "nameAr": "مناصر"
+    },
+    {
+      "code": "42003",
+      "wilayaCode": "42",
+      "nameFr": "Larhat",
+      "nameAr": "الأرهاط"
+    },
+    {
+      "code": "42004",
+      "wilayaCode": "42",
+      "nameFr": "Douaouda",
+      "nameAr": "دواودة"
+    },
+    {
+      "code": "42005",
+      "wilayaCode": "42",
+      "nameFr": "Bourkika",
+      "nameAr": "بورقيقة"
+    },
+    {
+      "code": "42006",
+      "wilayaCode": "42",
+      "nameFr": "Khemisti",
+      "nameAr": "خميستي"
+    },
+    {
+      "code": "42010",
+      "wilayaCode": "42",
+      "nameFr": "Aghabal",
+      "nameAr": "أغابال"
+    },
+    {
+      "code": "42012",
+      "wilayaCode": "42",
+      "nameFr": "Hadjout",
+      "nameAr": "حجوط"
+    },
+    {
+      "code": "42013",
+      "wilayaCode": "42",
+      "nameFr": "Sidi Amar",
+      "nameAr": "سيدي عمر"
+    },
+    {
+      "code": "42014",
+      "wilayaCode": "42",
+      "nameFr": "Gouraya",
+      "nameAr": "ڨورايا"
+    },
+    {
+      "code": "42015",
+      "wilayaCode": "42",
+      "nameFr": "Nodor",
+      "nameAr": "الناظور"
+    },
+    {
+      "code": "42016",
+      "wilayaCode": "42",
+      "nameFr": "Chaiba",
+      "nameAr": "الشعيبة"
+    },
+    {
+      "code": "42017",
+      "wilayaCode": "42",
+      "nameFr": "Ain Tagourait",
+      "nameAr": "عين تڨورايت"
+    },
+    {
+      "code": "42022",
+      "wilayaCode": "42",
+      "nameFr": "Cherchel",
+      "nameAr": "شرشال"
+    },
+    {
+      "code": "42023",
+      "wilayaCode": "42",
+      "nameFr": "Damous",
+      "nameAr": "الداموس"
+    },
+    {
+      "code": "42024",
+      "wilayaCode": "42",
+      "nameFr": "Meurad",
+      "nameAr": "مراد"
+    },
+    {
+      "code": "42025",
+      "wilayaCode": "42",
+      "nameFr": "Fouka",
+      "nameAr": "فوكة"
+    },
+    {
+      "code": "42026",
+      "wilayaCode": "42",
+      "nameFr": "Bou Ismail",
+      "nameAr": "بو اسماعيل"
+    },
+    {
+      "code": "42027",
+      "wilayaCode": "42",
+      "nameFr": "Ahmer El Ain",
+      "nameAr": "أحمر العين"
+    },
+    {
+      "code": "42030",
+      "wilayaCode": "42",
+      "nameFr": "Bou Haroun",
+      "nameAr": "بوهارون"
+    },
+    {
+      "code": "42032",
+      "wilayaCode": "42",
+      "nameFr": "Sidi Ghiles",
+      "nameAr": "سيدي غيلاس"
+    },
+    {
+      "code": "42033",
+      "wilayaCode": "42",
+      "nameFr": "Messelmoun",
+      "nameAr": "مسلمون"
+    },
+    {
+      "code": "42034",
+      "wilayaCode": "42",
+      "nameFr": "Sidi Rached",
+      "nameAr": "سيدي راشد"
+    },
+    {
+      "code": "42035",
+      "wilayaCode": "42",
+      "nameFr": "Kolea",
+      "nameAr": "القليعة"
+    },
+    {
+      "code": "42036",
+      "wilayaCode": "42",
+      "nameFr": "Attatba",
+      "nameAr": "الحطاطبة"
+    },
+    {
+      "code": "42040",
+      "wilayaCode": "42",
+      "nameFr": "Sidi Semiane",
+      "nameAr": "سيدي سميان"
+    },
+    {
+      "code": "42041",
+      "wilayaCode": "42",
+      "nameFr": "Beni Milleuk",
+      "nameAr": "بني ميلك"
+    },
+    {
+      "code": "42042",
+      "wilayaCode": "42",
+      "nameFr": "Hadjerat Ennous",
+      "nameAr": "حجرة النص"
+    },
+    {
+      "code": "43001",
+      "wilayaCode": "43",
+      "nameFr": "Mila",
+      "nameAr": "ميلة"
+    },
+    {
+      "code": "43002",
+      "wilayaCode": "43",
+      "nameFr": "Ferdjioua",
+      "nameAr": "فرجيوة"
+    },
+    {
+      "code": "43003",
+      "wilayaCode": "43",
+      "nameFr": "Chelghoum Laid",
+      "nameAr": "شلغوم العيد"
+    },
+    {
+      "code": "43004",
+      "wilayaCode": "43",
+      "nameFr": "Oued Athmenia",
+      "nameAr": "وادي العثمانية"
+    },
+    {
+      "code": "43005",
+      "wilayaCode": "43",
+      "nameFr": "Ain Mellouk",
+      "nameAr": "عين ملوك"
+    },
+    {
+      "code": "43006",
+      "wilayaCode": "43",
+      "nameFr": "Telerghma",
+      "nameAr": "تلاغمة"
+    },
+    {
+      "code": "43007",
+      "wilayaCode": "43",
+      "nameFr": "Oued Seguen",
+      "nameAr": "وادى سقان"
+    },
+    {
+      "code": "43008",
+      "wilayaCode": "43",
+      "nameFr": "Tadjenanet",
+      "nameAr": "تاجنانت"
+    },
+    {
+      "code": "43009",
+      "wilayaCode": "43",
+      "nameFr": "Benyahia Abderrahmane",
+      "nameAr": "بن يحيى عبد الرحمان"
+    },
+    {
+      "code": "43010",
+      "wilayaCode": "43",
+      "nameFr": "Oued Endja",
+      "nameAr": "وادى النجاء"
+    },
+    {
+      "code": "43011",
+      "wilayaCode": "43",
+      "nameFr": "Ahmed Rachedi",
+      "nameAr": "أحمد راشدي"
+    },
+    {
+      "code": "43012",
+      "wilayaCode": "43",
+      "nameFr": "Ouled Khalouf",
+      "nameAr": "أولاد خلوف"
+    },
+    {
+      "code": "43013",
+      "wilayaCode": "43",
+      "nameFr": "Tiberguent",
+      "nameAr": "تيبرقنت"
+    },
+    {
+      "code": "43014",
+      "wilayaCode": "43",
+      "nameFr": "Bouhatem",
+      "nameAr": "بوحاتم"
+    },
+    {
+      "code": "43015",
+      "wilayaCode": "43",
+      "nameFr": "Rouached",
+      "nameAr": "رواشد"
+    },
+    {
+      "code": "43016",
+      "wilayaCode": "43",
+      "nameFr": "Tessala Lamatai",
+      "nameAr": "تسالة لمطاي"
+    },
+    {
+      "code": "43017",
+      "wilayaCode": "43",
+      "nameFr": "Grarem Gouga",
+      "nameAr": "القرارم قوقة"
+    },
+    {
+      "code": "43018",
+      "wilayaCode": "43",
+      "nameFr": "Sidi Merouane",
+      "nameAr": "سيدي مروان"
+    },
+    {
+      "code": "43019",
+      "wilayaCode": "43",
+      "nameFr": "Tassadane Haddada",
+      "nameAr": "تسدان حدادة"
+    },
+    {
+      "code": "43020",
+      "wilayaCode": "43",
+      "nameFr": "Derradji Bousselah",
+      "nameAr": "دراحي بوصلاح"
+    },
+    {
+      "code": "43021",
+      "wilayaCode": "43",
+      "nameFr": "Minar Zarza",
+      "nameAr": "مينار زرزة"
+    },
+    {
+      "code": "43022",
+      "wilayaCode": "43",
+      "nameFr": "Amira Arras",
+      "nameAr": "عميرة أراس"
+    },
+    {
+      "code": "43023",
+      "wilayaCode": "43",
+      "nameFr": "Terrai Bainen",
+      "nameAr": "ترعى بينان"
+    },
+    {
+      "code": "43024",
+      "wilayaCode": "43",
+      "nameFr": "Hamala",
+      "nameAr": "حمالة"
+    },
+    {
+      "code": "43025",
+      "wilayaCode": "43",
+      "nameFr": "Ain Tine",
+      "nameAr": "عين التين"
+    },
+    {
+      "code": "43026",
+      "wilayaCode": "43",
+      "nameFr": "El Mechira",
+      "nameAr": "المشيرة"
+    },
+    {
+      "code": "43027",
+      "wilayaCode": "43",
+      "nameFr": "Sidi Khelifa",
+      "nameAr": "سيدي خليفة"
+    },
+    {
+      "code": "43028",
+      "wilayaCode": "43",
+      "nameFr": "Zeghaia",
+      "nameAr": "زغاية"
+    },
+    {
+      "code": "43029",
+      "wilayaCode": "43",
+      "nameFr": "Elayadi Barbes",
+      "nameAr": "العياضى برباس"
+    },
+    {
+      "code": "43030",
+      "wilayaCode": "43",
+      "nameFr": "Ain Beida Harriche",
+      "nameAr": "عين البيضاء حريش"
+    },
+    {
+      "code": "43031",
+      "wilayaCode": "43",
+      "nameFr": "Yahia Beniguecha",
+      "nameAr": "يحيى بنى قشة"
+    },
+    {
+      "code": "43032",
+      "wilayaCode": "43",
+      "nameFr": "Chigara",
+      "nameAr": "الشيقارة"
+    },
+    {
+      "code": "44001",
+      "wilayaCode": "44",
+      "nameFr": "Aïn Defla",
+      "nameAr": "عين دفلة - عين الدفلى"
+    },
+    {
+      "code": "44002",
+      "wilayaCode": "44",
+      "nameFr": "Miliana",
+      "nameAr": "مليانة"
+    },
+    {
+      "code": "44003",
+      "wilayaCode": "44",
+      "nameFr": "Boumedfaa",
+      "nameAr": "بومدفع"
+    },
+    {
+      "code": "44004",
+      "wilayaCode": "44",
+      "nameFr": "Khemis Miliana",
+      "nameAr": "خميس مليانة"
+    },
+    {
+      "code": "44005",
+      "wilayaCode": "44",
+      "nameFr": "Hammam Righa",
+      "nameAr": "حمام ريغة"
+    },
+    {
+      "code": "44006",
+      "wilayaCode": "44",
+      "nameFr": "Arib",
+      "nameAr": "عريب"
+    },
+    {
+      "code": "44007",
+      "wilayaCode": "44",
+      "nameFr": "Djelida",
+      "nameAr": "جليدة"
+    },
+    {
+      "code": "44008",
+      "wilayaCode": "44",
+      "nameFr": "El Amra",
+      "nameAr": "العامرة"
+    },
+    {
+      "code": "44009",
+      "wilayaCode": "44",
+      "nameFr": "Bourached",
+      "nameAr": "بوراشد"
+    },
+    {
+      "code": "44010",
+      "wilayaCode": "44",
+      "nameFr": "El Attaf",
+      "nameAr": "العطاف"
+    },
+    {
+      "code": "44011",
+      "wilayaCode": "44",
+      "nameFr": "El Abadia",
+      "nameAr": "العبادية"
+    },
+    {
+      "code": "44012",
+      "wilayaCode": "44",
+      "nameFr": "Djendel",
+      "nameAr": "جندل"
+    },
+    {
+      "code": "44013",
+      "wilayaCode": "44",
+      "nameFr": "Oued Chorfa",
+      "nameAr": "وادى الشرفاء"
+    },
+    {
+      "code": "44014",
+      "wilayaCode": "44",
+      "nameFr": "Ain Lechiakh",
+      "nameAr": "عين االشياخ"
+    },
+    {
+      "code": "44015",
+      "wilayaCode": "44",
+      "nameFr": "Oued Djemaa",
+      "nameAr": "وادى جمعة"
+    },
+    {
+      "code": "44016",
+      "wilayaCode": "44",
+      "nameFr": "Rouina",
+      "nameAr": "روينة"
+    },
+    {
+      "code": "44017",
+      "wilayaCode": "44",
+      "nameFr": "Zeddine",
+      "nameAr": "زدين"
+    },
+    {
+      "code": "44018",
+      "wilayaCode": "44",
+      "nameFr": "El Hassania",
+      "nameAr": "الحسنية"
+    },
+    {
+      "code": "44019",
+      "wilayaCode": "44",
+      "nameFr": "Bir Ouled Khelifa",
+      "nameAr": "بئر ولد خليفة"
+    },
+    {
+      "code": "44020",
+      "wilayaCode": "44",
+      "nameFr": "Ain Soltane",
+      "nameAr": "عين السلطان"
+    },
+    {
+      "code": "44021",
+      "wilayaCode": "44",
+      "nameFr": "Tarik Ibn Ziad",
+      "nameAr": "طارق بن زياد"
+    },
+    {
+      "code": "44022",
+      "wilayaCode": "44",
+      "nameFr": "Bordj Emir Khaled",
+      "nameAr": "برج الأمير خالد"
+    },
+    {
+      "code": "44023",
+      "wilayaCode": "44",
+      "nameFr": "Ain Torki",
+      "nameAr": "عين التركى"
+    },
+    {
+      "code": "44024",
+      "wilayaCode": "44",
+      "nameFr": "Sidi Lakhdar",
+      "nameAr": "سيدي لخضر"
+    },
+    {
+      "code": "44025",
+      "wilayaCode": "44",
+      "nameFr": "Ben Allal",
+      "nameAr": "بن علال"
+    },
+    {
+      "code": "44026",
+      "wilayaCode": "44",
+      "nameFr": "Ain Benian",
+      "nameAr": "عين البنيان"
+    },
+    {
+      "code": "44027",
+      "wilayaCode": "44",
+      "nameFr": "Hoceinia",
+      "nameAr": "حسينية"
+    },
+    {
+      "code": "44028",
+      "wilayaCode": "44",
+      "nameFr": "Barbouche",
+      "nameAr": "بربوش"
+    },
+    {
+      "code": "44029",
+      "wilayaCode": "44",
+      "nameFr": "Djemaa Ouled Chikh",
+      "nameAr": "جمعة أولاد الشيخ"
+    },
+    {
+      "code": "44030",
+      "wilayaCode": "44",
+      "nameFr": "Mekhatria",
+      "nameAr": "المخاطرية"
+    },
+    {
+      "code": "44031",
+      "wilayaCode": "44",
+      "nameFr": "Bathia",
+      "nameAr": "بطحية"
+    },
+    {
+      "code": "44032",
+      "wilayaCode": "44",
+      "nameFr": "Tachta Zegagha",
+      "nameAr": "تاشتة زقاغة"
+    },
+    {
+      "code": "44033",
+      "wilayaCode": "44",
+      "nameFr": "Ain Bouyahia",
+      "nameAr": "عين بويحى"
+    },
+    {
+      "code": "44034",
+      "wilayaCode": "44",
+      "nameFr": "El Maine",
+      "nameAr": "الماين"
+    },
+    {
+      "code": "44035",
+      "wilayaCode": "44",
+      "nameFr": "Tiberkanine",
+      "nameAr": "تبركانين"
+    },
+    {
+      "code": "44036",
+      "wilayaCode": "44",
+      "nameFr": "Belaas",
+      "nameAr": "بالعاص"
+    },
+    {
+      "code": "45001",
+      "wilayaCode": "45",
+      "nameFr": "Naâma",
+      "nameAr": "النــعـامـة"
+    },
+    {
+      "code": "45002",
+      "wilayaCode": "45",
+      "nameFr": "Mechria",
+      "nameAr": "مشرية"
+    },
+    {
+      "code": "45003",
+      "wilayaCode": "45",
+      "nameFr": "Ain Sefra",
+      "nameAr": "عين الصفراء"
+    },
+    {
+      "code": "45004",
+      "wilayaCode": "45",
+      "nameFr": "Tiout",
+      "nameAr": "تيوت"
+    },
+    {
+      "code": "45005",
+      "wilayaCode": "45",
+      "nameFr": "Sfissifa",
+      "nameAr": "صفيصيفة"
+    },
+    {
+      "code": "45006",
+      "wilayaCode": "45",
+      "nameFr": "Moghrar",
+      "nameAr": "مغرار"
+    },
+    {
+      "code": "45007",
+      "wilayaCode": "45",
+      "nameFr": "Assela",
+      "nameAr": "عسلة"
+    },
+    {
+      "code": "45008",
+      "wilayaCode": "45",
+      "nameFr": "Djeniane Bourzeg",
+      "nameAr": "جنين بورزق"
+    },
+    {
+      "code": "45009",
+      "wilayaCode": "45",
+      "nameFr": "Ain Ben Khelil",
+      "nameAr": "عين بن خليل"
+    },
+    {
+      "code": "45010",
+      "wilayaCode": "45",
+      "nameFr": "Makman Ben Amer",
+      "nameAr": "مكمن بن عمر"
+    },
+    {
+      "code": "45011",
+      "wilayaCode": "45",
+      "nameFr": "Kasdir",
+      "nameAr": "قصدير"
+    },
+    {
+      "code": "45012",
+      "wilayaCode": "45",
+      "nameFr": "El Biod",
+      "nameAr": "البيوض"
+    },
+    {
+      "code": "46001",
+      "wilayaCode": "46",
+      "nameFr": "Aïn Témouchent",
+      "nameAr": "عـيـن تـمـوشـنـت"
+    },
+    {
+      "code": "46002",
+      "wilayaCode": "46",
+      "nameFr": "Chaabet El Ham",
+      "nameAr": "شعبة اللحم"
+    },
+    {
+      "code": "46003",
+      "wilayaCode": "46",
+      "nameFr": "Ain Kihal",
+      "nameAr": "عين الكيحل"
+    },
+    {
+      "code": "46004",
+      "wilayaCode": "46",
+      "nameFr": "Hammam Bouhadjar",
+      "nameAr": "حمام بو حجر"
+    },
+    {
+      "code": "46005",
+      "wilayaCode": "46",
+      "nameFr": "Bou Zedjar",
+      "nameAr": "بوزجار"
+    },
+    {
+      "code": "46006",
+      "wilayaCode": "46",
+      "nameFr": "Oued Berkeche",
+      "nameAr": "وادى برقش"
+    },
+    {
+      "code": "46007",
+      "wilayaCode": "46",
+      "nameFr": "Aghlal",
+      "nameAr": "أغلال"
+    },
+    {
+      "code": "46008",
+      "wilayaCode": "46",
+      "nameFr": "Terga",
+      "nameAr": "تارقة"
+    },
+    {
+      "code": "46009",
+      "wilayaCode": "46",
+      "nameFr": "Ain El Arbaa",
+      "nameAr": "عين الاربعاء"
+    },
+    {
+      "code": "46010",
+      "wilayaCode": "46",
+      "nameFr": "Tamzoura",
+      "nameAr": "تامزوغة"
+    },
+    {
+      "code": "46011",
+      "wilayaCode": "46",
+      "nameFr": "Chentouf",
+      "nameAr": "شنتوف"
+    },
+    {
+      "code": "46012",
+      "wilayaCode": "46",
+      "nameFr": "Sidi Ben Adda",
+      "nameAr": "سيدي بن عدة"
+    },
+    {
+      "code": "46013",
+      "wilayaCode": "46",
+      "nameFr": "Aoubellil",
+      "nameAr": "عقب الليل"
+    },
+    {
+      "code": "46014",
+      "wilayaCode": "46",
+      "nameFr": "El Malah",
+      "nameAr": "المالح"
+    },
+    {
+      "code": "46015",
+      "wilayaCode": "46",
+      "nameFr": "Sidi Boumediene",
+      "nameAr": "سيدي بومدين"
+    },
+    {
+      "code": "46016",
+      "wilayaCode": "46",
+      "nameFr": "Oued Sabah",
+      "nameAr": "وادى الصباح"
+    },
+    {
+      "code": "46017",
+      "wilayaCode": "46",
+      "nameFr": "Ouled Boudjemaa",
+      "nameAr": "أولاد بوجمعة"
+    },
+    {
+      "code": "46018",
+      "wilayaCode": "46",
+      "nameFr": "Ain Tolba",
+      "nameAr": "عين الطلبة"
+    },
+    {
+      "code": "46019",
+      "wilayaCode": "46",
+      "nameFr": "El Amria",
+      "nameAr": "العامرية"
+    },
+    {
+      "code": "46020",
+      "wilayaCode": "46",
+      "nameFr": "Hassi El Ghella",
+      "nameAr": "حاسى الغلة"
+    },
+    {
+      "code": "46021",
+      "wilayaCode": "46",
+      "nameFr": "Hassasna",
+      "nameAr": "الحساسنة"
+    },
+    {
+      "code": "46022",
+      "wilayaCode": "46",
+      "nameFr": "Ouled Kihal",
+      "nameAr": "أولاد الكيحل"
+    },
+    {
+      "code": "46023",
+      "wilayaCode": "46",
+      "nameFr": "Beni Saf",
+      "nameAr": "بني صاف"
+    },
+    {
+      "code": "46024",
+      "wilayaCode": "46",
+      "nameFr": "Sidi Safi",
+      "nameAr": "سيدي الصافي"
+    },
+    {
+      "code": "46025",
+      "wilayaCode": "46",
+      "nameFr": "Oulhaca El Gheraba",
+      "nameAr": "ولهاصة الغرابة"
+    },
+    {
+      "code": "46026",
+      "wilayaCode": "46",
+      "nameFr": "Sidi Ouriache",
+      "nameAr": "سيدي وريلش"
+    },
+    {
+      "code": "46027",
+      "wilayaCode": "46",
+      "nameFr": "El Emir Abdelkader",
+      "nameAr": "الأمير عبد القادر"
+    },
+    {
+      "code": "46028",
+      "wilayaCode": "46",
+      "nameFr": "El Messaid",
+      "nameAr": "المساعيد"
+    },
+    {
+      "code": "47001",
+      "wilayaCode": "47",
+      "nameFr": "Ghardaia",
+      "nameAr": "غرداية"
+    },
+    {
+      "code": "47002",
+      "wilayaCode": "47",
+      "nameFr": "El Meniaa",
+      "nameAr": "المنيعة"
+    },
+    {
+      "code": "47003",
+      "wilayaCode": "47",
+      "nameFr": "Dhayet Bendhahoua",
+      "nameAr": "ضاية بن ضحوة"
+    },
+    {
+      "code": "47004",
+      "wilayaCode": "47",
+      "nameFr": "Berriane",
+      "nameAr": "بريان"
+    },
+    {
+      "code": "47005",
+      "wilayaCode": "47",
+      "nameFr": "Metlili",
+      "nameAr": "متليلي الشعانبة"
+    },
+    {
+      "code": "47006",
+      "wilayaCode": "47",
+      "nameFr": "El Guerrara",
+      "nameAr": "الڨرارة"
+    },
+    {
+      "code": "47007",
+      "wilayaCode": "47",
+      "nameFr": "El Atteuf",
+      "nameAr": "العطف"
+    },
+    {
+      "code": "47008",
+      "wilayaCode": "47",
+      "nameFr": "Zelfana",
+      "nameAr": "زلفانة"
+    },
+    {
+      "code": "47009",
+      "wilayaCode": "47",
+      "nameFr": "Sebseb",
+      "nameAr": "سبسب"
+    },
+    {
+      "code": "47010",
+      "wilayaCode": "47",
+      "nameFr": "Bounoura",
+      "nameAr": "بونورة"
+    },
+    {
+      "code": "47011",
+      "wilayaCode": "47",
+      "nameFr": "Hassi Fehal",
+      "nameAr": "حاسي الفحل"
+    },
+    {
+      "code": "47012",
+      "wilayaCode": "47",
+      "nameFr": "Hassi Gara",
+      "nameAr": "حاسي قارة"
+    },
+    {
+      "code": "47013",
+      "wilayaCode": "47",
+      "nameFr": "Mansoura",
+      "nameAr": "منصورة"
+    },
+    {
+      "code": "48001",
+      "wilayaCode": "48",
+      "nameFr": "Relizane",
+      "nameAr": "غيليزان"
+    },
+    {
+      "code": "48002",
+      "wilayaCode": "48",
+      "nameFr": "Oued Rhiou",
+      "nameAr": "وادي رهيو"
+    },
+    {
+      "code": "48003",
+      "wilayaCode": "48",
+      "nameFr": "Belaassel Bouzegza",
+      "nameAr": "بلعسل بوزقزة"
+    },
+    {
+      "code": "48004",
+      "wilayaCode": "48",
+      "nameFr": "Sidi Saada",
+      "nameAr": "سيدي سعادة"
+    },
+    {
+      "code": "48005",
+      "wilayaCode": "48",
+      "nameFr": "Ouled Aiche",
+      "nameAr": "أولاد يعيش"
+    },
+    {
+      "code": "48006",
+      "wilayaCode": "48",
+      "nameFr": "Sidi Lazreg",
+      "nameAr": "سيدي لزرق"
+    },
+    {
+      "code": "48007",
+      "wilayaCode": "48",
+      "nameFr": "El Hamadna",
+      "nameAr": "الحمادنة"
+    },
+    {
+      "code": "48008",
+      "wilayaCode": "48",
+      "nameFr": "Sidi Mhamed Ben Ali",
+      "nameAr": "سيدي امحمد بن علي"
+    },
+    {
+      "code": "48009",
+      "wilayaCode": "48",
+      "nameFr": "Mediouna",
+      "nameAr": "مديونة"
+    },
+    {
+      "code": "48010",
+      "wilayaCode": "48",
+      "nameFr": "Sidi Khettab",
+      "nameAr": "سيدي خطاب"
+    },
+    {
+      "code": "48011",
+      "wilayaCode": "48",
+      "nameFr": "Ammi Moussa",
+      "nameAr": "عمي موسى"
+    },
+    {
+      "code": "48012",
+      "wilayaCode": "48",
+      "nameFr": "Zemmoura",
+      "nameAr": "زمورة"
+    },
+    {
+      "code": "48013",
+      "wilayaCode": "48",
+      "nameFr": "Beni Dergoun",
+      "nameAr": "بني درقن"
+    },
+    {
+      "code": "48014",
+      "wilayaCode": "48",
+      "nameFr": "Djidiouia",
+      "nameAr": "جيديوة"
+    },
+    {
+      "code": "48015",
+      "wilayaCode": "48",
+      "nameFr": "El Guettar",
+      "nameAr": "القطارة"
+    },
+    {
+      "code": "48016",
+      "wilayaCode": "48",
+      "nameFr": "Hamri",
+      "nameAr": "الحمري"
+    },
+    {
+      "code": "48017",
+      "wilayaCode": "48",
+      "nameFr": "El Matmar",
+      "nameAr": "المطمار"
+    },
+    {
+      "code": "48018",
+      "wilayaCode": "48",
+      "nameFr": "Sidi Mhamed Ben Aouda",
+      "nameAr": "سيدي بن عودة"
+    },
+    {
+      "code": "48019",
+      "wilayaCode": "48",
+      "nameFr": "Ain Tarek",
+      "nameAr": "عين طارق"
+    },
+    {
+      "code": "48020",
+      "wilayaCode": "48",
+      "nameFr": "Oued Essalem",
+      "nameAr": "وادي السلام"
+    },
+    {
+      "code": "48021",
+      "wilayaCode": "48",
+      "nameFr": "Ouarizane",
+      "nameAr": "ﻭﺍﺭﻳﺯﺍﻥ"
+    },
+    {
+      "code": "48022",
+      "wilayaCode": "48",
+      "nameFr": "Mazouna",
+      "nameAr": "مازونة"
+    },
+    {
+      "code": "48023",
+      "wilayaCode": "48",
+      "nameFr": "Kalaa",
+      "nameAr": "قلعة"
+    },
+    {
+      "code": "48024",
+      "wilayaCode": "48",
+      "nameFr": "Ain Rahma",
+      "nameAr": "عين الرحمة"
+    },
+    {
+      "code": "48025",
+      "wilayaCode": "48",
+      "nameFr": "Yellel",
+      "nameAr": "يلل"
+    },
+    {
+      "code": "48026",
+      "wilayaCode": "48",
+      "nameFr": "Oued El Djemaa",
+      "nameAr": "وادى الجمعة"
+    },
+    {
+      "code": "48027",
+      "wilayaCode": "48",
+      "nameFr": "Ramka",
+      "nameAr": "رمكة"
+    },
+    {
+      "code": "48028",
+      "wilayaCode": "48",
+      "nameFr": "Mendes",
+      "nameAr": "مندس"
+    },
+    {
+      "code": "48029",
+      "wilayaCode": "48",
+      "nameFr": "Lahlef",
+      "nameAr": "لحلاف"
+    },
+    {
+      "code": "48030",
+      "wilayaCode": "48",
+      "nameFr": "Beni Zentis",
+      "nameAr": "بني زنتيس"
+    },
+    {
+      "code": "48031",
+      "wilayaCode": "48",
+      "nameFr": "Souk El Haad",
+      "nameAr": "سوق الحد"
+    },
+    {
+      "code": "48032",
+      "wilayaCode": "48",
+      "nameFr": "Dar Ben Abdellah",
+      "nameAr": "دار بن عبد الله"
+    },
+    {
+      "code": "48033",
+      "wilayaCode": "48",
+      "nameFr": "El Hassi",
+      "nameAr": "الحاسى"
+    },
+    {
+      "code": "48034",
+      "wilayaCode": "48",
+      "nameFr": "Had Echkalla",
+      "nameAr": "حد الشقالة"
+    },
+    {
+      "code": "48035",
+      "wilayaCode": "48",
+      "nameFr": "Bendaoud",
+      "nameAr": "بن داود"
+    },
+    {
+      "code": "48036",
+      "wilayaCode": "48",
+      "nameFr": "El Ouldja",
+      "nameAr": "العلجة"
+    },
+    {
+      "code": "48037",
+      "wilayaCode": "48",
+      "nameFr": "Merdja Sidi Abed",
+      "nameAr": "مرجة سيدي عابد"
+    },
+    {
+      "code": "48038",
+      "wilayaCode": "48",
+      "nameFr": "Ouled Sidi Mihoub",
+      "nameAr": "أولاد سيدي ميهوب"
+    }
+  ]
+}

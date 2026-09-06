@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  BEH design tokens (light theme only for phase 1).
+  Warm off-white ground, deep charcoal text, one terracotta accent.
+
+  Fonts: every root layout (storefront now, admin in phase 4) applies the
+  next/font classes that expose --font-latin / --font-arabic on <html>, and
+  --font-active picks the face per language below. A root layout that sets
+  neither simply falls back to the system sans stack.
+*/
+@theme {
+  --color-cream: #faf6f0;
+  --color-cream-deep: #f1eae0;
+  --color-sand: #e5dccd;
+  --color-charcoal: #24211d;
+  --color-charcoal-soft: #4e4841;
+  --color-muted: #665e56; /* 5.9:1 on cream, 5.3:1 on cream-deep (WCAG AA) */
+  --color-accent: #b5533b;
+  --color-accent-deep: #96432f;
+  --color-accent-soft: #f5e3dc;
+
+  --font-sans: var(--font-active, ui-sans-serif), system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+
+  --spacing-tap: 2.75rem; /* 44px minimum tap target */
+}
+
+html[lang="fr"] {
+  --font-active: var(--font-latin);
+}
+
+/* Arabic first; Inter covers "BEH", phone numbers and any Latin fragment. */
+html[lang="ar"] {
+  --font-active: var(--font-arabic), var(--font-latin);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+}
+
+/* Arabic script needs a little more leading to stay legible. */
+html[dir="rtl"] body {
+  line-height: 1.75;
+}
+
+/*
+  Layered as `base` so Tailwind utilities (outline-none, rounded-full,
+  focus-visible:rounded-md, ...) keep precedence; an unlayered rule would win
+  over every utility. Outlines already follow the element's own border-radius.
+*/
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Minimum 44px tap target for links and buttons used on a phone. */
+@utility tap {
+  min-height: var(--spacing-tap);
+  min-width: var(--spacing-tap);
+}

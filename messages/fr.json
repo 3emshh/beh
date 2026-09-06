@@ -1,0 +1,85 @@
+{
+  "metadata": {
+    "title": "Boutique d'Élégance Hollandaise",
+    "titleTemplate": "%s · Boutique d'Élégance Hollandaise",
+    "description": "Friperie au kilo et prêt-à-porter à Bab Ezzouar, Alger. Retrait en boutique ou livraison partout en Algérie, paiement à la réception."
+  },
+  "common": {
+    "brand": "Boutique d'Élégance Hollandaise",
+    "brandShort": "BEH",
+    "brandSubtitle": "Friperie au kilo et prêt-à-porter · Bab Ezzouar",
+    "tagline": "Le vestiaire d'Alger, au kilo ou à la pièce",
+    "nav": {
+      "home": "Accueil",
+      "friperie": "Friperie",
+      "pretAPorter": "Prêt-à-porter",
+      "menuLabel": "Navigation principale"
+    },
+    "actions": {
+      "discover": "Découvrir",
+      "backHome": "Retour à l'accueil",
+      "skipToContent": "Aller au contenu"
+    }
+  },
+  "home": {
+    "eyebrow": "Bab Ezzouar · Alger",
+    "heading": "Boutique d'Élégance Hollandaise",
+    "headingSubtitle": "Le vestiaire d'Alger, au kilo ou à la pièce",
+    "pitch": "Des vêtements de seconde main vendus au kilo et du prêt-à-porter neuf, à retirer en boutique ou à recevoir chez vous.",
+    "entrances": {
+      "heading": "Choisissez votre rayon",
+      "friperie": {
+        "title": "Friperie",
+        "subtitle": "Vêtements de seconde main au kilo",
+        "description": "Des lots de 3, 5 ou 10 kg sélectionnés avec soin. Sans taille, sans tri : un lot, un prix.",
+        "cta": "Voir les lots"
+      },
+      "pretAPorter": {
+        "title": "Prêt-à-porter",
+        "subtitle": "Pièces neuves, à l'unité",
+        "description": "Des pièces neuves choisies une par une, avec votre taille et votre couleur.",
+        "cta": "Voir les pièces"
+      }
+    },
+    "reassurance": {
+      "pickup": "Retrait gratuit en boutique, c'est notre option par défaut.",
+      "delivery": "Livraison possible dans toute l'Algérie, paiement à la réception."
+    },
+    "store": {
+      "heading": "Notre boutique",
+      "floor": "2e étage",
+      "mall": "Centre commercial Mohammed Yamoul",
+      "city": "Bab Ezzouar, Alger",
+      "note": "Venez essayer, toucher, choisir : la boutique vous attend."
+    }
+  },
+  "friperie": {
+    "title": "Friperie",
+    "intro": "Vêtements de seconde main vendus au kilo, en lots de 3, 5 ou 10 kg.",
+    "comingSoon": "Le catalogue des lots est en cours de préparation. Revenez très bientôt."
+  },
+  "pretAPorter": {
+    "title": "Prêt-à-porter",
+    "intro": "Pièces neuves vendues à l'unité, avec taille et couleur.",
+    "comingSoon": "Le catalogue des pièces est en cours de préparation. Revenez très bientôt."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  },
+  "footer": {
+    "storeHeading": "Boutique",
+    "addressLine1": "2e étage, Centre commercial Mohammed Yamoul",
+    "addressLine2": "Bab Ezzouar, Alger, Algérie",
+    "hoursHeading": "Horaires",
+    "hours": "Horaires à confirmer",
+    "contactHeading": "Contact",
+    "phone": "+213 5XX XX XX XX",
+    "copyright": "© {year} <brand>Boutique d'Élégance Hollandaise</brand>. Tous droits réservés."
+  },
+  "localeSwitcher": {
+    "label": "Changer de langue",
+    "switchTo": "العربية"
+  }
+}
