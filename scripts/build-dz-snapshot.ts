@@ -176,7 +176,7 @@ function main() {
   }
 
   writeFileSync(OUTPUT, json, "utf8");
-  console.log(`Wrote ${OUTPUT} (${json.length} bytes).`);
+  console.log(`Wrote ${OUTPUT} (${Buffer.byteLength(json, "utf8")} bytes).`);
 }
 
 main();
