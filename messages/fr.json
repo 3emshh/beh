@@ -387,5 +387,163 @@
   "localeSwitcher": {
     "label": "Changer de langue",
     "switchTo": "العربية"
+  },
+  "admin": {
+    "nav": {
+      "appName": "Administration BEH",
+      "orders": "Commandes",
+      "leads": "Clientes",
+      "products": "Produits",
+      "numbers": "Chiffres",
+      "signOut": "Se déconnecter",
+      "backToShop": "Voir la boutique",
+      "menuLabel": "Navigation de l'administration"
+    },
+    "login": {
+      "title": "Connexion",
+      "intro": "Espace réservé à la boutique.",
+      "username": "Identifiant",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "submitting": "Connexion…",
+      "error": "Identifiant ou mot de passe incorrect.",
+      "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
+      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
+    },
+    "orders": {
+      "title": "Commandes",
+      "filters": {
+        "heading": "Filtrer par statut",
+        "pending": "En attente",
+        "confirmed": "Confirmées",
+        "readyForPickup": "Prêtes",
+        "pickedUp": "Retirées",
+        "shipped": "Expédiées",
+        "delivered": "Livrées",
+        "cancelled": "Annulées",
+        "all": "Toutes"
+      },
+      "count": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+      "empty": {
+        "title": "Aucune commande",
+        "description": "Aucune commande ne correspond à ce filtre. Choisissez « Toutes » pour voir toute la liste."
+      },
+      "card": {
+        "number": "Commande {number}",
+        "total": "Total",
+        "pickup": "Retrait",
+        "delivery": "Livraison",
+        "ago": "Reçue {ago}",
+        "openDetails": "Voir le détail",
+        "closeDetails": "Masquer le détail"
+      },
+      "actions": {
+        "call": "Appeler",
+        "whatsapp": "WhatsApp",
+        "callAria": "Appeler la cliente de la commande {number}",
+        "whatsappAria": "Écrire sur WhatsApp à la cliente de la commande {number}"
+      },
+      "items": {
+        "heading": "Articles",
+        "quantity": "Quantité",
+        "unitPrice": "Prix unitaire"
+      },
+      "address": {
+        "heading": "Adresse de livraison",
+        "pickupHeading": "Retrait en boutique",
+        "deadline": "À retirer avant le {date}",
+        "wilaya": "Wilaya",
+        "commune": "Commune"
+      },
+      "totals": {
+        "subtotal": "Sous-total",
+        "shipping": "Livraison",
+        "total": "Total"
+      },
+      "status": {
+        "pending": "En attente",
+        "confirmed": "Confirmée",
+        "ready_for_pickup": "Prête",
+        "picked_up": "Retirée",
+        "shipped": "Expédiée",
+        "delivered": "Livrée",
+        "cancelled": "Annulée"
+      },
+      "statusAction": {
+        "confirm": "Confirmer",
+        "readyForPickup": "Marquer prête",
+        "pickedUp": "Marquer retirée",
+        "ship": "Marquer expédiée",
+        "deliver": "Marquer livrée",
+        "cancel": "Annuler"
+      },
+      "transition": {
+        "success": "Commande {number} : statut mis à jour.",
+        "failed": "Le statut n'a pas pu être modifié. Réessayez.",
+        "notAllowed": "Changement impossible : la commande est déjà « {status} ». Rechargez la page.",
+        "expired": "Session expirée. Reconnectez-vous, puis réessayez.",
+        "follow": "Voir la commande"
+      }
+    },
+    "cancel": {
+      "heading": "Annuler la commande",
+      "headingFor": "Annuler la commande {number}",
+      "reasonLabel": "Motif de l'annulation",
+      "reasonRequired": "Indiquez le motif de l'annulation.",
+      "presets": {
+        "customerRefused": "La cliente a refusé",
+        "unreachable": "Cliente injoignable",
+        "outOfStock": "Article indisponible",
+        "duplicate": "Commande en double",
+        "other": "Autre motif"
+      },
+      "confirm": "Confirmer l'annulation",
+      "abort": "Revenir"
+    },
+    "stock": {
+      "movedOut": "Stock retiré à la confirmation.",
+      "movedBack": "Stock remis en rayon après l'annulation.",
+      "insufficient": "{name} : {available, plural, =0 {plus aucune pièce en stock} one {# seule pièce en stock} other {# pièces en stock seulement}}. Vérifiez le portant avant de confirmer.",
+      "conflictHeading": "Aussi demandé ailleurs",
+      "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
+      "noStockTracking": "Lot au kilo : pas de suivi de stock."
+    },
+    "numbers": {
+      "title": "Chiffres",
+      "intro": "Quatre repères sur la semaine en cours, plus le taux d'annulation depuis l'ouverture.",
+      "ordersToday": "Commandes aujourd'hui",
+      "ordersWeek": "Commandes cette semaine",
+      "revenueWeek": "Chiffre d'affaires de la semaine",
+      "averageBasket": "Panier moyen",
+      "pickupDeliveryRatio": "Retrait / livraison",
+      "cancellationRate": "Taux d'annulation",
+      "caption": {
+        "orders": "Commandes reçues, tous statuts. Aujourd'hui et depuis lundi, heure d'Alger.",
+        "revenueWeek": "Commandes de la semaine, hors commandes en attente et annulées.",
+        "averageBasket": "Chiffre d'affaires de la semaine divisé par le nombre de ces mêmes commandes.",
+        "pickupDeliveryRatio": "Commandes de la semaine, hors annulées.",
+        "cancellationRate": "Part des commandes annulées parmi toutes celles déjà passées par « expédiée », depuis l'ouverture."
+      },
+      "ratioValue": "{pickup} retrait / {delivery} livraison",
+      "noData": "—",
+      "noDataHint": "Pas encore de donnée sur cette période.",
+      "noShippedHint": "Aucune commande n'a encore été expédiée."
+    },
+    "error": {
+      "title": "Un problème est survenu",
+      "description": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, reconnectez-vous.",
+      "signIn": "Se reconnecter"
+    },
+    "common": {
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "loading": "Chargement…",
+      "error": "Une erreur est survenue.",
+      "retry": "Réessayer",
+      "required": "Champ obligatoire",
+      "yes": "Oui",
+      "no": "Non"
+    }
   }
 }

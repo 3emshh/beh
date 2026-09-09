@@ -14,7 +14,7 @@ Deux lignes de vente :
 - next-intl : français (défaut) et arabe avec RTL complet
 - zod pour la validation, web-push pour les notifications (phase 5)
 - Découpage administratif algérien (69 wilayas, 1541 communes) livré en instantané versionné `src/db/data/dz-geo.json` et chargé dans les tables `wilaya` et `commune`
-- Une seule application pour la vitrine (`/fr`, `/ar`) et l'administration (`/admin`, phase 4)
+- Une seule application pour la vitrine (`/fr`, `/ar`) et l'administration (`/admin`, en français)
 
 Aucun service tiers ne reçoit de données personnelles (pas de Google Analytics, Sentry, etc.). Voir `.claude/skills/dz-ecommerce/SKILL.md` pour le cadre légal (lois 18-05 et 18-07).
 
@@ -22,21 +22,37 @@ Aucun service tiers ne reçoit de données personnelles (pas de Google Analytics
 
 L'Algérie compte 69 wilayas depuis la loi n° 26-06 du 4 avril 2026 (JO n° 25 du 5 avril 2026) ; les numéros 59 à 69 ont été fixés par le décret présidentiel n° 26-206 du 25 mai 2026 (JO n° 40) : 59 Aflou, 60 Barika, 61 El Kantara, 62 Bir El Ater, 63 El Aricha, 64 Ksar Chellala, 65 Aïn Oussera, 66 Messaad, 67 Ksar El Boukhari, 68 Bou Saâda, 69 El Abiodh Sidi Cheikh. Les codes 49 à 58 restent les dix wilayas créées en 2019 (loi 19-12).
 
-Le découpage vit donc dans deux tables, `wilaya` (code sur deux caractères, nom fr, nom ar, `active`) et `commune` (code de commune à cinq chiffres — le code de la wilaya suivi d'un rang sur trois chiffres, par exemple `16001` Alger Centre ; ce n'est pas le code postal officiel —, `wilaya_code`, nom fr, nom ar, `active`). `shipping_rate.wilaya_code`, `order.wilaya_code` et `customer.wilaya_code` sont des clés étrangères vers `wilaya.code` (`on delete restrict` : on ne supprime jamais silencieusement une commande ou un tarif). Il n'y a plus aucune contrainte `CHECK` sur les codes de wilaya. `order.commune` et `customer.commune` restent des colonnes de texte : elles gardent le nom choisi par le client au moment de la commande, même si la commune est renommée ou rattachée ailleurs plus tard.
+Le découpage vit donc dans deux tables, `wilaya` (code sur deux caractères, nom fr, nom ar, `active`, `yalidine_id`) et `commune` (code de commune à cinq chiffres — le code de la wilaya suivi d'un rang sur trois chiffres, par exemple `16001` Alger Centre ; ce n'est pas le code postal officiel —, `wilaya_code`, nom fr, nom ar, `active`, `yalidine_id`). Les deux colonnes `yalidine_id` sont des entiers pouvant valoir `NULL`, ajoutés par la migration `0002`, chacune avec un index unique qui tolère `NULL` (PostgreSQL considère deux `NULL` comme distincts dans un index unique, donc les 69 + 1541 lignes peuvent rester vides côte à côte avant la première synchronisation). `shipping_rate.wilaya_code`, `order.wilaya_code` et `customer.wilaya_code` sont des clés étrangères vers `wilaya.code` (`on delete restrict` : on ne supprime jamais silencieusement une commande ou un tarif). Il n'y a plus aucune contrainte `CHECK` sur les codes de wilaya. `order.commune` et `customer.commune` restent des colonnes de texte : elles gardent le nom choisi par le client au moment de la commande, même si la commune est renommée ou rattachée ailleurs plus tard.
 
 La raison est simple : un découpage administratif change, et celui de l'Algérie a changé deux fois depuis 2019. Écrit dans une contrainte de schéma, chaque réforme devient une migration à écrire, à relire et à déployer ; écrit dans une table, c'est une mise à jour de données.
 
 Le fichier `src/db/data/dz-geo.json` (versionné, généré hors ligne par `scripts/build-dz-snapshot.ts` à partir du paquet `algerian-geo`) sert d'amorçage : `npm run db:seed` le charge dans les deux tables, et `src/lib/dz/wilaya.ts` s'en sert pour l'affichage et la validation. Le paquet `algerian-geo`, lui, n'est plus jamais lu à l'exécution.
 
-### Yalidine : décidé, pas encore construit
+### Yalidine : la synchronisation de la géographie existe, le reste non
 
-Le transporteur prévu est Yalidine, et l'intégration **n'existe pas** dans le code : aucun appel à Yalidine, pas de script `sync:dz`, pas de module `src/lib/shipping/`, pas de colonne d'identifiant transporteur. La phase 3 l'a volontairement écartée — la boutique ouvre avec le retrait en magasin et la livraison vers les 48 wilayas qui disposent d'une liste de communes dans l'instantané (les wilayas 49 à 69 restent inactives), aux tarifs de démarrage du seed que la gérante doit relire avant l'ouverture.
+`npm run sync:dz` (`scripts/sync-dz.ts`, phase 4) rafraîchit les tables `wilaya` et `commune` depuis les listes `/wilayas` et `/communes` de Yalidine. C'est **tout** ce qui existe de l'intégration : pas de création de colis, pas d'étiquette, pas de suivi automatique, pas de module `src/lib/shipping/`. Le numéro de suivi `order.yalidine_tracking` n'est saisi par aucun écran aujourd'hui : la colonne existe, l'écran reste à faire.
 
-Le point qui restait ouvert est en revanche tranché : le jour où l'intégration arrive, **l'identifiant propre à Yalidine devient la clé de tout ce qui touche à la livraison**, et `commune.code` reste à côté comme simple référence administrative sur laquelle rien ne fait de jointure. Deux colonnes côte à côte, pas de table de correspondance, pas de rapprochement — donc pas de communes en double. `sync:dz` sera écrit sur cette base : upsert sur l'identifiant Yalidine, noms et couverture rafraîchis depuis ses listes, codes administratifs laissés tels quels.
+Ce que le script fait, et ce qu'il ne fera jamais :
 
-### Limite connue
+- **Il lit, il n'écrit pas chez le transporteur.** Deux requêtes `GET` paginées, et aucun `POST`, `PATCH` ou `DELETE` dans le fichier. Aucune donnée personnelle ne sort : les seuls octets envoyés sont les deux en-têtes d'authentification et la pagination.
+- **Il ne touche jamais `shipping_rate.active`.** Que Yalidine desserve une wilaya ne signifie pas que la gérante en connaît le tarif ; 68 des 69 tarifs sont encore les valeurs provisoires du seed. L'ouverture commerciale reste sa décision — aujourd'hui une mise à jour en base, aucun écran ne l'expose encore.
+- Il écrit `yalidine_id`, `name_fr` et les drapeaux de couverture `commune.active` et `wilaya.active`. Après une synchronisation, `wilaya.active` veut dire « Yalidine dessert cette wilaya **et** elle a au moins une commune à proposer » — deux faits, aucun choix commercial. Le tunnel de commande exige toujours les deux drapeaux.
+- Il **ajoute** les communes que Yalidine dessert et que nous n'avons pas ; il n'ajoute **jamais** une wilaya. Le code de commune est une référence locale (code de wilaya + rang, jamais le code postal) sur laquelle rien de logistique ne fait de jointure, tandis qu'un code de wilaya est le découpage officiel : il ne s'invente pas depuis un identifiant transporteur. Une wilaya envoyée par Yalidine et inconnue chez nous est signalée, pas insérée.
+- **L'autre moitié de cet ajout : il ferme l'ancienne ligne.** Une commune de chez nous qu'aucune ligne Yalidine ne reconnaît est presque toujours celle que le script vient de réinsérer sous sa wilaya actuelle (l'instantané la classe encore sous son parent d'avant 2019 : In Guezzam sous Tamanrasset). Laissée active, la même commune serait proposée deux fois au tunnel, dont une sous un code de wilaya que Yalidine refuserait. Elle passe donc à `active = false` — jamais supprimée, `order.commune` étant une copie du nom, l'historique ne bouge pas. Cette fermeture est **sautée** si la liste reçue paraît tronquée : les lignes sont seulement signalées.
+- `--dry-run` interroge Yalidine, affiche chaque changement et n'écrit rien. C'est la façon sûre de faire un premier essai.
+- Une réponse non-200 arrête tout avec un message lisible (un 401 renvoie aux deux variables, un 429 affiche les quotas restants) et **sans aucune nouvelle tentative** : un 401 ne se corrige pas tout seul, et insister après un 429 est le meilleur moyen de faire suspendre une clé.
 
-Les 1541 communes de l'instantané viennent d'`algerian-geo`, dont le rattachement commune → wilaya suit encore le découpage à 48 wilayas d'avant 2019. Les wilayas 49 à 69 n'ont donc aucune commune dans le fichier, et le seed les insère avec `active = false` : une wilaya sans commune ne peut pas être proposée au tunnel de commande, qui n'affiche que les wilayas actives disposant d'un tarif. Seul `sync:dz` corrigera ce rattachement, et il n'est pas construit : la limite est donc bien réelle aujourd'hui, et ces wilayas ne seront ouvertes à la livraison qu'après.
+Le modèle de clés est tranché : **l'identifiant propre à Yalidine est la clé de tout ce qui touche à la livraison**, stocké dans `wilaya.yalidine_id` et `commune.yalidine_id` (migration `0002`), et `commune.code` reste à côté comme simple référence administrative sur laquelle rien de logistique ne fait de jointure. Deux colonnes côte à côte, pas de table de correspondance, pas de rapprochement — donc pas de communes en double. L'upsert se fait sur l'identifiant Yalidine ; le rapprochement par `code` (et, pour une commune, par nom sans accents) n'a lieu qu'au **premier** passage, tant que `yalidine_id` vaut `NULL`.
+
+**Le script n'a encore jamais tourné : il n'y a pas d'identifiants Yalidine sur cette machine.** Sans `YALIDINE_API_ID` et `YALIDINE_API_TOKEN` il s'arrête avec un code de sortie non nul et un message qui nomme les deux variables, dit où les mettre (`.env.local`) et rappelle qu'il ne lit que de la géographie. Les adresses et les noms d'en-têtes utilisés (`https://api.yalidine.app/v1`, `X-API-ID`, `X-API-TOKEN`) sont repris du SDK communautaire non officiel publié sur npm, la documentation de Yalidine étant derrière un compte : c'est une hypothèse documentée en tête de `scripts/sync-dz.ts`, pas une certitude, et le premier passage réel en fera l'épreuve.
+
+### Limite connue, et ce qui la corrige
+
+Les 1541 communes de l'instantané viennent d'`algerian-geo`, dont le rattachement commune → wilaya suit encore le découpage à 48 wilayas d'avant 2019. Les wilayas 49 à 69 n'ont donc aucune commune dans le fichier, et le seed les insère avec `active = false` : une wilaya sans commune ne peut pas être proposée au tunnel de commande, qui n'affiche que les wilayas actives disposant d'un tarif.
+
+**Lancer `npm run sync:dz` est ce qui corrige ce rattachement** — les 21 wilayas sans liste de communes en reçoivent une, et les noms français sans accents deviennent les orthographes que Yalidine accepte, celles sans lesquelles une étiquette est refusée. La limite est donc réelle aujourd'hui pour une seule raison : il manque les identifiants d'accès, pas le code.
+
+Une nuance à connaître : **Yalidine ne fournit aucun nom arabe.** Ses listes ne portent qu'un champ `name`, en français. La synchronisation rafraîchit donc `name_fr` et laisse `name_ar` tel quel plutôt que d'écrire du français par-dessus de l'arabe ; une commune nouvellement ajoutée reçoit son nom français dans les deux colonnes, faute de mieux (`name_ar` est `NOT NULL`), ce qui est un moindre mal comparé à une wilaya où l'on ne peut pas commander du tout.
 
 ## Prérequis
 
@@ -47,15 +63,27 @@ Les 1541 communes de l'instantané viennent d'`algerian-geo`, dont le rattacheme
 
 Dans l'ordre :
 
-1. `cp .env.example .env.local` (sous Windows : copier le fichier), puis renseigner `DATABASE_URL=postgres://beh:beh@localhost:5432/beh` et `NEXT_PUBLIC_SITE_URL=http://localhost:3000` (valeurs locales indiquées en commentaire dans le fichier).
+1. `cp .env.example .env.local` (sous Windows : copier le fichier), puis renseigner `DATABASE_URL=postgres://beh:beh@localhost:5432/beh` et `NEXT_PUBLIC_SITE_URL=http://localhost:3210` (valeurs locales indiquées en commentaire dans le fichier).
 2. `npm install`
 3. `npm run db:local` dans un terminal séparé, à laisser tourner. Démarre un PostgreSQL embarqué sur l'URL de `DATABASE_URL`, données dans `.pgdata/` (ignoré par git).
 4. `npm run db:migrate` pour créer les tables.
-5. `npm run db:seed` : les 69 wilayas et les 1541 communes de `src/db/data/dz-geo.json`, puis 6 lots, 12 pièces avec variantes et les tarifs de livraison (prix provisoires) des 69 wilayas. Le seed affiche un avertissement sur les wilayas laissées inactives (voir « Limite connue » plus haut).
+5. `npm run db:seed` : les 69 wilayas et les 1541 communes de `src/db/data/dz-geo.json`, puis 6 lots, 12 pièces avec variantes et les tarifs de livraison (prix provisoires) des 69 wilayas, dont seule celle d'Alger est activée à la vente. Le seed affiche un avertissement sur les wilayas laissées inactives et sur la livraison limitée à Alger (voir « Limite connue » plus haut).
 6. `npm run dev`
-7. Ouvrir http://localhost:3000/fr puis http://localhost:3000/ar (affichage de droite à gauche).
+7. Ouvrir http://localhost:3210/fr puis http://localhost:3210/ar (affichage de droite à gauche).
 
-`.env.local` et `.pgdata/` ne sont jamais commités.
+`.env.local`, `.pgdata/` et `storage/` ne sont jamais commités.
+
+Pour utiliser `/admin`, il faut trois variables de plus. `npm run admin:password` les génère et les **affiche** ; il n'écrit dans aucun fichier et ne conserve nulle part le mot de passe en clair, donc notez-le dans votre gestionnaire de mots de passe au moment où il s'affiche. Collez les trois lignes dans `.env.local`, sans guillemets, puis redémarrez le serveur.
+
+| Variable | Rôle |
+|---|---|
+| `AUTH_SECRET` | Signe le cookie de session de l'administration. En changer déconnecte la session en cours |
+| `ADMIN_USERNAME` | L'identifiant du compte unique de la gérante |
+| `ADMIN_PASSWORD_HASH` | `scrypt.<N>.<r>.<p>.<sel>.<empreinte>`. Le mot de passe en clair n'est stocké nulle part |
+| `AUTH_URL` | **À renseigner en production** : l'origine publique de l'administration, par exemple `https://boutique.example.dz`. Elle fixe la liste des redirections autorisées d'Auth.js et détermine l'attribut `Secure` du cookie. Laissée vide, le cookie reste `Secure` (on échoue du côté sûr) |
+| `YALIDINE_API_ID`, `YALIDINE_API_TOKEN` | Uniquement pour `npm run sync:dz`, en lecture seule (voir plus haut). Absents de cette machine |
+
+La boutique publique tourne parfaitement sans les variables d'administration : `/admin` affiche alors simplement qu'il n'est pas configuré. Les photos téléversées vont dans `storage/products/`, créé au besoin et ignoré par git — pensez-y au moment de la sauvegarde et du déploiement, puisque ce dossier fait partie des données et non du code.
 
 ## Scripts npm
 
@@ -71,13 +99,21 @@ Dans l'ordre :
 | `npm run db:migrate` | Applique les migrations |
 | `npm run db:seed` | Remplit la base avec les données de démonstration |
 | `npm run db:studio` | Drizzle Studio (interface web sur la base) |
+| `npm run admin:password` | Génère et **affiche** `AUTH_SECRET`, `ADMIN_USERNAME` et `ADMIN_PASSWORD_HASH` à coller dans `.env.local`. N'écrit aucun fichier et ne conserve nulle part le mot de passe en clair |
+| `npm run sync:dz` | Rafraîchit `wilaya` et `commune` depuis Yalidine (lecture seule). `-- --dry-run` n'écrit rien, `-- --help` explique. Nécessite `YALIDINE_API_ID` et `YALIDINE_API_TOKEN`, absents de cette machine : sans eux le script s'arrête proprement, avec un code de sortie non nul |
 
 ## Structure du projet
 
 ```
 messages/            fr.json, ar.json : toutes les chaînes de l'interface
 src/app/(store)/[locale]/   vitrine (layout racine, <html lang dir>)
-src/app/(admin)/admin/      administration (phase 4, hors [locale], français)
+src/app/(admin)/admin/      administration (hors [locale], français) : commandes, leads, produits, chiffres
+src/app/(admin-login)/      page de connexion, dans son propre layout racine
+src/app/(media)/media/products/[file]/  sert une photo téléversée depuis storage/ (jamais depuis public/)
+src/lib/admin/       côté serveur de l'administration : auth, mots de passe, commandes et stock,
+                     clientes et export CSV, produits, slugs, téléversements, chiffres
+src/components/admin/  interface de l'administration : coquille, commandes, clientes, produits
+storage/products/    photos téléversées par la gérante (hors public/, ignoré par git)
 src/components/      en-tête, pied de page, sélecteur de langue, cartes produit, filtres, images
 src/components/cart/ panier côté client (localStorage, aucun état serveur)
 src/components/checkout/  formulaire de commande (retrait/livraison, coordonnées, vérification)
@@ -92,8 +128,10 @@ src/i18n/            routing.ts, navigation.ts, request.ts
 src/lib/money.ts     montants en centimes de DZD, formatDzd()
 src/lib/dz/          wilaya.ts, phone.ts (helpers Algérie)
 src/middleware.ts    préfixe de langue (exclut /admin, /api, fichiers statiques)
-drizzle/             migrations SQL générées : 0000_init, 0001_order_counter
-scripts/             db-local.ts, migrate.ts, build-dz-snapshot.ts (outil hors ligne)
+drizzle/             migrations SQL générées : 0000_init, 0001_order_counter,
+                     0002_wilaya_commune_yalidine_id
+scripts/             db-local.ts, migrate.ts, admin-password.ts, sync-dz.ts,
+                     build-dz-snapshot.ts (outil hors ligne)
 public/images/       images produits (servies depuis notre origine)
 .claude/skills/      règles métier (beh-domain) et contexte Algérie (dz-ecommerce)
 ```
@@ -112,9 +150,11 @@ Règles à connaître avant de modifier le code :
 - Le numéro de commande `BEH-AAAA-NNNN` est attribué par la table `order_counter` (une ligne par année), à l'intérieur de la transaction de création, en une seule instruction `INSERT ... ON CONFLICT ... RETURNING`. L'année est celle de l'horloge du serveur en `Africa/Algiers`.
 - Une commande est toujours créée en `pending`, et le passage à `confirmed` reste manuel, après l'appel de la gérante. Aucune confirmation automatique, nulle part.
 - Le nom de chaque article est figé dans `order_item` au moment de la commande, en français (`name_snapshot`) et en arabe (`name_snapshot_ar`, avec la taille et la couleur traduites), pour que la page gardée en capture d'écran reste lisible dans la langue de la cliente.
-- Le stock est vérifié à la commande mais **n'est pas décrémenté** : savoir si une commande en attente doit réserver le stock est une décision de la gérante, encore ouverte.
-- La livraison est proposée vers **les 48 wilayas actives disposant d'un tarif**, pas vers Alger seule : `listDeliverableWilayas()` ne filtre sur aucun code en particulier. Une commande peut donc arriver aujourd'hui de Tamanrasset, au tarif de démarrage du seed. **Question ouverte pour la gérante** : ouvrir tout le pays et relire les 48 tarifs avant l'ouverture, ou n'ouvrir qu'Alger au départ — auquel cas c'est une modification de données (désactiver les autres wilayas ou leurs lignes `shipping_rate`), pas de code.
-- La case de consentement commercial n'est jamais précochée et la commande passe sans elle ; le consentement ne peut être qu'accordé au tunnel, jamais retiré (loi 18-05).
+- Le stock est vérifié à la commande mais **n'est décrémenté qu'à la confirmation**, par la gérante depuis l'administration, et rendu si la commande est annulée après ce point. Une commande `pending` ne réserve rien : voir « L'administration » plus bas pour la raison.
+- Chaque page de l'administration appelle `requireAdmin()` dans la page elle-même, pas seulement dans le layout, et chaque action serveur l'appelle en première instruction — une action serveur est une adresse HTTP publique.
+- Aucune bibliothèque d'images côté serveur : les photos sont réduites dans le navigateur avant l'envoi, et stockées dans `storage/`, hors de `public/`.
+- La livraison n'est proposée que là où **les deux drapeaux** sont levés : `wilaya.active` (« nous avons la liste des communes ») et `shipping_rate.active` (« nous vendons la livraison ici, à un tarif que nous assumons »). `listDeliverableWilayas()` et `placeOrder` exigent les deux. Un seed neuf n'active que **Alger (16)** : les 68 autres tarifs sont provisoires, et une commande de Tamanrasset à un prix inventé se paierait sur la marge de la gérante. Ouvrir une wilaya est aujourd'hui une mise à jour en base (`shipping_rate.active`) : aucun écran de l'administration ne l'expose encore, et `sync:dz` n'y touche jamais. Le seed ne fixe `active` qu'à l'insertion et ne modifie jamais une ligne existante : une base de développement déjà remplie garde ses valeurs.
+- La case de consentement commercial n'est jamais précochée et la commande passe sans elle ; au tunnel le consentement ne peut être qu'accordé, jamais retiré (loi 18-05). Le retrait se fait depuis `/admin/leads`, d'un bouton sur la fiche de la cliente : il remet `marketing_consent` à `false` **et** efface `marketing_consent_at`, pour qu'aucune ligne de l'export ne porte à la fois « non » et une date de consentement (loi 18-07).
 - Les dates passent par le formateur de next-intl, avec `timeZone: "Africa/Algiers"` fixé dans `src/i18n/request.ts` : une date rendue côté serveur et la même date rendue côté navigateur ne peuvent pas diverger.
 - Une migration déjà commitée ne se modifie jamais : un changement de schéma est un nouveau fichier dans `drizzle/`.
 
@@ -136,6 +176,31 @@ Chaque route existe en `/fr/...` et en `/ar/...` : le préfixe de langue est tou
 
 La page `/fr/boutique` n'intègre aucune carte : un iframe ou des tuiles de carte transmettraient l'adresse IP du visiteur à un service étranger. Elle donne l'itinéraire écrit et un lien externe que le visiteur ouvre s'il le souhaite.
 
+## L'administration
+
+`/admin` vit hors de `[locale]`, dans son propre layout racine, et n'est qu'en français. Toutes ses pages sont `noindex`, en une seule colonne, avec des cibles de touche d'au moins 44 px : la gérante s'en sert depuis son téléphone, debout dans la boutique. Chaque page appelle `requireAdmin()` en première ligne — pas seulement le layout —, et chaque action serveur fait de même avant même de lire ses arguments, parce qu'une action serveur est une adresse HTTP publique que le layout ne protège pas.
+
+| Route | Contenu |
+|---|---|
+| `/admin/login` | Connexion : un seul compte, pas d'inscription. Une limitation de tentatives freine les essais répétés |
+| `/admin` | Le tableau des commandes, les `pending` d'abord : un lien `tel:` et un lien WhatsApp par commande, les changements de statut autorisés, et l'avertissement quand deux commandes en attente veulent la même pièce |
+| `/admin/leads` | Les clientes : nom, téléphone, nombre de commandes, total dépensé, dernier contact, consentement (accordé ou retiré d'un bouton). Recherche par nom ou téléphone, filtre par consentement, export CSV |
+| `/admin/produits` | Le catalogue : les deux genres, avec image, nom, prix, badge de genre, `active` et — pour une pièce — le stock total. Recherche par nom, filtre par genre, `active` basculable depuis la liste |
+| `/admin/produits/nouveau/lot` | Formulaire d'un lot friperie : poids, public, prix, textes fr et ar, photos. Ni taille, ni couleur, ni stock |
+| `/admin/produits/nouveau/piece` | Formulaire d'une pièce : marque, catégorie, prix, textes fr et ar, photos, et l'éditeur de variantes taille × couleur × stock |
+| `/admin/produits/[id]` | Modification : ouvre le formulaire correspondant au genre du produit. Le slug, lui, ne change plus jamais |
+| `/admin/chiffres` | Cinq chiffres, pas six : commandes du mois, chiffre d'affaires du mois, commandes en attente, taux d'annulation, répartition retrait / livraison |
+
+Deux règles de fond méritent d'être dites ici.
+
+**Le stock bouge à la confirmation, et nulle part ailleurs.** Passer une commande ne touche pas `variant.stock_qty` : la décrémentation a lieu quand la gérante confirme, après son appel. Annuler depuis `confirmed`, `ready_for_pickup` ou `shipped` rend les unités ; annuler une commande `pending` ne rend rien, puisque rien n'avait été pris. La raison est concrète : la même robe est sur un portant à Bab Ezzouar et peut se vendre au comptoir sans que ce système l'apprenne, donc `stock_qty` est une estimation. Décrémenter dès `pending` ferait passer cette estimation pour une réservation — une cliente en magasin se verrait refuser une pièce physiquement présente, et chaque fausse commande en paiement à la livraison bloquerait du stock réel pendant des heures.
+
+**Un produit se désactive, il ne se supprime pas.** Il n'y a pas de bouton de suppression, et l'interface dit pourquoi : un produit désactivé disparaît de la boutique et garde son historique de commandes.
+
+**Les photos sont réduites dans le navigateur.** La gérante photographie les vêtements avec son téléphone : 3 à 8 Mo par image. Un composant client dessine le fichier choisi dans un `<canvas>`, plafonne le plus grand côté à environ 1600 px et exporte en JPEG avant l'envoi. C'est la raison pour laquelle **aucune bibliothèque d'images ne tourne côté serveur** (pas de `sharp`, et il ne faut pas en ajouter). Le serveur revalide malgré tout : taille plafonnée, types limités à JPEG, PNG et WebP, et vérification des **octets d'en-tête** plutôt que du type déclaré. Les fichiers sont écrits dans `storage/products/` — **hors de `public/`**, et ignoré par git — sous un nom généré, jamais celui du fichier d'origine, puis servis par notre propre route `/media/products/<fichier>`, qui refuse tout ce qui n'est pas un nom de fichier généré.
+
+**Le consentement commercial est une limite légale, pas un détail d'interface.** La loi 18-05 interdit la prospection électronique sans consentement exprès préalable, donc une cliente sans consentement porte sur `/admin/leads` un badge écrit en clair, à côté de son nom, disant que les messages commerciaux ne sont pas autorisés — pas une icône grise discrète — accompagné d'une ligne qui rappelle que c'est la loi et non une limite technique. L'export CSV suit le filtre affiché : exporter « consentement donné » produit exactement le fichier utilisable pour de la prospection, et l'interface le dit à côté du bouton. Et parce qu'un fichier « utilisable pour de la prospection » n'a de sens que s'il peut redevenir faux, la fiche porte un bouton qui retire le consentement : la loi 18-07 donne ce droit à la cliente, le tunnel de commande ne peut que l'accorder, et sans ce bouton l'honorer aurait demandé du SQL. Le total dépensé compte les commandes qui ne sont ni `pending` ni `cancelled` — la même population que le chiffre d'affaires de `/admin/chiffres`, pour que les deux écrans ne puissent pas se contredire.
+
 Toute autre adresse sous `/fr` ou `/ar` rend la page 404 traduite ; une URL sans préfixe de langue est redirigée vers la langue détectée — d'abord le cookie `NEXT_LOCALE` (posé par le sélecteur de langue), sinon l'en-tête `Accept-Language`, et à défaut le français.
 
 ## La commande, de bout en bout
@@ -155,10 +220,19 @@ Comme les numéros se suivent et se devinent, la page n'affiche rien sur le seul
 | 1 | Fondations : Next.js, Tailwind, next-intl fr/ar + RTL, schéma Drizzle, migrations, seed | Terminée |
 | 2 | Vitrine publique : catalogues friperie et prêt-à-porter avec filtres, fiches produit, panier, page boutique | Terminée |
 | 3 | Commande : tunnel `/commander`, numéro BEH-AAAA-NNNN (table `order_counter`, migration `0001`), retrait ou livraison, page de confirmation et de suivi `/commande/[numero]` | Terminée |
-| 4 | Administration `/admin` : connexion Auth.js (identifiants, un seul compte gérante, pas d'inscription), leads, produits, chiffres | À faire |
+| 4 | Administration `/admin` : connexion Auth.js (un seul compte gérante, pas d'inscription), tableau des commandes avec mouvement de stock à la confirmation, clientes et export CSV, produits avec deux formulaires et photos réduites dans le navigateur, cinq chiffres, migration `0002` et `npm run sync:dz` | Terminée |
 | 5 | PWA et notifications push | À faire |
 | 6 | Pages légales (CGV, retours, confidentialité), déploiement | À faire |
 
-La phase 3 ne comprend **ni `npm run sync:dz` ni l'intégration Yalidine**, contrairement à ce que ce tableau annonçait : la cliente les a écartées. La boutique ouvre avec le retrait en magasin et la livraison vers les 48 wilayas qui ont des communes dans l'instantané, aux tarifs de démarrage de `shipping_rate` que la gérante doit relire avant l'ouverture, et rien dans le code n'appelle Yalidine. Ce chantier n'est rattaché à aucune phase pour l'instant ; la décision qui le conditionne est écrite plus haut (« Yalidine : décidé, pas encore construit »). Tant qu'il n'est pas fait, les wilayas 49 à 69 restent inactives, le point relais (stopdesk) n'est pas proposé — la table `order` n'a pas de colonne pour le distinguer — et le numéro de suivi `order.yalidine_tracking` sera saisi à la main depuis l'administration.
+### Deux manques qui ne sont rattachés à aucune phase
+
+Ils ne relevaient pas du périmètre de la phase 4 et n'ont donc pas d'écran. Ce sont, aujourd'hui, des mises à jour en base :
+
+| Ce qu'il faut faire | Comment ça se fait aujourd'hui |
+|---|---|
+| Ouvrir une wilaya à la livraison, ou changer un tarif | `update shipping_rate set active = true, ... where wilaya_code = '...'` ; `wilaya.active` n'est écrit que par `npm run sync:dz` |
+| Noter le numéro de suivi d'un colis | `update "order" set yalidine_tracking = '...' where order_number = '...'` |
+
+De l'intégration Yalidine, seule la synchronisation de la géographie est faite (`npm run sync:dz`, phase 4, décrite plus haut). La création de colis, les étiquettes et le suivi automatique ne sont rattachés à aucune phase : `order.yalidine_tracking` n'est saisi par aucun écran aujourd'hui (la colonne existe, l'écran reste à faire), et le point relais (stopdesk) n'est pas proposé, la table `order` n'ayant pas de colonne pour le distinguer. La boutique ouvre avec le retrait en magasin et la livraison vers Alger (16) seule — la seule ligne `shipping_rate` active après un seed neuf. Les wilayas 49 à 69 resteront inactives jusqu'au jour où `sync:dz` pourra effectivement tourner, ce qui suppose des identifiants Yalidine.
 
 La documentation de déploiement (hébergement en Algérie, domaine `.com.dz`, base de données, sauvegardes) sera ajoutée en phase 6.

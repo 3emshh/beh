@@ -17,10 +17,12 @@
  *
  * Wilayas and communes come from the committed snapshot
  * src/db/data/dz-geo.json (69 wilayas, loi n° 26-06 du 4 avril 2026). That
- * snapshot is a STARTING POINT only: the Yalidine refresh (decided, not built
- * — see the dz-ecommerce skill) will fill in the `wilaya` and `commune` tables
- * from the Yalidine API (/wilayas and /communes), which is the source of truth
- * because we can only deliver where Yalidine delivers.
+ * snapshot is a STARTING POINT only: the Yalidine refresh
+ * (`npm run sync:dz`, scripts/sync-dz.ts) fills in the `wilaya` and `commune`
+ * tables from the Yalidine API (/wilayas and /communes), which is the source of
+ * truth because we can only deliver where Yalidine delivers. It needs
+ * YALIDINE_API_ID and YALIDINE_API_TOKEN in .env.local and has not been run
+ * against the live API yet.
  *
  * All prices are placeholders in DZD centimes; the owner edits them in the
  * admin (phase 4). Images are local SVG placeholders under
@@ -398,6 +400,13 @@ const RATE_TIERS: readonly RateTier[] = [
 
 const DEFAULT_TIER = { home: 750, stopdesk: 500 };
 
+/**
+ * The only wilaya whose delivery is switched ON by a fresh seed: Alger (16),
+ * where the shop is. Every other tariff is a placeholder and stays inactive
+ * until a real one replaces it.
+ */
+const LAUNCH_DELIVERY_WILAYA = "16";
+
 function rateForWilaya(code: string): { home: number; stopdesk: number } {
   const tier = RATE_TIERS.find((t) => t.codes.includes(code));
   return tier ? { home: tier.home, stopdesk: tier.stopdesk } : DEFAULT_TIER;
@@ -434,8 +443,8 @@ export async function seed(db: Database): Promise<SeedResult> {
   // A wilaya is offered at checkout only when the customer can pick a commune
   // in it, so a wilaya with zero communes in the snapshot is seeded inactive.
   // The snapshot's communes still follow the pre-2019 (48 wilayas) division,
-  // hence wilayas 49-69 start out inactive; the Yalidine refresh (decided, not
-  // built) is what would fill in the real communes and reactivate them.
+  // hence wilayas 49-69 start out inactive; the Yalidine refresh
+  // (`npm run sync:dz`) is what fills in the real communes and reactivates them.
   const communesPerWilaya = new Map<string, number>();
   for (const c of dzGeo.communes) {
     communesPerWilaya.set(c.wilayaCode, (communesPerWilaya.get(c.wilayaCode) ?? 0) + 1);
@@ -445,10 +454,17 @@ export async function seed(db: Database): Promise<SeedResult> {
     console.log(
       `Seed: ${inactiveWilayas.length} wilaya(s) have no commune in src/db/data/dz-geo.json ` +
         `(${inactiveWilayas.map((w) => w.code).join(", ")}) and are inserted inactive; ` +
-        "only the Yalidine sync (decided, not built — see the dz-ecommerce skill) " +
-        "fixes the commune mapping.",
+        "run `npm run sync:dz -- --dry-run` (then without --dry-run) to fill in the " +
+        "real communes — it needs YALIDINE_API_ID and YALIDINE_API_TOKEN in .env.local " +
+        "and reads geography only.",
     );
   }
+  console.log(
+    `Seed: delivery is switched ON for wilaya ${LAUNCH_DELIVERY_WILAYA} only. ` +
+      `The other ${dzGeo.wilayas.length - 1} shipping_rate rows are inserted with active = false ` +
+      "because their tariffs are placeholders; switch one on from the admin once its real tariff is known. " +
+      "Existing rows are never touched, so this only affects a fresh database.",
+  );
 
   return db.transaction(async (tx) => {
     let variantsCount = 0;
@@ -616,13 +632,25 @@ export async function seed(db: Database): Promise<SeedResult> {
 
     // --- shipping rates (one row per wilaya, official codes) ---------------
     // Insert only missing rows: tariffs edited by the owner are kept as-is.
+    //
+    // `active` is COMMERCIAL availability: "we sell delivery here, at a price
+    // we stand behind". Every tariff below is a PLACEHOLDER, so only Alger is
+    // switched on at launch — an order to Tamanrasset at an invented price
+    // would cost the owner the difference out of her own pocket. The rest
+    // follows once real carrier tariffs are known (see `sync:dz`), one row at
+    // a time from the admin.
+    //
+    // Do not confuse this flag with `wilaya.active`, which means something
+    // else entirely: "we hold a commune list for this wilaya, so the customer
+    // can pick one". The checkout requires BOTH, and each flag keeps its own
+    // meaning.
     const rates = dzGeo.wilayas.map((w) => {
       const tier = rateForWilaya(w.code);
       return {
         wilayaCode: w.code,
         priceDzd: dzd(tier.home),
         stopdeskPriceDzd: dzd(tier.stopdesk),
-        active: true,
+        active: w.code === LAUNCH_DELIVERY_WILAYA,
       };
     });
     await tx.insert(shippingRate).values(rates).onConflictDoNothing({ target: shippingRate.wilayaCode });
