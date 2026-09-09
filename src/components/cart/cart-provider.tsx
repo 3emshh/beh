@@ -16,6 +16,7 @@ import {
   clearCart as clearAll,
   readCart,
   removeItem as removeFrom,
+  repriceItems,
   setQty as setQtyOf,
   writeCart,
 } from "@/lib/cart/storage";
@@ -31,6 +32,14 @@ interface CartContextValue {
   add: (item: CartItem, qty?: number) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
+  /**
+   * Update the display price of some lines from the server's own figures.
+   * Called by the checkout when an order is refused because a price moved, so
+   * the recap can be redrawn at the real amount.
+   */
+  reprice: (
+    prices: { productId: number; variantId: number | null; unitPriceDzd: number }[],
+  ) => void;
   clear: () => void;
 }
 
@@ -84,6 +93,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((current) => removeFrom(current, key));
   }, []);
 
+  const reprice = useCallback(
+    (prices: { productId: number; variantId: number | null; unitPriceDzd: number }[]) => {
+      setItems((current) => repriceItems(current, prices));
+    },
+    [],
+  );
+
   const clear = useCallback(() => {
     setItems((current) => clearAll(current));
   }, []);
@@ -97,9 +113,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       add,
       setQty,
       remove,
+      reprice,
       clear,
     }),
-    [items, ready, add, setQty, remove, clear],
+    [items, ready, add, setQty, remove, reprice, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

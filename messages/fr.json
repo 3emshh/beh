@@ -190,9 +190,158 @@
   },
   "checkout": {
     "title": "Commander",
-    "comingSoon": "Le formulaire de commande arrive très bientôt. Votre panier est conservé jusque-là.",
+    "intro": "Quelques informations suffisent : pas de compte, pas de paiement en ligne. Vous réglez en espèces à la réception ou en boutique.",
     "backToCart": "Retour au panier",
-    "summaryHeading": "Récapitulatif de votre panier"
+    "summaryHeading": "Récapitulatif de votre panier",
+    "stepLabel": "Étape {current} sur {total}",
+    "requiredHint": "Les champs suivis d'un astérisque sont obligatoires.",
+    "optional": "Facultatif",
+    "steps": {
+      "fulfillment": "Retrait ou livraison",
+      "destination": "Adresse de livraison",
+      "contact": "Vos coordonnées",
+      "consent": "Messages de la boutique",
+      "review": "Vérification et confirmation"
+    },
+    "fulfillment": {
+      "legend": "Comment souhaitez-vous recevoir votre commande ?",
+      "pickup": {
+        "label": "Retrait en boutique",
+        "description": "Gratuit. Au 2e étage du centre commercial Mohammed Yamoul, à Bab Ezzouar. Nous gardons votre commande 48 heures.",
+        "badge": "Gratuit"
+      },
+      "delivery": {
+        "label": "Livraison à domicile",
+        "description": "Frais de livraison selon la wilaya. Vous payez la commande et la livraison en espèces à la réception.",
+        "badge": "Payant"
+      }
+    },
+    "wilayaLabel": "Wilaya",
+    "wilayaPlaceholder": "Choisissez votre wilaya",
+    "communeLabel": "Commune",
+    "communePlaceholder": "Choisissez votre commune",
+    "communeLoading": "Chargement des communes…",
+    "communeEmpty": "Aucune commune disponible pour cette wilaya.",
+    "communeSelectWilayaFirst": "Choisissez d'abord une wilaya.",
+    "shippingPrice": "Frais de livraison : {price}",
+    "shippingPriceForWilaya": "Livraison vers {wilaya} : {price}",
+    "shippingFree": "Retrait en boutique : aucun frais de livraison.",
+    "shippingUnknown": "Frais de livraison à confirmer par téléphone pour cette wilaya.",
+    "shippingNote": "Les frais de livraison s'ajoutent à votre total, et vous payez l'ensemble à la réception.",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "phone": "Téléphone",
+    "phoneHint": "Un numéro algérien commençant par 05, 06 ou 07, suivi de 8 chiffres.",
+    "phoneNote": "C'est à ce numéro que nous vous appellerons pour confirmer votre commande.",
+    "address": "Adresse de livraison",
+    "addressHint": "Rue, immeuble, étage, point de repère : tout ce qui aidera le livreur à vous trouver.",
+    "consent": {
+      "label": "Je souhaite recevoir les nouveautés et les offres de la boutique par téléphone ou par WhatsApp.",
+      "note": "Facultatif. Votre commande est enregistrée même si vous ne cochez pas cette case, et vous pouvez nous demander de vous retirer de la liste à tout moment."
+    },
+    "review": {
+      "heading": "Vérifiez votre commande",
+      "items": "Articles",
+      "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "total": "Total à payer",
+      "amountPending": "À calculer après le choix de la wilaya.",
+      "edit": "Modifier",
+      "fulfillmentHeading": "Retrait ou livraison",
+      "deliveryHeading": "Adresse de livraison",
+      "contactHeading": "Vos coordonnées",
+      "paymentNote": "Paiement en espèces à la réception ou en boutique. Aucun paiement en ligne."
+    },
+    "submit": "Confirmer ma commande",
+    "submitting": "Envoi en cours…",
+    "emptyCart": "Votre panier est vide : ajoutez un lot ou une pièce avant de commander.",
+    "emptyCartCta": "Voir les lots et les pièces",
+    "errors": {
+      "heading": "Votre commande n'a pas pu être enregistrée",
+      "required": "Ce champ est obligatoire.",
+      "invalidPhone": "Entrez un numéro algérien valide : 05, 06 ou 07 suivi de 8 chiffres.",
+      "invalidWilaya": "Choisissez une wilaya desservie dans la liste.",
+      "invalidCommune": "Choisissez une commune de cette wilaya.",
+      "missingAddress": "Indiquez l'adresse de livraison.",
+      "emptyCart": "Votre panier est vide.",
+      "tooManyItems": "Votre panier contient trop de lignes différentes. Retirez-en quelques-unes ou appelez-nous.",
+      "invalidQuantity": "La quantité doit être un nombre entier compris entre 1 et 99.",
+      "lineUnavailable": "{name} n'est plus disponible. Retirez cette ligne pour continuer.",
+      "lineVariantUnavailable": "{name} n'est plus disponible dans cette taille.",
+      "lineStock": "{name} : il ne reste que {available, plural, =0 {aucune pièce} one {# pièce} other {# pièces}} en stock. Réduisez la quantité.",
+      "linePriceChanged": "Le prix de {name} a changé depuis que vous l'avez ajouté au panier. Vérifiez le nouveau montant avant de confirmer.",
+      "priceChanged": "Un prix a changé depuis que vous avez rempli votre panier. Le montant à jour est affiché ci-dessus : vérifiez-le avant de confirmer.",
+      "generic": "Nous n'avons pas pu enregistrer votre commande. Réessayez dans un instant ou appelez-nous : nous prenons aussi les commandes par téléphone."
+    }
+  },
+  "order": {
+    "number": "Numéro de commande",
+    "placedOn": "Commande passée le {date}",
+    "statusLabel": "Statut",
+    "fulfillmentPickup": "Retrait en boutique",
+    "fulfillmentDelivery": "Livraison à domicile",
+    "status": {
+      "pending": "En attente de confirmation",
+      "confirmed": "Confirmée",
+      "ready_for_pickup": "Prête à retirer",
+      "picked_up": "Retirée",
+      "shipped": "Expédiée",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "statusHelp": {
+      "pending": "Nous vous appelons au numéro indiqué pour confirmer votre commande avant de la préparer.",
+      "confirmed": "Votre commande est confirmée par téléphone : nous la préparons.",
+      "ready_for_pickup": "Votre commande vous attend en boutique, au 2e étage.",
+      "picked_up": "Vous avez retiré votre commande en boutique. Merci de votre visite !",
+      "shipped": "Votre commande est partie : le livreur vous appellera avant de passer.",
+      "delivered": "Votre commande vous a été livrée. Merci de votre confiance !",
+      "cancelled": "Cette commande a été annulée. Appelez-nous s'il s'agit d'une erreur."
+    }
+  },
+  "confirmation": {
+    "title": "Commande reçue",
+    "thanks": "Merci, votre commande est bien enregistrée chez nous.",
+    "nextStep": "Nous vous appelons très vite au numéro que vous nous avez laissé pour confirmer votre commande. Elle n'est pas encore confirmée.",
+    "statusHeading": "Où en est votre commande",
+    "pickupHeading": "Votre retrait en boutique",
+    "pickupDeadline": "À retirer avant le {date}",
+    "pickupDeadlineNote": "Nous gardons votre commande 48 heures. Passé ce délai, les articles repartent en vente.",
+    "deliveryHeading": "Votre livraison",
+    "deliveryAddressHeading": "Adresse de livraison",
+    "itemsHeading": "Votre commande",
+    "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
+    "totalsHeading": "Montant à payer",
+    "totals": {
+      "subtotal": "Sous-total",
+      "shipping": "Livraison",
+      "pickupFree": "Retrait en boutique — gratuit",
+      "total": "Total à payer"
+    },
+    "paymentNote": "Paiement en espèces à la réception ou en boutique. Aucun paiement en ligne.",
+    "contactHeading": "Nous contacter",
+    "screenshotHint": "Gardez cette page ouverte ou faites-en une capture d'écran : tout ce dont vous avez besoin s'y trouve.",
+    "lookupHint": "Vous pourrez la retrouver plus tard avec votre numéro de commande et votre numéro de téléphone.",
+    "backToShop": "Continuer mes achats"
+  },
+  "lookup": {
+    "title": "Retrouver ma commande",
+    "intro": "Pour protéger vos informations, entrez le numéro de téléphone utilisé lors de la commande.",
+    "findIntro": "Entrez le numéro de commande que nous vous avons donné. Nous vous demanderons ensuite votre numéro de téléphone.",
+    "orderNumberLabel": "Numéro de commande",
+    "orderNumberHint": "Il ressemble à BEH-2026-0001 et figure en haut de votre confirmation.",
+    "findSubmit": "Continuer",
+    "phoneLabel": "Téléphone",
+    "phoneHint": "Un numéro algérien commençant par 05, 06 ou 07, suivi de 8 chiffres.",
+    "submit": "Afficher ma commande",
+    "submitting": "Vérification…",
+    "error": "Numéro de commande ou numéro de téléphone incorrect.",
+    "throttled": "Trop de tentatives. Patientez une minute avant de réessayer, ou appelez la boutique.",
+    "unavailable": "Nous n'arrivons pas à vérifier votre commande pour le moment. Réessayez dans un instant ou appelez la boutique.",
+    "notFoundTitle": "Commande introuvable",
+    "privacyNote": "Nous n'affichons aucun détail sans ce numéro de téléphone : les numéros de commande se devinent trop facilement.",
+    "callShop": "Appelez-nous si vous ne retrouvez pas votre commande."
   },
   "boutique": {
     "title": "La boutique",
@@ -232,6 +381,7 @@
     "hours": "Horaires à confirmer",
     "contactHeading": "Contact",
     "phone": "Numéro de téléphone : à confirmer",
+    "findOrder": "Retrouver ma commande",
     "copyright": "© {year} <brand>Boutique d'Élégance Hollandaise</brand>. Tous droits réservés."
   },
   "localeSwitcher": {

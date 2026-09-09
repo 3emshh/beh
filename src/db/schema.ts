@@ -9,9 +9,10 @@
  * - wilaya_code is a zero-padded varchar(2): "01".."69" (69 wilayas since
  *   loi n° 26-06 du 4 avril 2026). Its validity is enforced by a FOREIGN KEY
  *   to the `wilaya` table, never by a CHECK constraint: the list of wilayas
- *   is DATA (seeded from src/db/data/dz-geo.json, refreshed from Yalidine by
- *   `npm run sync:dz` in phase 3), so a new administrative division is one
- *   INSERT, not a migration.
+ *   is DATA (seeded from src/db/data/dz-geo.json, to be refreshed from
+ *   Yalidine by the `sync:dz` script — decided, not built, see the
+ *   dz-ecommerce skill), so a new administrative division is one INSERT, not a
+ *   migration.
  * - phone is the canonical 0XXXXXXXXX form (see src/lib/dz/phone.ts).
  * - Primary keys are integer identity columns; timestamps are timestamptz.
  */
@@ -50,8 +51,9 @@ const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull(
 
 // ---------------------------------------------------------------------------
 // wilaya (reference data, not schema: 69 rows seeded from
-// src/db/data/dz-geo.json and refreshed from Yalidine by `npm run sync:dz`
-// in phase 3). Every wilaya_code elsewhere is a FK to this table.
+// src/db/data/dz-geo.json, to be refreshed from Yalidine by the `sync:dz`
+// script — decided, not built, see the dz-ecommerce skill). Every
+// wilaya_code elsewhere is a FK to this table.
 //
 // `active` = this wilaya can be offered for delivery at checkout. A wilaya
 // with no commune row cannot be offered (the customer must pick a commune),
@@ -229,6 +231,14 @@ export const order = pgTable(
     // pickup only (+48h)
     pickupDeadline: timestamp("pickup_deadline", { withTimezone: true }),
     yalidineTracking: varchar("yalidine_tracking", { length: 60 }),
+    /**
+     * Random per-order secret (phase 3). The order-creating action stores it
+     * here and mirrors it in an httpOnly cookie, so the confirmation page can
+     * show the order right after checkout without asking for anything.
+     * Nullable so the migration is safe on existing rows; a NULL token must
+     * NEVER match a cookie value (see src/lib/checkout/order-lookup.ts).
+     */
+    lookupToken: varchar("lookup_token", { length: 32 }),
     cancelReason: text("cancel_reason"),
     source: orderSourceEnum("source").notNull().default("web"),
     createdAt: createdAt(),
@@ -280,6 +290,14 @@ export const orderItem = pgTable(
     variantId: integer("variant_id").references(() => variant.id, { onDelete: "set null" }),
     /** Product (+ variant) name at order time, so history survives edits. */
     nameSnapshot: varchar("name_snapshot", { length: 300 }).notNull(),
+    /**
+     * The same snapshot in Arabic (product name + translated size / colour),
+     * so the confirmation page an Arabic customer screenshots reads in her own
+     * language. Nullable and display-only: a row without it falls back to
+     * `name_snapshot`, which stays the canonical record for the admin and for
+     * any dispute.
+     */
+    nameSnapshotAr: varchar("name_snapshot_ar", { length: 300 }),
     unitPriceDzd: integer("unit_price_dzd").notNull(),
     qty: integer("qty").notNull(),
   },
@@ -310,6 +328,33 @@ export const shippingRate = pgTable(
     check("shipping_rate_price_dzd_check", sql`${t.priceDzd} >= 0`),
     check("shipping_rate_stopdesk_price_dzd_check", sql`${t.stopdeskPriceDzd} >= 0`),
   ],
+);
+
+// ---------------------------------------------------------------------------
+// order_counter (phase 3): the BEH-YYYY-NNNN sequence, one row per year.
+//
+// Not a PostgreSQL SEQUENCE, because the numbering RESTARTS every year and a
+// sequence cannot be reset transactionally. One row per year, and the number
+// is allocated with a single atomic statement inside the order transaction:
+//
+//   INSERT INTO order_counter (year, last_number) VALUES ($1, 1)
+//   ON CONFLICT (year) DO UPDATE SET last_number = order_counter.last_number + 1
+//   RETURNING last_number
+//
+// so two simultaneous orders can never take the same number (the second waits
+// on the row lock taken by the first). The year is the Africa/Algiers year of
+// the server clock, never a value from the client.
+// ---------------------------------------------------------------------------
+
+export const orderCounter = pgTable(
+  "order_counter",
+  {
+    /** Calendar year in Africa/Algiers, e.g. 2026. */
+    year: integer("year").primaryKey(),
+    /** Highest sequence number handed out for that year. */
+    lastNumber: integer("last_number").notNull().default(0),
+  },
+  (t) => [check("order_counter_last_number_check", sql`${t.lastNumber} >= 0`)],
 );
 
 // ---------------------------------------------------------------------------

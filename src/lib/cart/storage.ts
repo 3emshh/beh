@@ -200,6 +200,34 @@ export function setQty(
   );
 }
 
+/**
+ * Refresh the display price of the given lines.
+ *
+ * Used when the server refuses an order because a price moved since the item
+ * was added: writing the current prices back is what lets the recap show the
+ * real amount, so the customer confirms the corrected total instead of being
+ * refused forever on a stale snapshot. Lines that are not listed are untouched,
+ * and a price that is not a non-negative integer is ignored.
+ */
+export function repriceItems(
+  items: CartItem[],
+  prices: { productId: number; variantId: number | null; unitPriceDzd: number }[],
+): CartItem[] {
+  const byKey = new Map<string, number>();
+  for (const price of prices) {
+    if (!Number.isInteger(price.unitPriceDzd) || price.unitPriceDzd < 0) continue;
+    byKey.set(cartKey(price.productId, price.variantId), price.unitPriceDzd);
+  }
+  if (byKey.size === 0) return items;
+
+  return items.map((line) => {
+    const next = byKey.get(line.key);
+    return next === undefined || next === line.unitPriceDzd
+      ? line
+      : { ...line, unitPriceDzd: next };
+  });
+}
+
 /** Drop one line. */
 export function removeItem(items: CartItem[], key: string): CartItem[] {
   return items.filter((line) => line.key !== key);

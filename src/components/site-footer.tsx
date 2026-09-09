@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { BrandName } from "@/components/brand-name";
+import { Link } from "@/i18n/navigation";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
@@ -41,6 +42,18 @@ export async function SiteFooter() {
                 link, because a bare number always reads left-to-right, /ar
                 included. */}
             <p className="mt-2 text-charcoal-soft">{t("phone")}</p>
+            {/* The only entry point to the order lookup. A customer who has her
+                number on paper (or in a WhatsApp message) has nowhere else to
+                type it: the confirmation page promises she can come back with
+                the number plus her phone, and this is where she starts. */}
+            <p className="mt-2">
+              <Link
+                href="/commande"
+                className="underline underline-offset-4 hover:text-accent-deep"
+              >
+                {t("findOrder")}
+              </Link>
+            </p>
           </div>
         </div>
       </div>

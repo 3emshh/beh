@@ -17,10 +17,10 @@
  *
  * Wilayas and communes come from the committed snapshot
  * src/db/data/dz-geo.json (69 wilayas, loi n° 26-06 du 4 avril 2026). That
- * snapshot is a STARTING POINT only: from phase 3 on, `npm run sync:dz`
- * refreshes the `wilaya` and `commune` tables from the Yalidine API
- * (/wilayas and /communes), which is the source of truth because we can only
- * deliver where Yalidine delivers.
+ * snapshot is a STARTING POINT only: the Yalidine refresh (decided, not built
+ * — see the dz-ecommerce skill) will fill in the `wilaya` and `commune` tables
+ * from the Yalidine API (/wilayas and /communes), which is the source of truth
+ * because we can only deliver where Yalidine delivers.
  *
  * All prices are placeholders in DZD centimes; the owner edits them in the
  * admin (phase 4). Images are local SVG placeholders under
@@ -434,8 +434,8 @@ export async function seed(db: Database): Promise<SeedResult> {
   // A wilaya is offered at checkout only when the customer can pick a commune
   // in it, so a wilaya with zero communes in the snapshot is seeded inactive.
   // The snapshot's communes still follow the pre-2019 (48 wilayas) division,
-  // hence wilayas 49-69 start out inactive; `npm run sync:dz` (phase 3) fills
-  // in the real Yalidine communes and reactivates them.
+  // hence wilayas 49-69 start out inactive; the Yalidine refresh (decided, not
+  // built) is what would fill in the real communes and reactivate them.
   const communesPerWilaya = new Map<string, number>();
   for (const c of dzGeo.communes) {
     communesPerWilaya.set(c.wilayaCode, (communesPerWilaya.get(c.wilayaCode) ?? 0) + 1);
@@ -445,7 +445,8 @@ export async function seed(db: Database): Promise<SeedResult> {
     console.log(
       `Seed: ${inactiveWilayas.length} wilaya(s) have no commune in src/db/data/dz-geo.json ` +
         `(${inactiveWilayas.map((w) => w.code).join(", ")}) and are inserted inactive; ` +
-        "run `npm run sync:dz` (phase 3, Yalidine) to complete them.",
+        "only the Yalidine sync (decided, not built — see the dz-ecommerce skill) " +
+        "fixes the commune mapping.",
     );
   }
 
@@ -455,7 +456,8 @@ export async function seed(db: Database): Promise<SeedResult> {
 
     // --- wilayas (before communes, orders and shipping rates: FK order) ----
     // Names are refreshed on every seed, `active` NEVER is: once the row
-    // exists, only the owner (admin, phase 4) or sync:dz decides that flag.
+    // exists, only the owner (admin, phase 4) or the future Yalidine refresh
+    // decides that flag.
     await tx
       .insert(wilaya)
       .values(

@@ -3,6 +3,7 @@ import type {
   commune,
   customer,
   order,
+  orderCounter,
   orderEvent,
   orderItem,
   product,
@@ -38,6 +39,9 @@ export type NewOrderItem = InferInsertModel<typeof orderItem>;
 
 export type ShippingRate = InferSelectModel<typeof shippingRate>;
 export type NewShippingRate = InferInsertModel<typeof shippingRate>;
+
+export type OrderCounter = InferSelectModel<typeof orderCounter>;
+export type NewOrderCounter = InferInsertModel<typeof orderCounter>;
 
 export type OrderEvent = InferSelectModel<typeof orderEvent>;
 export type NewOrderEvent = InferInsertModel<typeof orderEvent>;

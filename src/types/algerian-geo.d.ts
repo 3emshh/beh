@@ -4,8 +4,8 @@
  *
  * The ONLY importer is `scripts/build-dz-snapshot.ts`, the offline generator
  * of `src/db/data/dz-geo.json`. The package is DEMOTED: never import it from
- * `src/`. Read the committed snapshot (or, from phase 3, the `wilaya` /
- * `commune` tables refreshed by `npm run sync:dz`) instead.
+ * `src/`. Read the committed snapshot (or the `wilaya` / `commune` tables in
+ * the database) instead.
  *
  * Notes on the raw package data — all of it is repaired by the generator,
  * never by the app:
