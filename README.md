@@ -72,6 +72,11 @@ Dans l'ordre :
 messages/            fr.json, ar.json : toutes les chaînes de l'interface
 src/app/(store)/[locale]/   vitrine (layout racine, <html lang dir>)
 src/app/(admin)/admin/      administration (phase 4, hors [locale], français)
+src/components/      en-tête, pied de page, sélecteur de langue, cartes produit, filtres, images
+src/components/cart/ panier côté client (localStorage, aucun état serveur)
+src/lib/catalog.ts   requêtes catalogue et fiche produit (serveur uniquement)
+src/lib/display.ts   libellés catégorie / taille / couleur, repli sur la valeur brute
+src/lib/cart/        types et stockage du panier (localStorage)
 src/db/              schema.ts, enums.ts, index.ts, types.ts, seed.ts
 src/db/data/         dz-geo.json : instantané des 69 wilayas et 1541 communes
 src/i18n/            routing.ts, navigation.ts, request.ts
@@ -92,13 +97,34 @@ Règles à connaître avant de modifier le code :
 - « Boutique d'Élégance Hollandaise » est une indication d'origine : le nom reste en alphabet latin, y compris sur les pages arabes, dans un élément `dir="ltr" lang="fr"`, avec un sous-titre arabe en dessous plutôt qu'un nom traduit.
 - Wilayas et communes se lisent en base (ou, pour l'affichage, dans l'instantané via `src/lib/dz/wilaya.ts`). Le paquet `algerian-geo` n'est plus lu à l'exécution : seul `scripts/build-dz-snapshot.ts` s'en sert.
 - Le passage d'une commande de `pending` à `confirmed` est manuel, après appel téléphonique de la gérante.
+- Les filtres du catalogue prêt-à-porter passent par l'URL (`?categorie=`, `?taille=`), lus côté serveur : ils fonctionnent sans JavaScript et un lien filtré reste partageable.
+- Le panier vit uniquement dans le `localStorage` du visiteur (clé `beh.cart.v1`), avec le nom du produit dans les deux langues par ligne. Aucune donnée de panier n'est envoyée au serveur avant la phase 3, et les montants qu'il affiche seront recalculés côté serveur au moment de la commande.
+- Toute page qui interroge la base exporte `export const dynamic = "force-dynamic";` et n'exporte pas `generateStaticParams`, pour que `npm run build` n'ait jamais besoin d'une base démarrée.
+
+## Routes publiques
+
+Chaque route existe en `/fr/...` et en `/ar/...` : le préfixe de langue est toujours présent (`localePrefix: 'always'`).
+
+| Route | Contenu |
+|---|---|
+| `/fr`, `/ar` | Accueil : les deux entrées friperie et prêt-à-porter, l'adresse de la boutique |
+| `/fr/friperie` | Lots de seconde main au kilo (poids, public), du plus léger au plus lourd |
+| `/fr/pret-a-porter` | Pièces neuves (marque, catégorie, tailles et couleurs), filtrables |
+| `/fr/p/[slug]` | Fiche produit : un lot (poids, public, pas de variante) ou une pièce (marque, catégorie, taille × couleur, stock) |
+| `/fr/panier` | Panier du visiteur, lu dans son navigateur (`noindex`) |
+| `/fr/boutique` | Adresse au 2e étage, itinéraire depuis l'entrée du centre, horaires, contact, retrait en boutique et lien vers un plan externe |
+| `/fr/commander` | Étape commande — stub phase 2 : récapitulatif du panier en lecture seule, aucun formulaire ni envoi (`noindex`) |
+
+La page `/fr/boutique` n'intègre aucune carte : un iframe ou des tuiles de carte transmettraient l'adresse IP du visiteur à un service étranger. Elle donne l'itinéraire écrit et un lien externe que le visiteur ouvre s'il le souhaite.
+
+Toute autre adresse sous `/fr` ou `/ar` rend la page 404 traduite ; une URL sans préfixe de langue est redirigée vers la langue détectée — d'abord le cookie `NEXT_LOCALE` (posé par le sélecteur de langue), sinon l'en-tête `Accept-Language`, et à défaut le français.
 
 ## Avancement
 
 | Phase | Contenu | État |
 |---|---|---|
 | 1 | Fondations : Next.js, Tailwind, next-intl fr/ar + RTL, schéma Drizzle, migrations, seed | Terminée |
-| 2 | Vitrine publique : accueil, friperie, prêt-à-porter, fiche produit, panier | À faire |
+| 2 | Vitrine publique : catalogues friperie et prêt-à-porter avec filtres, fiches produit, panier, page boutique | Terminée |
 | 3 | Commande : tunnel, numéro BEH-AAAA-NNNN, retrait/livraison, page de suivi, `npm run sync:dz` (wilayas et communes depuis Yalidine) | À faire |
 | 4 | Administration `/admin` : connexion Auth.js (identifiants, un seul compte gérante, pas d'inscription), leads, produits, chiffres | À faire |
 | 5 | PWA et notifications push | À faire |

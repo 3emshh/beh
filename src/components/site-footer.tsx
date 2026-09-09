@@ -34,12 +34,13 @@ export async function SiteFooter() {
           </div>
           <div>
             <h2 className="font-semibold">{t("contactHeading")}</h2>
-            {/* Phone numbers always read left-to-right, even in Arabic; the
-                isolate is INLINE so the block keeps the page direction and
-                stays aligned with the heading above it on /ar. */}
-            <p className="mt-2 text-charcoal-soft">
-              <bdi dir="ltr">{t("phone")}</bdi>
-            </p>
+            {/* No dir="ltr" isolate yet: `footer.phone` is still a sentence
+                saying the number is to be confirmed, and forcing LTR on an
+                Arabic sentence misplaces its punctuation. When the owner gives
+                the real number this becomes <bdi dir="ltr"> inside a `tel:`
+                link, because a bare number always reads left-to-right, /ar
+                included. */}
+            <p className="mt-2 text-charcoal-soft">{t("phone")}</p>
           </div>
         </div>
       </div>

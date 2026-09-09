@@ -41,6 +41,17 @@ Rules:
 - `product_image.url` is a path on our own origin (`/images/products/...`). Never an external URL.
 - `slug` is unique and stable; `name_fr`/`name_ar` are required (NOT NULL). `description_fr`/`description_ar` are nullable in the DB (`text`), but the admin product forms (phase 4) must require both so every product ships with FR and AR copy; the seed always provides both.
 
+## Storefront conventions (phase 2, in force)
+
+These are the rules the public pages already follow. Breaking one of them is a regression, not a style choice.
+
+- **Two kinds, two detail pages under one route.** `/[locale]/p/[slug]` serves both, but it renders two different pages, not one generic form with optional fields. A lot shows weight and target audience, has no size, no colour and no variant picker, and its quantity means a number of lots. A piece shows brand and category and a size × colour picker built from its `variant` rows, with the stock of the selected combination. The add-to-cart control is a separate component per kind (`AddToCartLot`, `AddToCartPiece`), and the back link returns to the catalogue the product belongs to. Don't merge the two into one picker that hides fields depending on `kind`.
+- **The cart is client-only.** It lives in `localStorage` under `beh.cart.v1` and nowhere else: no cart table, no session, no server state, nothing sent anywhere until checkout in phase 3. Each line stores both the French and the Arabic name, so switching locale keeps the cart readable instead of emptying or half-translating it.
+- **Cart prices are a display snapshot.** The amounts a line carries are what was shown when the visitor added it, kept in integer centimes. Phase 3 recomputes every unit price, subtotal, shipping and total on the server from the current `product` / `variant` and `shipping_rate` rows; a client total is never trusted, and a price that moved between adding and ordering is resolved by the server value.
+- **Catalogue filtering goes through the URL.** `?categorie=` and `?taille=` on `/[locale]/pret-a-porter`, read server-side from `searchParams`, so filtering works with JavaScript off, survives a reload, and can be shared or linked. Filter state is not React state and not `localStorage`. A lot has no category and no size, so `/[locale]/friperie` carries no filters and simply lists every active lot, lightest first.
+- **Product images have a fixed frame.** Always the same aspect ratio with `object-cover`, and a placeholder (its alt text from `catalog.imagePlaceholder`) when a product has no image, so a listing never reflows as photos load or shifts when one product lacks a picture. Local files only; the seed's `.svg` images are passed `unoptimized` because the Next image optimizer refuses SVG and `dangerouslyAllowSVG` stays off.
+- **Database values are translated when we can, shown raw when we can't.** `category`, `size` and `color` come from the database as free strings. Render them through the matching `catalog.categories.*`, `catalog.sizes.*` or `catalog.colors.*` key when it exists, and fall back to the stored string when it does not. A value the owner types tomorrow must appear as itself, never as a missing-message error or an empty label.
+
 ## Order status machine
 
 pgEnum `order_status`, exactly these values and no others:

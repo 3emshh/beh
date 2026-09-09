@@ -13,6 +13,9 @@
       "home": "Accueil",
       "friperie": "Friperie",
       "pretAPorter": "Prêt-à-porter",
+      "boutique": "La boutique",
+      "cart": "Panier",
+      "cartCount": "{count, plural, =0 {Panier, vide} one {Panier, # article} other {Panier, # articles}}",
       "menuLabel": "Navigation principale"
     },
     "actions": {
@@ -56,12 +59,165 @@
   "friperie": {
     "title": "Friperie",
     "intro": "Vêtements de seconde main vendus au kilo, en lots de 3, 5 ou 10 kg.",
-    "comingSoon": "Le catalogue des lots est en cours de préparation. Revenez très bientôt."
+    "noSizes": "Sans taille, sans tri : un lot, un prix.",
+    "listHeading": "Nos lots",
+    "results": "{count, plural, =0 {Aucun lot} one {# lot} other {# lots}}",
+    "lotBadge": "{weight} kg",
+    "perLot": "le lot",
+    "audienceLabel": "Pour qui",
+    "emptyTitle": "Aucun lot pour le moment",
+    "emptyDescription": "Aucun lot n'est disponible pour le moment. Revenez bientôt : les arrivages changent souvent."
   },
   "pretAPorter": {
     "title": "Prêt-à-porter",
     "intro": "Pièces neuves vendues à l'unité, avec taille et couleur.",
-    "comingSoon": "Le catalogue des pièces est en cours de préparation. Revenez très bientôt."
+    "listHeading": "Nos pièces"
+  },
+  "catalog": {
+    "filters": {
+      "heading": "Filtrer",
+      "category": "Catégorie",
+      "size": "Taille",
+      "color": "Couleur",
+      "audience": "Pour qui",
+      "weight": "Poids du lot",
+      "all": "Tout",
+      "clear": "Effacer les filtres",
+      "applied": "Filtres actifs"
+    },
+    "results": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
+    "empty": {
+      "title": "Aucun article ne correspond",
+      "description": "Aucun article ne correspond à cette sélection. Retirez un filtre pour élargir la recherche.",
+      "clearCta": "Effacer les filtres",
+      "noneYetTitle": "Rien à afficher pour le moment",
+      "noneYet": "Aucun article n'est disponible pour le moment. Revenez bientôt : le stock change souvent."
+    },
+    "sortNote": "Les nouveautés apparaissent en premier.",
+    "categories": {
+      "robe": "Robe",
+      "pantalon": "Pantalon",
+      "chemise": "Chemise",
+      "veste": "Veste",
+      "jupe": "Jupe",
+      "pull": "Pull",
+      "chaussures": "Chaussures",
+      "accessoires": "Accessoires"
+    },
+    "sizes": {
+      "unique": "Taille unique"
+    },
+    "colors": {
+      "bleu": "Bleu",
+      "beige": "Beige",
+      "blanc": "Blanc",
+      "bleuFonce": "Bleu foncé",
+      "noir": "Noir",
+      "kaki": "Kaki",
+      "bleuCiel": "Bleu ciel",
+      "vertEmeraude": "Vert émeraude",
+      "bleuClair": "Bleu clair",
+      "camel": "Camel",
+      "ecru": "Écru",
+      "bordeaux": "Bordeaux",
+      "cognac": "Cognac"
+    },
+    "imagePlaceholder": "Photo bientôt disponible"
+  },
+  "product": {
+    "audience": {
+      "femme": "Femme",
+      "homme": "Homme",
+      "mixte": "Mixte",
+      "enfant": "Enfant"
+    },
+    "kind": {
+      "lot": "Lot au kilo",
+      "piece": "Pièce à l'unité"
+    },
+    "weight": "Poids",
+    "weightValue": "{weight} kg",
+    "audience_": "Pour qui",
+    "brand": "Marque",
+    "category": "Catégorie",
+    "chooseSize": "Choisissez votre taille",
+    "chooseColor": "Choisissez votre couleur",
+    "sizeLabel": "Taille",
+    "colorLabel": "Couleur",
+    "stock": {
+      "available": "{count, plural, =0 {Épuisé} one {# pièce disponible} other {# pièces disponibles}}",
+      "last": "{count, plural, =0 {Épuisé} one {Dernière pièce !} other {Plus que # pièces !}}",
+      "out": "Épuisé"
+    },
+    "selectVariantFirst": "Choisissez une taille et une couleur pour continuer.",
+    "addToCart": "Ajouter au panier",
+    "added": "Ajouté au panier",
+    "quantity": "Quantité",
+    "increase": "Augmenter la quantité",
+    "decrease": "Diminuer la quantité",
+    "gallery": {
+      "thumbnailAlt": "Photo {index} sur {total}"
+    },
+    "notAvailable": "Cet article n'est plus disponible.",
+    "backTo": {
+      "friperie": "Retour à la friperie",
+      "pretAPorter": "Retour au prêt-à-porter"
+    }
+  },
+  "cart": {
+    "title": "Panier",
+    "empty": {
+      "title": "Votre panier est vide",
+      "description": "Parcourez la friperie ou le prêt-à-porter pour le remplir.",
+      "friperie": "Voir les lots",
+      "pretAPorter": "Voir les pièces"
+    },
+    "items": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
+    "unitPrice": "Prix unitaire",
+    "lineTotal": "Total de la ligne",
+    "remove": "Retirer",
+    "removeItem": "Retirer {name} du panier",
+    "increase": "Augmenter la quantité de {name}",
+    "decrease": "Diminuer la quantité de {name}",
+    "quantity": "Quantité — {name}",
+    "stockLimit": "{count, plural, =0 {Cet article n'est plus en stock} one {Il ne reste qu'une pièce en stock} other {Il ne reste que # pièces en stock}}",
+    "subtotal": "Sous-total",
+    "shippingNote": "Retrait en boutique gratuit. Les frais de livraison sont calculés au moment de la commande.",
+    "checkout": "Commander",
+    "continueShopping": "Continuer mes achats",
+    "clear": "Vider le panier",
+    "loading": "Chargement du panier…"
+  },
+  "checkout": {
+    "title": "Commander",
+    "comingSoon": "Le formulaire de commande arrive très bientôt. Votre panier est conservé jusque-là.",
+    "backToCart": "Retour au panier",
+    "summaryHeading": "Récapitulatif de votre panier"
+  },
+  "boutique": {
+    "title": "La boutique",
+    "intro": "Notre boutique est au 2e étage du centre commercial Mohammed Yamoul, à Bab Ezzouar. Venez essayer, toucher et choisir sur place.",
+    "addressHeading": "Adresse",
+    "floor": "2e étage",
+    "mall": "Centre commercial Mohammed Yamoul",
+    "city": "Bab Ezzouar, Alger, Algérie",
+    "storeNumber": "Numéro de boutique : à confirmer",
+    "directionsHeading": "Comment nous trouver",
+    "directions": {
+      "step1": "Entrez dans le centre commercial Mohammed Yamoul, à Bab Ezzouar.",
+      "step2": "Montez au 2e étage par l'escalator ou l'ascenseur.",
+      "step3": "Suivez la galerie : notre vitrine porte le nom <brand>Boutique d'Élégance Hollandaise</brand>."
+    },
+    "hoursHeading": "Horaires",
+    "hours": "Horaires d'ouverture : à confirmer",
+    "contactHeading": "Contact",
+    "phone": "Numéro de téléphone : à confirmer",
+    "phoneNote": "Appelez-nous pour réserver une pièce ou vérifier une taille avant de passer.",
+    "mapHeading": "Plan d'accès",
+    "mapNote": "Nous n'intégrons pas de carte interactive : aucune donnée de navigation n'est transmise à un service tiers.",
+    "mapLink": "Ouvrir l'itinéraire dans votre application de cartes",
+    "pickupHeading": "Retrait en boutique",
+    "pickupNote": "Commandez en ligne et récupérez votre commande sur place, sans frais de livraison. Vous payez à la réception."
   },
   "notFound": {
     "title": "Page introuvable",
@@ -75,7 +231,7 @@
     "hoursHeading": "Horaires",
     "hours": "Horaires à confirmer",
     "contactHeading": "Contact",
-    "phone": "+213 5XX XX XX XX",
+    "phone": "Numéro de téléphone : à confirmer",
     "copyright": "© {year} <brand>Boutique d'Élégance Hollandaise</brand>. Tous droits réservés."
   },
   "localeSwitcher": {
