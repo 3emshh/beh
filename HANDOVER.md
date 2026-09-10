@@ -1,5 +1,8 @@
 # Boutique d'Élégance Hollandaise — guide de la boutique en ligne
 
+Le site est prêt, mais il ne peut pas ouvrir tant que les sept informations demandées à la
+fin de ce document ne nous sont pas parvenues.
+
 Ce document est pour vous, pas pour un informaticien. Il explique ce que le site fait,
 comment vous vous en servez au quotidien, et ce que nous attendons encore de vous
 avant l'ouverture.
