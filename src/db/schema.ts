@@ -9,10 +9,9 @@
  * - wilaya_code is a zero-padded varchar(2): "01".."69" (69 wilayas since
  *   loi n° 26-06 du 4 avril 2026). Its validity is enforced by a FOREIGN KEY
  *   to the `wilaya` table, never by a CHECK constraint: the list of wilayas
- *   is DATA (seeded from src/db/data/dz-geo.json, to be refreshed from
- *   Yalidine by the `sync:dz` script — decided, not built, see the
- *   dz-ecommerce skill), so a new administrative division is one INSERT, not a
- *   migration.
+ *   is DATA (seeded from src/db/data/dz-geo.json, refreshed from Yalidine by
+ *   `npm run sync:dz` — see scripts/sync-dz.ts), so a new administrative
+ *   division is one INSERT, not a migration.
  * - phone is the canonical 0XXXXXXXXX form (see src/lib/dz/phone.ts).
  * - Primary keys are integer identity columns; timestamps are timestamptz.
  */
@@ -51,22 +50,38 @@ const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull(
 
 // ---------------------------------------------------------------------------
 // wilaya (reference data, not schema: 69 rows seeded from
-// src/db/data/dz-geo.json, to be refreshed from Yalidine by the `sync:dz`
-// script — decided, not built, see the dz-ecommerce skill). Every
-// wilaya_code elsewhere is a FK to this table.
+// src/db/data/dz-geo.json, refreshed from Yalidine by `npm run sync:dz` —
+// scripts/sync-dz.ts, read-only geography). Every wilaya_code elsewhere is a
+// FK to this table.
 //
 // `active` = this wilaya can be offered for delivery at checkout. A wilaya
 // with no commune row cannot be offered (the customer must pick a commune),
 // which is why the seed deactivates the wilayas that have none.
 // ---------------------------------------------------------------------------
 
-export const wilaya = pgTable("wilaya", {
-  /** Zero-padded official code, "01".."69". */
-  code: varchar("code", { length: 2 }).primaryKey(),
-  nameFr: varchar("name_fr", { length: 120 }).notNull(),
-  nameAr: varchar("name_ar", { length: 120 }).notNull(),
-  active: boolean("active").notNull().default(true),
-});
+export const wilaya = pgTable(
+  "wilaya",
+  {
+    /** Zero-padded official code, "01".."69". */
+    code: varchar("code", { length: 2 }).primaryKey(),
+    nameFr: varchar("name_fr", { length: 120 }).notNull(),
+    nameAr: varchar("name_ar", { length: 120 }).notNull(),
+    active: boolean("active").notNull().default(true),
+    /**
+     * Yalidine's own wilaya identifier, filled in by `npm run sync:dz`
+     * (migration 0002). THE KEY MODEL, settled: this id keys everything
+     * shipping-related; `code` above stays the administrative reference and
+     * nothing shipping joins on it. NULL until the first sync runs — and the
+     * first sync is the only one allowed to match a row by `code`.
+     *
+     * The unique index tolerates NULL because PostgreSQL treats NULLs as
+     * distinct in a UNIQUE index (no NULLS NOT DISTINCT here), so all 69 rows
+     * may sit NULL side by side before the first sync.
+     */
+    yalidineId: integer("yalidine_id"),
+  },
+  (t) => [uniqueIndex("wilaya_yalidine_id_unique").on(t.yalidineId)],
+);
 
 // ---------------------------------------------------------------------------
 // commune (reference data; the PK is the 5-digit commune code from the
@@ -88,8 +103,18 @@ export const commune = pgTable(
     nameFr: varchar("name_fr", { length: 120 }).notNull(),
     nameAr: varchar("name_ar", { length: 120 }).notNull(),
     active: boolean("active").notNull().default(true),
+    /**
+     * Yalidine's own commune identifier, filled in by `npm run sync:dz`
+     * (migration 0002). Same key model as `wilaya.yalidine_id`: this is what
+     * parcel creation will read, `code` above is never mapped onto it, and no
+     * reconciliation table sits between the two. NULL until the first sync.
+     */
+    yalidineId: integer("yalidine_id"),
   },
-  (t) => [index("commune_wilaya_code_idx").on(t.wilayaCode)],
+  (t) => [
+    index("commune_wilaya_code_idx").on(t.wilayaCode),
+    uniqueIndex("commune_yalidine_id_unique").on(t.yalidineId),
+  ],
 );
 
 // ---------------------------------------------------------------------------

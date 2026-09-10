@@ -11,10 +11,10 @@
  *
  * 2. The DATABASE tables `wilaya` / `commune` are the runtime source of truth
  *    for checkout. This snapshot only bootstraps them (see `src/db/seed.ts`).
- *    A `sync:dz` script refreshing both tables from Yalidine's /wilayas and
- *    /communes endpoints is decided but NOT built (see the dz-ecommerce
- *    skill), and no date is set for it. The checkout dropdowns query the DB,
- *    not this file.
+ *    The `sync:dz` script refreshing both tables from Yalidine's /wilayas and
+ *    /communes endpoints exists as `scripts/sync-dz.ts` (`npm run sync:dz`);
+ *    it needs Yalidine credentials in .env.local and has not been run against
+ *    the live API yet. The checkout dropdowns query the DB, not this file.
  *
  * 3. `wilaya_code` is always a ZERO-PADDED two-character string, "01".."69"
  *    (69 wilayas since loi n° 26-06 du 4 avril 2026; codes 59-69 fixed by
@@ -27,15 +27,16 @@
  * 48-wilaya division. Wilayas 49..69 therefore have NO communes, and
  * `listCommunes()` returns [] for them. A wilaya without communes cannot be
  * offered for delivery, so the seed marks those rows `active = false` and they
- * stay inactive until the Yalidine refresh is built — which is not scheduled.
+ * stay inactive until `npm run sync:dz` runs with Yalidine credentials
+ * configured — the missing communes arrive with it.
  *
  * Same source, second gap: only the wilaya French names were corrected when
  * the snapshot was generated. Commune `nameFr` — the value this module
  * documents as the one stored in `order.commune` / `customer.commune` — keeps
  * `algerian-geo`'s unaccented spelling ("Bejaia" under the wilaya "Béjaïa").
  * Do not hand-edit the snapshot to fix it: `scripts/build-dz-snapshot.ts
- * --check` compares bytes. The accented names would come with the Yalidine
- * refresh, which is decided but not built.
+ * --check` compares bytes. The accented names arrive with `npm run sync:dz`,
+ * once Yalidine credentials are configured.
  */
 import dzGeo from "@/db/data/dz-geo.json";
 
@@ -118,9 +119,9 @@ export function listWilayas(locale: DzLocale = "fr"): WilayaOption[] {
  * Communes of a wilaya (padded or not), sorted by localised name.
  *
  * Returns an empty array for an unknown code and, see the module header, for
- * wilayas 49..69 — the snapshot has no communes for them. The Yalidine
- * refresh would fill that gap, but it is decided and not built; those wilayas
- * are inactive and cannot be offered for delivery.
+ * wilayas 49..69 — the snapshot has no communes for them. `npm run sync:dz`
+ * fills that gap once Yalidine credentials are configured; until then those
+ * wilayas are inactive and cannot be offered for delivery.
  */
 export function listCommunes(wilayaCode: string | number, locale: DzLocale = "fr"): CommuneOption[] {
   const padded = padWilayaCode(wilayaCode);

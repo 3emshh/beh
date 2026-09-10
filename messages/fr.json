@@ -508,6 +508,170 @@
       "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
       "noStockTracking": "Lot au kilo : pas de suivi de stock."
     },
+    "leads": {
+      "title": "Clientes",
+      "intro": "Toutes vos clientes, leurs commandes et leur consentement aux messages commerciaux.",
+      "search": {
+        "label": "Rechercher une cliente",
+        "placeholder": "Nom ou numéro de téléphone",
+        "hint": "Cherchez par nom ou par numéro, dans n'importe quel format : 05 51 23 45 67, +213551234567 ou 0551234567.",
+        "clear": "Effacer la recherche"
+      },
+      "filter": {
+        "heading": "Consentement",
+        "all": "Toutes",
+        "consent": "Consentement donné",
+        "noConsent": "Sans consentement"
+      },
+      "count": "{count, plural, =0 {Aucune cliente} one {# cliente} other {# clientes}}",
+      "truncated": "{count, plural, one {Seule la première cliente est affichée.} other {Seules les # premières clientes sont affichées.}} L’export CSV contient toute la liste.",
+      "empty": {
+        "title": "Aucune cliente",
+        "description": "Aucune cliente ne correspond à cette recherche. Effacez la recherche ou choisissez « Toutes ».",
+        "noneForFilter": "Aucune cliente dans ce filtre. Choisissez « Toutes » pour voir toute la liste.",
+        "noneYetTitle": "Pas encore de cliente",
+        "noneYet": "Vos clientes apparaîtront ici dès la première commande."
+      },
+      "column": {
+        "phone": "Téléphone",
+        "orders": "Commandes",
+        "spent": "Total dépensé",
+        "lastContact": "Dernier contact",
+        "consent": "Consentement"
+      },
+      "ordersCount": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+      "spentCaption": "Total dépensé : commandes hors « en attente » et hors annulées, exactement la même base que le chiffre d'affaires de la page Chiffres.",
+      "consent": {
+        "yes": "Oui",
+        "no": "Non",
+        "since": "Donné le {date}",
+        "revoke": "Retirer le consentement",
+        "grant": "Noter son consentement",
+        "revokeHint": "Dès qu'une cliente demande à ne plus recevoir de messages : la loi 18-07 lui donne ce droit, et elle sort aussitôt du fichier d'export.",
+        "grantHint": "Uniquement si elle vous a donné son accord explicite. La date du jour est enregistrée avec.",
+        "saving": "Enregistrement…",
+        "failed": "Le consentement n'a pas été modifié. Réessayez."
+      },
+      "noProspection": "Pas de messages commerciaux",
+      "noProspectionHelp": "La loi 18-05 impose un consentement préalable et exprès avant tout message commercial : sans ce consentement, cette cliente ne doit recevoir aucune prospection. C'est une limite légale, pas un réglage technique.",
+      "export": {
+        "button": "Exporter en CSV",
+        "hint": "Le fichier reprend exactement le filtre actif.",
+        "filtered": "Filtre « Consentement donné » : ce fichier est celui que vous pouvez utiliser pour vos messages commerciaux.",
+        "all": "Filtre « Toutes » : ce fichier sert à votre suivi interne, pas à la prospection.",
+        "noConsent": "Filtre « Sans consentement » : ce fichier ne doit jamais servir à de la prospection."
+      }
+    },
+    "products": {
+      "title": "Produits",
+      "intro": "Vos lots au kilo et vos pièces à l'unité, en vente ou retirés de la boutique.",
+      "search": {
+        "label": "Rechercher un produit",
+        "placeholder": "Nom du produit"
+      },
+      "filter": {
+        "heading": "Type de produit",
+        "all": "Tout",
+        "lots": "Lots",
+        "pieces": "Pièces"
+      },
+      "count": "{count, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
+      "empty": {
+        "title": "Aucun produit",
+        "description": "Aucun produit ne correspond à cette recherche. Effacez la recherche, ou ajoutez un lot ou une pièce."
+      },
+      "new": {
+        "heading": "Ajouter un produit",
+        "lot": "Nouveau lot",
+        "piece": "Nouvelle pièce"
+      },
+      "card": {
+        "price": "Prix",
+        "stock": "Stock",
+        "active": "En vente",
+        "inactive": "Hors vente",
+        "edit": "Modifier",
+        "noImage": "Pas de photo"
+      },
+      "toggle": {
+        "activate": "Mettre en vente",
+        "deactivate": "Retirer de la vente",
+        "activated": "Produit mis en vente.",
+        "deactivated": "Produit retiré de la vente."
+      },
+      "deleteNotice": "Un produit ne se supprime pas : retirez-le de la vente. Il disparaît de la boutique et garde tout son historique de commandes.",
+      "form": {
+        "nameFr": "Nom en français",
+        "nameAr": "Nom en arabe",
+        "descriptionFr": "Description en français",
+        "descriptionAr": "Description en arabe",
+        "price": "Prix",
+        "priceHint": "En DA, chiffres entiers.",
+        "active": "En vente",
+        "images": "Photos",
+        "save": "Enregistrer",
+        "saving": "Enregistrement…",
+        "saved": "Produit enregistré.",
+        "cancel": "Annuler",
+        "required": "Champ obligatoire",
+        "slugNotice": "L'adresse du produit est créée à partir du nom en français, puis reste fixe : les liens déjà partagés continuent de fonctionner."
+      },
+      "lot": {
+        "heading": "Lot au kilo",
+        "weight": "Poids du lot",
+        "weightHint": "En kilos : 3, 5, 10, ou une autre valeur entière.",
+        "audience": "Pour qui",
+        "audienceFemme": "Femme",
+        "audienceHomme": "Homme",
+        "audienceMixte": "Mixte",
+        "audienceEnfant": "Enfant",
+        "noSizes": "Un lot se vend au poids : ni taille, ni couleur, ni stock."
+      },
+      "piece": {
+        "heading": "Pièce à l'unité",
+        "brand": "Marque",
+        "category": "Catégorie",
+        "variants": "Tailles et couleurs",
+        "variantSize": "Taille",
+        "variantColor": "Couleur",
+        "variantStock": "Stock",
+        "addVariant": "Ajouter une ligne",
+        "removeVariant": "Retirer la ligne",
+        "duplicateVariant": "Cette taille et cette couleur figurent déjà dans la liste.",
+        "noVariants": "Ajoutez au moins une ligne : une taille, une couleur et son stock.",
+        "stockChanged": "Le stock de cette taille/couleur a changé depuis l'ouverture de la page (une commande a été confirmée ou annulée). Rechargez la page et saisissez à nouveau le stock."
+      },
+      "upload": {
+        "choose": "Choisir une photo",
+        "take": "Prendre une photo",
+        "processing": "Réduction de la photo…",
+        "uploading": "Envoi de la photo…",
+        "progress": "{percent} % envoyés",
+        "tooLarge": "Photo trop lourde après réduction. Reprenez-la ou choisissez-en une autre.",
+        "wrongType": "Format refusé. Utilisez une photo JPEG, PNG ou WebP.",
+        "failed": "La photo n'a pas été envoyée. Réessayez.",
+        "maxReached": "8 photos au maximum. Retirez-en une pour en ajouter une autre.",
+        "removeImage": "Retirer la photo",
+        "moveUp": "Déplacer avant",
+        "moveDown": "Déplacer après",
+        "cover": "Photo principale",
+        "waitForPhoto": "Attendez la fin de l'envoi de la photo avant d'enregistrer."
+      },
+      "errors": {
+        "required": "Champ obligatoire",
+        "invalidPrice": "Entrez un prix en DA, en chiffres entiers.",
+        "invalidWeight": "Entrez un poids en kilos, en chiffres entiers.",
+        "invalidStock": "Entrez un stock en chiffres entiers, à partir de 0.",
+        "duplicateSlug": "Un produit porte déjà ce nom. Modifiez le nom en français.",
+        "generic": "Le produit n'a pas pu être enregistré. Réessayez."
+      }
+    },
+    "sync": {
+      "title": "Wilayas et communes",
+      "missingCredentials": "YALIDINE_API_ID et YALIDINE_API_TOKEN sont absents. Ajoutez ces deux variables dans .env.local, puis relancez « npm run sync:dz ». Le script lit uniquement la géographie du transporteur : wilayas et communes.",
+      "notRun": "Jamais lancée.",
+      "description": "Met à jour les wilayas et les communes depuis le transporteur. Ne crée aucun colis et n'envoie aucune donnée de cliente."
+    },
     "numbers": {
       "title": "Chiffres",
       "intro": "Quatre repères sur la semaine en cours, plus le taux d'annulation depuis l'ouverture.",

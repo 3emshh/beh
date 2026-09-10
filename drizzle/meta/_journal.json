@@ -15,6 +15,13 @@
       "when": 1788975880300,
       "tag": "0001_order_counter",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1788990212021,
+      "tag": "0002_wilaya_commune_yalidine_id",
+      "breakpoints": true
     }
   ]
 }

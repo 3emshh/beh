@@ -8,12 +8,15 @@
     "start": "next start -p 3210",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "check:csv": "tsx scripts/check-csv.ts",
     "admin:password": "tsx scripts/admin-password.ts",
     "db:local": "tsx scripts/db-local.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
+    "db:reset": "tsx scripts/db-reset.ts",
     "db:seed": "tsx src/db/seed.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "sync:dz": "tsx scripts/sync-dz.ts"
   },
   "dependencies": {
     "algerian-geo": "^1.0.10",

@@ -506,7 +506,9 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
               : {}),
             // GRANT ONLY. An unticked box on a later order is not an explicit
             // withdrawal (loi 18-05 asks for express consent to give, and a
-            // deliberate act to withdraw): revocation happens in the admin.
+            // deliberate act to withdraw): revocation happens on /admin/leads,
+            // through `setMarketingConsent` in src/lib/admin/lead-actions.ts,
+            // which is also the only place that clears the consent date.
             marketingConsent: sql`${customer.marketingConsent} OR ${data.marketingConsent}`,
             marketingConsentAt: sql`CASE
               WHEN ${customer.marketingConsent} THEN ${customer.marketingConsentAt}

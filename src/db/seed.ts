@@ -462,7 +462,9 @@ export async function seed(db: Database): Promise<SeedResult> {
   console.log(
     `Seed: delivery is switched ON for wilaya ${LAUNCH_DELIVERY_WILAYA} only. ` +
       `The other ${dzGeo.wilayas.length - 1} shipping_rate rows are inserted with active = false ` +
-      "because their tariffs are placeholders; switch one on from the admin once its real tariff is known. " +
+      "because their tariffs are placeholders; opening one is a manual " +
+      "`update shipping_rate set active = true where wilaya_code = '...'` once its real tariff " +
+      "is known (no admin screen exposes that flag). " +
       "Existing rows are never touched, so this only affects a fresh database.",
   );
 

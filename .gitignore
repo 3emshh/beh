@@ -45,3 +45,6 @@ next-env.d.ts
 
 # BEH: local embedded PostgreSQL data directory (npm run db:local)
 /.pgdata/
+
+# BEH: uploaded product photos (runtime writes, backed up with the database)
+/storage/
