@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { BrandName } from "@/components/brand-name";
+import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
 import { Link } from "@/i18n/navigation";
+import { SHOP } from "@/lib/shop-info";
 
 export async function SiteFooter() {
   const t = await getTranslations("footer");
@@ -21,7 +23,7 @@ export async function SiteFooter() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-8 text-sm sm:grid-cols-3">
+        <div className="mt-8 grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <h2 className="font-semibold">{t("storeHeading")}</h2>
             <address className="mt-2 not-italic leading-relaxed text-charcoal-soft">
@@ -31,17 +33,19 @@ export async function SiteFooter() {
           </div>
           <div>
             <h2 className="font-semibold">{t("hoursHeading")}</h2>
-            <p className="mt-2 text-charcoal-soft">{t("hours")}</p>
+            <ShopDetail className="mt-2" value={SHOP.openingHours} />
           </div>
           <div>
             <h2 className="font-semibold">{t("contactHeading")}</h2>
-            {/* No dir="ltr" isolate yet: `footer.phone` is still a sentence
-                saying the number is to be confirmed, and forcing LTR on an
-                Arabic sentence misplaces its punctuation. When the owner gives
-                the real number this becomes <bdi dir="ltr"> inside a `tel:`
-                link, because a bare number always reads left-to-right, /ar
-                included. */}
-            <p className="mt-2 text-charcoal-soft">{t("phone")}</p>
+            {/* Prints "à confirmer" and NO anchor while the number is missing;
+                becomes a real `tel:` link the moment one lands in
+                src/lib/shop-info.ts. */}
+            <ShopPhoneLine
+              className="mt-2"
+              label={t("phoneLabel")}
+              value={SHOP.phone}
+              kind="tel"
+            />
             {/* The only entry point to the order lookup. A customer who has her
                 number on paper (or in a WhatsApp message) has nowhere else to
                 type it: the confirmation page promises she can come back with
@@ -54,7 +58,27 @@ export async function SiteFooter() {
                 {t("findOrder")}
               </Link>
             </p>
+            <div>
+            <h2 className="font-semibold">{t("legalHeading")}</h2>
+            <ul className="mt-2 space-y-2 text-charcoal-soft">
+              <li>
+                <Link href="/cgv" className="underline underline-offset-4 hover:text-accent-deep">
+                  {t("legal.cgv")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/retours" className="underline underline-offset-4 hover:text-accent-deep">
+                  {t("legal.retours")}
+                </Link>
+              </li>
+              <li>
+                <Link href="/confidentialite" className="underline underline-offset-4 hover:text-accent-deep">
+                  {t("legal.confidentialite")}
+                </Link>
+              </li>
+            </ul>
           </div>
+        </div>
         </div>
       </div>
       <div className="border-t border-sand">

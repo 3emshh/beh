@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ShopPhoneLine } from "@/components/shop-detail";
+import { SHOP } from "@/lib/shop-info";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -100,7 +102,12 @@ async function LookupUnavailable({ orderNumber }: { orderNumber: string }) {
         <p className="mt-4 leading-relaxed text-charcoal-soft">{t("unavailable")}</p>
       </div>
 
-      <p className="mt-4 text-muted">{tBoutique("phone")}</p>
+      <ShopPhoneLine
+        className="mt-4"
+        label={tBoutique("phoneLabel")}
+        value={SHOP.phone}
+        kind="tel"
+      />
     </div>
   );
 }
@@ -121,7 +128,12 @@ async function UnknownOrder() {
         {t("notFoundTitle")}
       </h1>
       <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
-      <p className="mt-2 text-muted">{tBoutique("phone")}</p>
+      <ShopPhoneLine
+        className="mt-2"
+        label={tBoutique("phoneLabel")}
+        value={SHOP.phone}
+        kind="tel"
+      />
       <Link
         href="/"
         className="tap mt-6 inline-flex items-center rounded-full border border-sand bg-cream px-5 font-medium transition-colors hover:bg-cream-deep"
@@ -164,7 +176,12 @@ async function LookupGate({ orderNumber }: { orderNumber: string }) {
         {t("privacyNote")}
       </p>
       <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
-      <p className="mt-1 text-muted">{tBoutique("phone")}</p>
+      <ShopPhoneLine
+        className="mt-1"
+        label={tBoutique("phoneLabel")}
+        value={SHOP.phone}
+        kind="tel"
+      />
     </div>
   );
 }

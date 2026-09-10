@@ -3,6 +3,8 @@ import { Price } from "@/components/price";
 import { Link } from "@/i18n/navigation";
 import { formatDzPhone } from "@/lib/dz/phone";
 import type { OrderView } from "@/lib/checkout/order-lookup";
+import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
+import { SHOP } from "@/lib/shop-info";
 
 /**
  * The confirmation of one order, rendered on the server.
@@ -139,9 +141,14 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             <span className="block">{tBoutique("mall")}</span>
             <span className="block">{tBoutique("city")}</span>
           </address>
-          {/* Still the "à confirmer" placeholder: the owner has not given the
-              store number yet, and inventing one sends people to a wrong door. */}
-          <p className="mt-3 text-muted">{tBoutique("storeNumber")}</p>
+          {/* The value comes from src/lib/shop-info.ts; while it is missing
+              this prints "à confirmer" rather than a number, because sending
+              someone to a wrong door is worse than sending them to the floor. */}
+          <ShopDetail
+            className="mt-3"
+            label={tBoutique("storeNumberLabel")}
+            value={SHOP.storeNumber}
+          />
           {order.pickupDeadline !== null ? (
             <p className="mt-4 rounded-card bg-cream-deep p-4 font-medium">
               {t("pickupDeadline", { date: dateTime(order.pickupDeadline) })}
@@ -332,9 +339,14 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
         >
           {t("contactHeading")}
         </h2>
-        {/* Same placeholder sentence as /boutique and the footer: no tel: link
-            until the owner gives the real number. */}
-        <p className="mt-3 text-charcoal-soft">{tBoutique("phone")}</p>
+        {/* Same rule as /boutique and the footer: no tel: link until the
+            owner's number lands in src/lib/shop-info.ts. */}
+        <ShopPhoneLine
+          className="mt-3"
+          label={tBoutique("phoneLabel")}
+          value={SHOP.phone}
+          kind="tel"
+        />
         <p className="mt-4 leading-relaxed">{t("screenshotHint")}</p>
         <p className="mt-2 leading-relaxed text-charcoal-soft">
           {t("lookupHint")}

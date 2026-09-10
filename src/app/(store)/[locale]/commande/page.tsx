@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { ShopPhoneLine } from "@/components/shop-detail";
+import { SHOP } from "@/lib/shop-info";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -123,7 +125,12 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
 
       <p className="mt-4 text-sm leading-relaxed text-muted">{t("privacyNote")}</p>
       <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
-      <p className="mt-1 text-muted">{tBoutique("phone")}</p>
+      <ShopPhoneLine
+        className="mt-1"
+        label={tBoutique("phoneLabel")}
+        value={SHOP.phone}
+        kind="tel"
+      />
 
       <Link
         href="/"

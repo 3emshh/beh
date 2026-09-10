@@ -4,8 +4,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BrandName } from "@/components/brand-name";
+import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
 import { routing } from "@/i18n/routing";
 import { buildAlternates } from "@/lib/seo";
+import { SHOP } from "@/lib/shop-info";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -113,22 +115,31 @@ export default async function BoutiquePage({ params }: Props) {
             <span className="block">{t("mall")}</span>
             <span className="block">{t("city")}</span>
           </address>
-          <p className="mt-3 text-muted">{t("storeNumber")}</p>
+          <ShopDetail
+            className="mt-3"
+            label={t("storeNumberLabel")}
+            value={SHOP.storeNumber}
+          />
         </Card>
 
         <Card id="boutique-hours" heading={t("hoursHeading")}>
-          <p className="text-charcoal-soft">{t("hours")}</p>
+          <ShopDetail value={SHOP.openingHours} />
         </Card>
 
         <Card id="boutique-contact" heading={t("contactHeading")}>
-          {/* No `tel:` link and no `dir="ltr"` yet: `boutique.phone` is still a
-              full sentence saying the number is to be confirmed, and forcing
-              LTR on an Arabic sentence would misplace its punctuation. Once the
-              owner gives the real number, it becomes
-              <a href="tel:+213…" className="tap …"><bdi dir="ltr">…</bdi></a>,
-              because a bare number always reads left-to-right, /ar included. */}
-          <p className="text-charcoal-soft">{t("phone")}</p>
+          {/* Both lines become real, tappable links the moment a number lands in
+              src/lib/shop-info.ts; until then they print "à confirmer" and no
+              anchor at all — a dead `tel:` on the page a customer opens in order
+              to call the shop is worse than plain text. */}
+          <ShopPhoneLine label={t("phoneLabel")} value={SHOP.phone} kind="tel" />
+          <ShopPhoneLine
+            className="mt-2"
+            label={t("whatsappLabel")}
+            value={SHOP.whatsapp}
+            kind="whatsapp"
+          />
           <p className="mt-3 text-muted">{t("phoneNote")}</p>
+          <p className="mt-2 text-muted">{t("whatsappNote")}</p>
         </Card>
 
         <Card id="boutique-pickup" heading={t("pickupHeading")}>
