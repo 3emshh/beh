@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { TARGET_AUDIENCES, type TargetAudience } from "@/db/enums";
 import {
   createLot,
@@ -92,15 +92,43 @@ export function LotForm({
   const [values, setValues] = useState<LotFormValues>(initial ?? emptyLotValues());
   const [fields, setFields] = useState<Partial<Record<ProductField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  // Bumped once per REFUSED save, and the only trigger of the scroll effect
+  // below. See the comment there.
+  const [refusals, setRefusals] = useState(0);
   const [isPending, startTransition] = useTransition();
   // Lifted out of PhotoUpload: saving while a photo is still on its way would
   // post the image list without it and confirm the save anyway.
   const [photoBusy, setPhotoBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Same rule, and the same two anchors, as piece-form.tsx — read the comment
+  // there. A refusal has to be visible: the sentence under the button says
+  // something went wrong, this puts the field it went wrong on back on screen.
+  //
+  // Driven by a COUNTER and not by the error state, for the same two reasons as
+  // in piece-form.tsx: `set()` clears `formError` on every keystroke, so the
+  // error state as a dependency would scroll the page under her thumb while she
+  // types, and two identical refusals in a row left it unchanged so the second
+  // tap scrolled nowhere.
+  useEffect(() => {
+    if (refusals === 0) return;
+    const form = formRef.current;
+    if (!form) return;
+    const target =
+      form.querySelector('[aria-invalid="true"]') ??
+      [...form.querySelectorAll('[role="alert"]:not([data-form-alert])')].find((el) =>
+        el.textContent?.trim(),
+      );
+    target?.scrollIntoView({ block: "center" });
+  }, [refusals]);
 
   const set = <K extends keyof LotFormValues>(key: K, value: LotFormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
     // Clearing the field's own message as she fixes it: keeping a red sentence
-    // under an input she has just corrected reads as "still wrong".
+    // under an input she has just corrected reads as "still wrong". The
+    // form-level sentence under the button goes for the same reason — it was
+    // about the values as they were, and she is changing them.
+    setFormError(null);
     setFields((current) => {
       if (!(key in current)) return current;
       const next = { ...current };
@@ -149,12 +177,18 @@ export function LotForm({
         translated[field as ProductField] = errorText(key);
       }
       setFields(translated);
-      setFormError(result.fields ? null : errorText(result.error));
+      // Never null: a field refusal used to leave the alert under the button
+      // EMPTY, so on a phone the only visible change after the round trip was
+      // the button coming back from "Enregistrement…" — the real sentence was
+      // scrolled off the top.
+      setFormError(result.fields ? t("errors.fixFields") : errorText(result.error));
+      setRefusals((count) => count + 1);
     });
   }
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -264,7 +298,14 @@ export function LotForm({
       </div>
 
       {/* Always in the DOM, so a message that appears later is announced. */}
-      <p role="alert" aria-live="assertive" className="mt-3 min-h-5 text-sm font-medium text-accent-deep">
+      <p
+        role="alert"
+        aria-live="assertive"
+        /* Marks THIS paragraph as the form-level one, so the scroll effect above
+           can skip it: it sits under the button, which is where she already is. */
+        data-form-alert=""
+        className="mt-3 min-h-5 text-sm font-medium text-accent-deep"
+      >
         {formError ?? ""}
       </p>
     </form>

@@ -8,6 +8,7 @@ import type {
   orderItem,
   product,
   productImage,
+  pushSubscription,
   shippingRate,
   variant,
   wilaya,
@@ -45,3 +46,7 @@ export type NewOrderCounter = InferInsertModel<typeof orderCounter>;
 
 export type OrderEvent = InferSelectModel<typeof orderEvent>;
 export type NewOrderEvent = InferInsertModel<typeof orderEvent>;
+
+/** One browser of the OWNER that accepted new-order notifications. */
+export type PushSubscriptionRow = InferSelectModel<typeof pushSubscription>;
+export type NewPushSubscriptionRow = InferInsertModel<typeof pushSubscription>;

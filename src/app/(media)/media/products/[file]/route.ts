@@ -10,7 +10,9 @@
  * there is no `requireAdmin()` here. What protects the disk is the FILENAME
  * rule, not authentication:
  *
- *   - `isStoredFilename()` accepts exactly a v4 UUID plus .jpg / .png / .webp.
+ *   - `isStoredFilename()` accepts exactly a v4 UUID plus .webp (the only
+ *     format written since the server-side re-encode) or the legacy .jpg / .png
+ *     of files stored before it.
  *     No slash, no backslash, no `..`, no absolute path, no second dot. Next.js
  *     has already percent-decoded the segment when we see it, so "..%2f..%2f"
  *     arrives as "../../" and fails the same regex.

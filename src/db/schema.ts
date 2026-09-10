@@ -403,6 +403,48 @@ export const orderEvent = pgTable(
 );
 
 // ---------------------------------------------------------------------------
+// push_subscription (phase 5): the OWNER's devices, not the customers'.
+//
+// One row per browser that accepted "Activer les notifications" in /admin. It
+// is deliberately NOT linked to `customer`: nobody but the shop owner ever
+// subscribes (the endpoints live behind `requireAdmin()`), and a foreign key to
+// a customer would invite the opposite reading later.
+//
+// What a row holds is a device identifier plus two encryption keys — no name,
+// no phone, no address. `endpoint` is UNIQUE because the browser hands back the
+// same endpoint for the same device+key pair: re-subscribing must refresh the
+// row, never create a second one that would double every notification.
+//
+// `last_success_at` is the only bookkeeping: it says the device was still
+// reachable at that moment. A subscription the push service rejects with 404 or
+// 410 (device gone, app uninstalled) is DELETED by the sender, so this table
+// cannot silently grow into a list of dead phones.
+// ---------------------------------------------------------------------------
+
+export const pushSubscription = pgTable(
+  "push_subscription",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    /** The push service URL for this device. Text: FCM endpoints are long. */
+    endpoint: text("endpoint").notNull(),
+    /** The device's public key (P-256, base64url) — payload encryption. */
+    p256dh: text("p256dh").notNull(),
+    /** The device's auth secret (base64url) — payload encryption. */
+    auth: text("auth").notNull(),
+    /**
+     * Truncated User-Agent, so the owner can tell "mon téléphone" from "le PC
+     * de la boutique" if a second device is ever registered. Nullable, capped,
+     * and never parsed for anything.
+     */
+    userAgent: varchar("user_agent", { length: 300 }),
+    createdAt: createdAt(),
+    /** Last time this device accepted a notification. NULL until the first. */
+    lastSuccessAt: timestamp("last_success_at", { withTimezone: true }),
+  },
+  (t) => [uniqueIndex("push_subscription_endpoint_unique").on(t.endpoint)],
+);
+
+// ---------------------------------------------------------------------------
 // Relations (for db.query.* relational API)
 // ---------------------------------------------------------------------------
 

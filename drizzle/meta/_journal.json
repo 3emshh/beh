@@ -22,6 +22,13 @@
       "when": 1788990212021,
       "tag": "0002_wilaya_commune_yalidine_id",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1789007627148,
+      "tag": "0003_push_subscription",
+      "breakpoints": true
     }
   ]
 }

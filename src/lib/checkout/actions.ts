@@ -66,6 +66,7 @@ import {
 } from "@/db/schema";
 import { messageKeySlug } from "@/lib/display";
 import { normalizeDzPhone } from "@/lib/dz/phone";
+import { notifyNewOrder } from "@/lib/push/notify";
 import arMessages from "../../../messages/ar.json";
 import { appendOrderToken, lookupOrder as lookupOrderImpl } from "./order-lookup";
 import type { LookupResult } from "./order-lookup";
@@ -594,7 +595,25 @@ export async function placeOrder(input: unknown): Promise<PlaceOrderResult> {
 
       // NOTE: no stock decrement here. See the header comment.
 
-      return { orderNumber, token };
+      // totalDzd and fulfillment ride along for the owner's notification,
+      // which is fired below, after this transaction has committed.
+      return { orderNumber, token, totalDzd: totals.totalDzd, fulfillment: data.fulfillment };
+    });
+
+    // Tell the owner's phone. AFTER the commit, and deliberately NOT awaited:
+    // the customer must never wait on a push service, and a push service that
+    // is down, slow or unconfigured must never turn a placed order into an
+    // error. `notifyNewOrder` catches everything itself and resolves — it has no
+    // rejection path — so nothing can escape here either. It carries the order
+    // number, the total and pickup/delivery, and no personal data at all.
+    //
+    // BEFORE the cookie, not after: the cookie write is the one step left that
+    // can still throw, and an order she is never told about would be the worse
+    // half of that failure.
+    void notifyNewOrder({
+      orderNumber: created.orderNumber,
+      totalDzd: created.totalDzd,
+      fulfillment: created.fulfillment,
     });
 
     // The cookie is set AFTER the transaction commits: it is the visitor's

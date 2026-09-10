@@ -14,15 +14,18 @@ import { useProductActionErrorText } from "./error-text";
  * ---------------------------------------------------------------------------
  * The owner photographs a dress with her phone. That file is 3-8 MB, 4000 px
  * wide, and often rotated only by an EXIF flag. Uploading it as is would cost her
- * minutes of mobile data per photo and would then need a server-side resizer —
- * which means `sharp`, a native dependency this project is not allowed to add
- * (no image library is installed, and none may be).
+ * minutes of mobile data per photo, standing in the shop on a 3G connection.
  *
- * So the resizing happens HERE, in her browser, before a single byte is sent:
+ * So the resizing happens HERE too, in her browser, before a single byte is sent:
  * the file is decoded, drawn into a <canvas> whose longest edge is at most
  * 1600 px, and re-encoded as JPEG at quality 0.82. A phone photo comes out
- * between 150 KB and 600 KB — 10 to 40 times smaller — which is why the server
- * only ever has to validate bytes and write a file.
+ * between 150 KB and 600 KB — 10 to 40 times smaller.
+ *
+ * This is a COURTESY, not the guarantee. `src/lib/admin/uploads.ts` re-encodes
+ * every upload server-side with sharp (rotate, same 1600 px cap, WebP q80, EXIF
+ * and its GPS coordinates dropped) and stores only that: the endpoint is public
+ * to anyone holding a session cookie, so it cannot trust this file. Sending the
+ * original would work — it would just cost her the data.
  *
  * 1600 px is chosen against the storefront, not arbitrarily: product cards are
  * shown in a 4/5 box at up to 320 CSS px, so 1600 px still leaves room for a
@@ -102,6 +105,12 @@ type DownscaleResult = { ok: true; blob: Blob } | { ok: false; reason: "decode" 
  * The output is always JPEG, even for a PNG or WebP input: these are photographs
  * of clothes, none of them needs transparency, and one encoder means one code
  * path. The server sniffs the real format anyway.
+ *
+ * Because JPEG has no alpha channel, transparency is deliberately FLATTENED
+ * ONTO WHITE below — not merely dropped. Left to itself the canvas composites a
+ * transparent pixel onto solid black, so a cut-out PNG would reach the server,
+ * and then the storefront, sitting on a black rectangle. The fill is load-
+ * bearing; do not delete it as dead code.
  */
 async function downscale(file: File): Promise<DownscaleResult> {
   let source: Decoded;
@@ -123,6 +132,11 @@ async function downscale(file: File): Promise<DownscaleResult> {
 
   const context = canvas.getContext("2d");
   if (!context) return { ok: false, reason: "encode" };
+  // JPEG has no alpha channel: the spec composites a transparent canvas onto
+  // solid BLACK, so a cut-out PNG would arrive with a black background. Fill
+  // first — white, the same neutral the storefront card sits on.
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
   context.drawImage(source, 0, 0, canvas.width, canvas.height);
   if (source instanceof ImageBitmap) source.close();
 

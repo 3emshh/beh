@@ -373,6 +373,11 @@
     "description": "الصفحة التي تبحثون عنها غير موجودة أو تم نقلها.",
     "backHome": "العودة إلى الرئيسية"
   },
+  "offline": {
+    "title": "أنتم غير متصلين بالإنترنت",
+    "body": "انقطع الاتصال بالإنترنت. لعرض هذه الصفحة، لا يحفظ الموقع دون اتصال سوى ملفات العرض: الشعار والتنسيقات والبرامج وصفحة الانتظار هذه. هذا المخزون دون اتصال لا يحتوي على أي طلب ولا اسم زبونة ولا رقم هاتف ولا عنوان. أعيدوا الاتصال بالإنترنت ثم حاولوا من جديد.",
+    "retry": "إعادة المحاولة"
+  },
   "footer": {
     "storeHeading": "المحل",
     "addressLine1": "الطابق الثاني، المركز التجاري محمد يعمول",
@@ -663,6 +668,7 @@
         "invalidWeight": "Entrez un poids en kilos, en chiffres entiers.",
         "invalidStock": "Entrez un stock en chiffres entiers, à partir de 0.",
         "duplicateSlug": "Un produit porte déjà ce nom. Modifiez le nom en français.",
+        "fixFields": "Corrigez les champs signalés plus haut.",
         "generic": "Le produit n'a pas pu être enregistré. Réessayez."
       }
     },
@@ -692,6 +698,41 @@
       "noData": "—",
       "noDataHint": "Pas encore de donnée sur cette période.",
       "noShippedHint": "Aucune commande n'a encore été expédiée."
+    },
+    "pwa": {
+      "install": {
+        "title": "Installer la boutique sur votre téléphone",
+        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur — et les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
+        "button": "Installer l'application",
+        "dismiss": "Plus tard",
+        "installed": "L'application est déjà installée sur cet appareil."
+      },
+      "ios": {
+        "title": "Sur iPhone et iPad",
+        "body": "Touchez le bouton Partager, en bas de l'écran dans Safari, faites défiler la liste, puis choisissez « Sur l'écran d'accueil » et confirmez avec Ajouter.",
+        "note": "Important : sur iPhone et iPad, l'application et les notifications de nouvelle commande ne fonctionnent qu'une fois la boutique ajoutée à l'écran d'accueil. Tant que vous restez dans Safari, aucune notification ne vous parviendra."
+      }
+    },
+    "push": {
+      "title": "Notifications de nouvelle commande",
+      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
+      "enable": "Activer les notifications",
+      "enabling": "Activation…",
+      "enabled": "Notifications activées sur cet appareil.",
+      "disable": "Désactiver les notifications",
+      "disabled": "Notifications désactivées sur cet appareil.",
+      "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site — le cadenas ou les trois points à côté de l'adresse —, remettez les notifications sur « Autoriser », puis rechargez cette page.",
+      "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
+      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
+      "error": "Les notifications n'ont pas pu être modifiées sur cet appareil. Réessayez.",
+      "testSend": "Envoyer une notification de test",
+      "testSending": "Envoi…",
+      "testSent": "Notification de test envoyée. Si rien n'apparaît, vérifiez les notifications dans les réglages du téléphone.",
+      "testFailed": "La notification de test n'est pas partie. Réessayez.",
+      "newOrder": {
+        "title": "Nouvelle commande {number}",
+        "body": "{total} · {fulfillment, select, pickup {Retrait en boutique} delivery {Livraison à domicile} other {Retrait en boutique}}"
+      }
     },
     "error": {
       "title": "Un problème est survenu",

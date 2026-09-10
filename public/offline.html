@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6f0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vous êtes hors connexion · BEH</title>
+<!--
+  The offline fallback, served by public/sw.js when a navigation fails.
+
+  Why a plain static file and not a Next route: this page has to render with no
+  server and no network at all. A Next route would force the service worker to
+  precache a rendered HTML document plus its RSC payload plus every chunk it
+  hydrates - which means putting server-rendered HTML into the cache, exactly
+  the thing the cache rule forbids. One hand-written file with its CSS inlined
+  is a single cache entry that a reviewer can read end to end and see that it
+  holds nothing about anyone.
+
+  It is bilingual on purpose (French then Arabic, each in its own direction):
+  the service worker does not guess a locale, and the same file answers a
+  failed /fr, /ar and /admin navigation.
+
+  The texts are the `offline.title`, `offline.body` and `offline.retry` keys of
+  messages/fr.json and messages/ar.json, copied here because a static asset
+  cannot call next-intl. If those keys change, change this file too.
+-->
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+    background-color: #faf6f0;
+    color: #24211d;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { width: 100%; max-width: 34rem; }
+  .mark {
+    width: 3.5rem; height: 3.5rem; display: block; margin: 0 0 1.5rem;
+  }
+  h1 { margin: 0 0 .75rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; }
+  p { margin: 0; color: #4e4841; }
+  button {
+    margin-top: 1.75rem;
+    min-height: 2.75rem;
+    padding: .6rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: #b5533b;
+    color: #faf6f0;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:focus-visible { outline: 2px solid #96432f; outline-offset: 3px; }
+  hr { margin: 2.25rem 0; border: 0; border-top: 1px solid #e5dccd; }
+  section[dir="rtl"] { text-align: right; line-height: 1.75; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="/icons/icon-192.png" alt="" width="56" height="56">
+
+  <section lang="fr" dir="ltr">
+    <h1>Vous êtes hors connexion</h1>
+    <p>La connexion internet est perdue. Pour pouvoir afficher cette page, le site ne conserve hors ligne que ses fichiers d'affichage : le logo, les styles, les scripts et cette page d'attente. Cette réserve hors ligne ne contient aucune commande, aucun nom de cliente, aucun numéro de téléphone et aucune adresse. Reconnectez-vous à internet, puis réessayez.</p>
+    <button type="button" onclick="location.reload()">Réessayer</button>
+  </section>
+
+  <hr>
+
+  <section lang="ar" dir="rtl">
+    <h1>أنتم غير متصلين بالإنترنت</h1>
+    <p>انقطع الاتصال بالإنترنت. لعرض هذه الصفحة، لا يحفظ الموقع دون اتصال سوى ملفات العرض: الشعار والتنسيقات والبرامج وصفحة الانتظار هذه. هذا المخزون دون اتصال لا يحتوي على أي طلب ولا اسم زبونة ولا رقم هاتف ولا عنوان. أعيدوا الاتصال بالإنترنت ثم حاولوا من جديد.</p>
+    <button type="button" onclick="location.reload()">إعادة المحاولة</button>
+  </section>
+</main>
+</body>
+</html>

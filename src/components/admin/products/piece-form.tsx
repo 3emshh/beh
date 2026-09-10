@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import {
   createPiece,
   updatePiece,
@@ -75,13 +75,60 @@ export function PieceForm({
   const [values, setValues] = useState<PieceFormValues>(initial ?? emptyPieceValues());
   const [fields, setFields] = useState<Partial<Record<ProductField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  // Bumped once per REFUSED save, and the only trigger of the scroll effect
+  // below. See the comment there.
+  const [refusals, setRefusals] = useState(0);
   const [isPending, startTransition] = useTransition();
   // Lifted out of PhotoUpload: saving while a photo is still on its way would
   // post the image list without it and confirm the save anyway.
   const [photoBusy, setPhotoBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // A refusal has to be VISIBLE. The sentence under the button says something
+  // went wrong; this puts the thing that went wrong back on the screen. She
+  // taps "Enregistrer" at the bottom of a ~2700 px document, so without this
+  // the whole answer is several hundred pixels above the fold.
+  //
+  // Two anchors, in order:
+  //  1. `[aria-invalid="true"]` — fields.tsx sets it on every errored input and
+  //     variant-editor.tsx on a duplicate row, so it is exactly the offending
+  //     set and it is the precise one.
+  //  2. a section alert that HAS text — the variant editor's, whose stock and
+  //     list-level errors do not land on any single input, so case 1 finds
+  //     nothing for them. `:not([data-form-alert])` skips the form-level
+  //     paragraph under the button (which is where she already is), and the
+  //     text test skips the alerts both forms keep permanently in the DOM,
+  //     empty, so that a message appearing later is announced.
+  //
+  // In an effect rather than inline in submit(), because both paths need React
+  // to have re-rendered those attributes first.
+  //
+  // It is driven by a COUNTER, not by the error state itself. Two reasons:
+  // `set()` below now clears `formError` on every keystroke, and with the error
+  // state as the dependency the page would jump under her thumb the moment she
+  // started fixing the field; and two identical refusals in a row (same
+  // message, same field set) left the state unchanged, so the second tap
+  // scrolled nowhere. React batches the counter with the state it accompanies,
+  // so the effect still runs after the attributes have rendered.
+  useEffect(() => {
+    if (refusals === 0) return;
+    const form = formRef.current;
+    if (!form) return;
+    const target =
+      form.querySelector('[aria-invalid="true"]') ??
+      [...form.querySelectorAll('[role="alert"]:not([data-form-alert])')].find((el) =>
+        el.textContent?.trim(),
+      );
+    target?.scrollIntoView({ block: "center" });
+  }, [refusals]);
 
   const set = <K extends keyof PieceFormValues>(key: K, value: PieceFormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
+    // The refusal under the button was about the values as they WERE; she is
+    // editing them, so it no longer describes what is on screen. Leaving it
+    // there means a corrected form still shows a red sentence right next to
+    // "Enregistrer", which reads as "still wrong".
+    setFormError(null);
     setFields((current) => {
       if (!(key in current)) return current;
       const next = { ...current };
@@ -97,7 +144,17 @@ export function PieceForm({
     // Refused before the round trip, so she is told on the line she can see.
     // The action checks the same thing again (it must: it is a public endpoint)
     // and PostgreSQL holds the real unique index.
-    if (firstDuplicateRow(values.variants) >= 0) return;
+    //
+    // The message is ALSO set here, under the button. On a 390 px screen the
+    // variant editor is ~780 px above "Enregistrer": a bare `return` left the
+    // tap doing visibly nothing at all, and the warning on the row was off the
+    // top of the screen. The effect below then scrolls the offending row into
+    // view.
+    if (firstDuplicateRow(values.variants) >= 0) {
+      setFormError(t("piece.duplicateVariant"));
+      setRefusals((count) => count + 1);
+      return;
+    }
 
     const input: PieceFormInput = {
       nameFr: values.nameFr,
@@ -132,12 +189,18 @@ export function PieceForm({
         translated[field as ProductField] = errorText(key);
       }
       setFields(translated);
-      setFormError(result.fields ? null : errorText(result.error));
+      // Never null: a field refusal used to leave the alert under the button
+      // EMPTY, so after the round trip the only visible change was the button
+      // going back from "Enregistrement…" to "Enregistrer" — the real sentence
+      // was several hundred pixels up, off-screen on a phone.
+      setFormError(result.fields ? t("errors.fixFields") : errorText(result.error));
+      setRefusals((count) => count + 1);
     });
   }
 
   return (
     <form
+      ref={formRef}
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -253,7 +316,14 @@ export function PieceForm({
         </Link>
       </div>
 
-      <p role="alert" aria-live="assertive" className="mt-3 min-h-5 text-sm font-medium text-accent-deep">
+      <p
+        role="alert"
+        aria-live="assertive"
+        /* Marks THIS paragraph as the form-level one, so the scroll effect above
+           can skip it: it sits under the button, which is where she already is. */
+        data-form-alert=""
+        className="mt-3 min-h-5 text-sm font-medium text-accent-deep"
+      >
         {formError ?? ""}
       </p>
     </form>

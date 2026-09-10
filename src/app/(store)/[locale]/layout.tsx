@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 import { getDirection, routing } from "@/i18n/routing";
 import "@/app/globals.css";
 
@@ -67,6 +68,34 @@ export async function generateMetadata({
       template: t("titleTemplate"),
     },
     description: t("description"),
+    // `manifest: null` is not a no-op and not decoration: src/app/manifest.ts
+    // is an app-router FILE CONVENTION, so Next injects <link rel="manifest">
+    // into every document of the app by itself. Merely dropping the line from
+    // this object leaves the tag exactly where it was; `null` is what actually
+    // removes it, here and only here.
+    //
+    // Why remove it. The only manifest in the app describes the OWNER's admin
+    // app (start_url "/admin"), and Chrome offers "Installer l'application"
+    // from its own menu on any page that links an installable manifest. A
+    // customer who accepted got a home-screen icon carrying the shop's name
+    // that launched straight onto the admin password screen, standalone, with
+    // no browser chrome and no link back to the shop.
+    //
+    // Nothing else regresses by dropping it. The apple-touch-icon below is
+    // where iOS takes a home-screen bookmark's icon from — no manifest
+    // involved — so a customer who adds the shop by hand still gets the right
+    // icon, and (since this layout never declares appleWebApp.capable) still
+    // gets a normal Safari tab, which is what a customer should have. The
+    // service worker does not need a linked manifest either, so the storefront
+    // keeps caching the app shell for repeat visits on mobile data.
+    manifest: null,
+    icons: {
+      icon: [
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     openGraph: {
       type: "website",
       locale: locale === "ar" ? "ar_DZ" : "fr_DZ",
@@ -92,6 +121,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={`${latinSans.variable} ${arabicSans.variable}`}
     >
       <body className="flex min-h-dvh flex-col font-sans">
+        {/* Registers /sw.js on the storefront too: the shop is read on
+            Algerian mobile data, and caching the build-hashed assets under
+            /_next/static/ is most of a repeat visit. Same worker, same
+            allow-list - see the rule at the top of public/sw.js. */}
+        <ServiceWorkerRegistration />
         <a
           href="#main"
           className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-cream focus-visible:px-4 focus-visible:py-2 focus-visible:text-charcoal focus-visible:shadow"
