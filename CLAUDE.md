@@ -113,7 +113,13 @@ Deze regels gelden voor elke sessie in deze repo. Ze volgen sjabloon 1 uit secti
 
 ## Poorten
 
-Bestaan vandaag: `npm run lint`, `npm run typecheck`, `npm run build`, `npm run check:csv`. De poorten uit het draaiboek (`test:money`, `test:copy`, `contrast`, `lint:design`, `test:spelling`, screenshots en metingen) worden gebouwd in de rondes van `design/ronde-0/plan.md`. Alles groen voor een commit.
+Bestaan sinds ronde 1 (code in `scripts/gates/`, uitleg en meetbasis in `design/ronde-1/meting.md`):
+
+- Zonder server: `npm run gates` draait `lint`, `typecheck`, `test`, `test:copy`, `contrast`, `verify:rtl`, `lint:design` en `check:csv` na elkaar, met een samenvatting. `npm run build` apart.
+- Met een productiebuild op poort 3210 (`npm run build`, dan `npm run start`): `npm run shots`, `npm run measure`, `npm run lighthouse`. Uitvoer in `.artifacts/` (niet in git). Het dashboard alleen met `SHOTS_ADMIN_USERNAME` en `SHOTS_ADMIN_PASSWORD_FILE` (het wachtwoord in een bestand, nooit op de opdrachtregel).
+- Nog te bouwen: `test:money` (ronde 2), `test:spelling` (ronde 16).
+
+Alles groen voor een commit. Tot de rondes die ze oplossen, zijn `test:copy`, `contrast`, `measure` en `lighthouse` rood op de bekende fouten uit de audit: een ronde mag het aantal fouten niet laten stijgen.
 
 ## Git en geheimen
 

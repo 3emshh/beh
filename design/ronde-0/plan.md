@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 0. Niets uit dit plan is gebouwd, behalve de ontwerppagina van ronde 0.
+Stand: 6 december 2026, na ronde 1. Gebouwd: de ontwerppagina van ronde 0 en de poorten van ronde 1 (nog niet gecommit).
 
 ## Uitgangspunten
 
@@ -52,6 +52,7 @@ Doel: vóór er een pixel verandert, kan elke volgende ronde bewijzen dat ze bet
 - Lighthouse mobiel: alleen als je akkoord geeft voor de installatie.
 - Nodig van jou: akkoord voor `@playwright/test` en `@google/design.md` als devDependencies (zie de lijst onderaan), en of Lighthouse erbij mag.
 - Klaar als: alle poorten draaien op de huidige site en tonen de bekende fouten uit de audit (dat bewijst dat ze werken).
+- Stand (6 december 2026): gebouwd, wacht op akkoord. Uitkomst en meetbasis in `design/ronde-1/meting.md`. Afwijkingen van dit plan: `lighthouse` is een `.mjs`-script met `node` (Lighthouse 13.7.0); `npm run gates` bundelt de poorten zonder server; het dashboard in `shots` en `measure` logt in met `SHOTS_ADMIN_USERNAME` en `SHOTS_ADMIN_PASSWORD_FILE`. De controle "kop onder de vaste menubalk" is niet gebouwd: voorstel ronde 5.
 
 ## Ronde 2: bedragen en datums (techniek)
 

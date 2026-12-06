@@ -48,3 +48,6 @@ next-env.d.ts
 
 # BEH: uploaded product photos (runtime writes, backed up with the database)
 /storage/
+
+# BEH: screenshots, measurements and Lighthouse reports of the gates (npm run shots / measure / lighthouse)
+/.artifacts/
