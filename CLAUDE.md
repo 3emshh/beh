@@ -73,7 +73,7 @@ Deze regels gelden voor elke sessie in deze repo. Ze volgen sjabloon 1 uit secti
 
 - In de database gehele centimes. Op het scherm hele dinars, zonder ",00": `4 500 DA`, met een smalle vaste spatie (U+202F) tussen de duizendtallen en een vaste spatie (U+00A0) voor `DA`. Dat geldt voor de winkel, het dashboard en de pushmeldingen.
 - Op `/ar` Westerse cijfers (0-9), bedragen en nummers in `<bdi>`.
-- Eén formatter in code (`src/lib/money.ts`), niet in de vertaalbestanden. Hij geeft de tekst en de delen terug en hangt niet af van de ICU-versie van de browser. Een test bewaakt dat geen bedrag of datum een gewone spatie bevat.
+- Eén formatter in code (`src/lib/money.ts` voor bedragen, `src/lib/dates.ts` voor datums), niet in de vertaalbestanden. Hij geeft de tekst en de delen terug en hangt niet af van de ICU-versie van de browser. Het muntteken staat in `CURRENCY_SYMBOL`, één constante per taal. `npm run test:money` bewaakt dat geen bedrag of datum een gewone spatie bevat en dat niets in `src/` anders formatteert.
 - Tabelcijfers voor bedragen en datums die onder elkaar staan.
 - Ook datums krijgen een vaste spatie. Termijnen worden in code berekend (Africa/Algiers), nooit door een AI, en schuiven nooit naar later.
 
@@ -115,9 +115,9 @@ Deze regels gelden voor elke sessie in deze repo. Ze volgen sjabloon 1 uit secti
 
 Bestaan sinds ronde 1 (code in `scripts/gates/`, uitleg en meetbasis in `design/ronde-1/meting.md`):
 
-- Zonder server: `npm run gates` draait `lint`, `typecheck`, `test`, `test:copy`, `contrast`, `verify:rtl`, `lint:design` en `check:csv` na elkaar, met een samenvatting. `npm run build` apart.
+- Zonder server: `npm run gates` draait `lint`, `typecheck`, `test`, `test:money`, `test:copy`, `contrast`, `verify:rtl`, `lint:design` en `check:csv` na elkaar, met een samenvatting. `npm run build` apart.
 - Met een productiebuild op poort 3210 (`npm run build`, dan `npm run start`): `npm run shots`, `npm run measure`, `npm run lighthouse`. Uitvoer in `.artifacts/` (niet in git). Het dashboard alleen met `SHOTS_ADMIN_USERNAME` en `SHOTS_ADMIN_PASSWORD_FILE` (het wachtwoord in een bestand, nooit op de opdrachtregel).
-- Nog te bouwen: `test:money` (ronde 2), `test:spelling` (ronde 16).
+- Nog te bouwen: `test:spelling` (ronde 16).
 
 Alles groen voor een commit. Tot de rondes die ze oplossen, zijn `test:copy`, `contrast`, `measure` en `lighthouse` rood op de bekende fouten uit de audit: een ronde mag het aantal fouten niet laten stijgen.
 

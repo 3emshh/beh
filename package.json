@@ -11,6 +11,7 @@
     "build:icons": "tsx scripts/build-icons.ts",
     "check:csv": "tsx scripts/check-csv.ts",
     "test": "tsx --test \"tests/**/*.test.ts\"",
+    "test:money": "tsx --test tests/money.test.ts",
     "test:copy": "tsx scripts/gates/copy.ts",
     "contrast": "tsx scripts/gates/contrast.ts",
     "verify:rtl": "tsx scripts/gates/rtl.ts",

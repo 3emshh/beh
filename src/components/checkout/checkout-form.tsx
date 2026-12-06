@@ -18,7 +18,7 @@ import { fetchCommunes, placeOrder } from "@/lib/checkout/actions";
 import type { CommuneOptionDto, FieldErrors } from "@/lib/checkout/actions";
 import type { WilayaRate } from "@/lib/checkout/shipping";
 import { normalizeDzPhone } from "@/lib/dz/phone";
-import { formatDzd } from "@/lib/money";
+import { formatDzdInText } from "@/lib/money";
 
 type Fulfillment = "pickup" | "delivery";
 type StepName = "fulfillment" | "destination" | "contact" | "consent" | "review";
@@ -492,7 +492,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
               t("shippingPriceForWilaya", {
                 wilaya: wilayaName(selectedWilaya),
                 // The override, when the server has corrected us.
-                price: formatDzd(shippingDzd ?? selectedWilaya.priceDzd, locale),
+                price: formatDzdInText(shippingDzd ?? selectedWilaya.priceDzd, locale),
               })
             ) : wilayas.length === 0 ? (
               t("shippingUnknown")

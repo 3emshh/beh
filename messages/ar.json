@@ -307,7 +307,7 @@
     "nextStep": "سنتصل بكم قريبًا على الرقم الذي تركتموه لتأكيد الطلب. الطلب لم يُؤكَّد بعد.",
     "statusHeading": "حالة طلبكم",
     "pickupHeading": "استلامكم من المحل",
-    "pickupDeadline": "يُستلَم قبل {date}",
+    "pickupDeadline": "يُستلَم في أجل أقصاه {date}",
     "pickupDeadlineNote": "نحتفظ بطلبكم مدة 48 ساعة. بعد هذه المدة تعود القطع إلى البيع.",
     "deliveryHeading": "توصيل طلبكم",
     "deliveryAddressHeading": "عنوان التوصيل",
@@ -463,7 +463,7 @@
       "address": {
         "heading": "Adresse de livraison",
         "pickupHeading": "Retrait en boutique",
-        "deadline": "À retirer avant le {date}",
+        "deadline": "À retirer au plus tard le {date}",
         "wilaya": "Wilaya",
         "commune": "Commune"
       },

@@ -9,8 +9,9 @@
  * They are deliberately indexable: a customer, and a regulator, should be able
  * to find them.
  */
-import { useFormatter } from "next-intl";
+import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
+import { formatDate } from "@/lib/dates";
 
 /**
  * Fixed on purpose. A "last updated" line that follows the clock says nothing;
@@ -29,7 +30,7 @@ export function LegalPage({
   lastUpdatedLabel: string;
   children: ReactNode;
 }) {
-  const format = useFormatter();
+  const locale = useLocale();
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 text-start sm:px-6 sm:py-16">
@@ -39,7 +40,7 @@ export function LegalPage({
       <p className="mt-4 text-lg leading-relaxed text-charcoal-soft">{intro}</p>
       <p className="mt-3 text-sm text-muted">
         {lastUpdatedLabel} :{" "}
-        {format.dateTime(LEGAL_LAST_UPDATED, { dateStyle: "long" })}
+        {formatDate(LEGAL_LAST_UPDATED, locale)}
       </p>
 
       <div className="mt-10 space-y-10">{children}</div>

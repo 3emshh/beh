@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 1. Gebouwd: de ontwerppagina van ronde 0 en de poorten van ronde 1 (nog niet gecommit).
+Stand: 6 december 2026, na ronde 2. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1 en de formatter van ronde 2 (ronde 2 nog niet gecommit).
 
 ## Uitgangspunten
 
@@ -65,6 +65,7 @@ Doel: elk bedrag is overal `4 500 DA`, op elke telefoon, en breekt nooit over tw
 - Datums: een formatter met een vaste spatie tussen dag en maand, Africa/Algiers, en de woorden "au plus tard le" voor de ophaaltermijn.
 - Test: geen gewone spatie in een bedrag of datum, voor 0, 250, 4 500, 12 500, 1 234 567 DA, in fr en ar.
 - Nodig van jou: `DA` of `دج` op `/ar` (zie onderaan).
+- Stand (6 december 2026): gebouwd, wacht op akkoord. Uitkomst in `design/ronde-2/rapport.md`. Afwijkingen van dit plan: het muntteken staat in één constante per taal (`CURRENCY_SYMBOL`), voorlopig `DA` in beide talen; datums staan in een eigen bestand, `src/lib/dates.ts`; tellers en het percentage op `/admin/chiffres` gaan ook door `money.ts`.
 
 ## Ronde 3: huisstijl in tokens (ontwerp)
 

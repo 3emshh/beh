@@ -10,7 +10,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { lineMaxQty } from "@/lib/cart/storage";
 import type { CartItem } from "@/lib/cart/types";
 import { colorLabel, sizeLabel } from "@/lib/display";
-import { formatDzd } from "@/lib/money";
+import { Price } from "@/components/price";
 
 /** Both names travel with the line, so switching locale never empties the cart. */
 function itemName(item: CartItem, locale: AppLocale): string {
@@ -135,14 +135,14 @@ function CartLine({
           </div>
           <p className="shrink-0 text-base font-semibold tabular-nums">
             <span className="sr-only">{t("lineTotal")} </span>
-            {formatDzd(item.unitPriceDzd * item.qty, locale)}
+            <Price centimes={item.unitPriceDzd * item.qty} locale={locale} />
           </p>
         </div>
 
         <p className="flex flex-wrap gap-x-2 text-sm text-muted">
           <span>{t("unitPrice")}</span>
           <span className="tabular-nums">
-            {formatDzd(item.unitPriceDzd, locale)}
+            <Price centimes={item.unitPriceDzd} locale={locale} />
           </span>
         </p>
 
@@ -226,7 +226,7 @@ export function CartContents() {
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-base font-medium">{t("subtotal")}</span>
               <span className="text-xl font-semibold tabular-nums">
-                {formatDzd(subtotal, locale)}
+                <Price centimes={subtotal} locale={locale} />
               </span>
             </div>
             <p className="mt-2 text-sm text-muted">{t("shippingNote")}</p>
@@ -306,7 +306,7 @@ export function CartOrderSummary() {
               {itemName(item, locale)}
             </span>
             <span className="shrink-0 font-medium tabular-nums">
-              {formatDzd(item.unitPriceDzd * item.qty, locale)}
+              <Price centimes={item.unitPriceDzd * item.qty} locale={locale} />
             </span>
           </li>
         ))}
@@ -315,7 +315,7 @@ export function CartOrderSummary() {
       <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-sand pt-4">
         <span className="font-medium">{t("subtotal")}</span>
         <span className="text-lg font-semibold tabular-nums">
-          {formatDzd(subtotal, locale)}
+          <Price centimes={subtotal} locale={locale} />
         </span>
       </div>
       <p className="mt-2 text-sm text-muted">{t("shippingNote")}</p>

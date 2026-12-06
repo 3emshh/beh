@@ -1,6 +1,7 @@
-import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Price } from "@/components/price";
 import { Link } from "@/i18n/navigation";
+import { formatDateTime } from "@/lib/dates";
 import { formatDzPhone } from "@/lib/dz/phone";
 import type { OrderView } from "@/lib/checkout/order-lookup";
 import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
@@ -21,17 +22,14 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
   const tOrder = useTranslations("order");
   const tCheckout = useTranslations("checkout");
   const tBoutique = useTranslations("boutique");
-  const format = useFormatter();
   const locale = useLocale();
 
   const isPickup = order.fulfillment === "pickup";
 
   // Absolute date and time, never "in 2 days": she reads this page again days
-  // later and a relative deadline would then be wrong. The time zone comes
-  // from the next-intl config (Africa/Algiers), so a date formatted on the
-  // server and one formatted in the browser can never disagree.
-  const dateTime = (value: Date) =>
-    format.dateTime(value, { dateStyle: "full", timeStyle: "short" });
+  // later and a relative deadline would then be wrong. src/lib/dates.ts writes
+  // it in Africa/Algiers with no-break spaces, the same on server and browser.
+  const dateTime = (value: Date) => formatDateTime(value, locale);
 
   const wilayaName =
     locale === "ar" && order.wilayaNameAr !== null

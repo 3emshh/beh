@@ -2,6 +2,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { OrderStatusActions } from "@/components/admin/orders/order-status-actions";
 import { StockConflictNotice } from "@/components/admin/orders/stock-notice";
 import type { OrderStatus } from "@/db/enums";
+import { formatDateTime } from "@/lib/dates";
 import { colorLabel, sizeLabel } from "@/lib/display";
 import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone";
 import type { AdminOrder, ConflictMap } from "@/lib/admin/orders";
@@ -174,10 +175,7 @@ export function OrderCard({
             order.pickupDeadline ? (
               <p className="mt-1 text-base">
                 {t("address.deadline", {
-                  date: format.dateTime(order.pickupDeadline, {
-                    dateStyle: "full",
-                    timeStyle: "short",
-                  }),
+                  date: formatDateTime(order.pickupDeadline, "fr"),
                 })}
               </p>
             ) : null

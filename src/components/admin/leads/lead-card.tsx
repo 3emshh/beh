@@ -1,7 +1,8 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { ConsentToggle } from "@/components/admin/leads/consent-toggle";
 import { NoProspectionBadge } from "@/components/admin/leads/no-prospection-badge";
 import type { AdminLead } from "@/lib/admin/leads";
+import { formatDate } from "@/lib/dates";
 import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone";
 import { formatDzd } from "@/lib/money";
 
@@ -32,7 +33,6 @@ function internationalNumber(phone: string): string | null {
 export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
   const t = useTranslations("admin.leads");
   const tOrders = useTranslations("admin.orders");
-  const format = useFormatter();
 
   const international = internationalNumber(lead.phone);
   const fullName = `${lead.firstName} ${lead.lastName}`;
@@ -99,7 +99,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
           <div>
             <dt className="font-medium text-muted">{t("column.lastContact")}</dt>
             <dd className="mt-0.5 text-base text-charcoal">
-              {format.dateTime(lead.lastOrderAt, { dateStyle: "medium" })}
+              {formatDate(lead.lastOrderAt, "fr")}
             </dd>
           </div>
         ) : null}
@@ -110,7 +110,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
             {lead.marketingConsent && lead.marketingConsentAt ? (
               <span className="block text-xs text-muted">
                 {t("consent.since", {
-                  date: format.dateTime(lead.marketingConsentAt, { dateStyle: "medium" }),
+                  date: formatDate(lead.marketingConsentAt, "fr"),
                 })}
               </span>
             ) : null}

@@ -307,7 +307,7 @@
     "nextStep": "Nous vous appelons très vite au numéro que vous nous avez laissé pour confirmer votre commande. Elle n'est pas encore confirmée.",
     "statusHeading": "Où en est votre commande",
     "pickupHeading": "Votre retrait en boutique",
-    "pickupDeadline": "À retirer avant le {date}",
+    "pickupDeadline": "À retirer au plus tard le {date}",
     "pickupDeadlineNote": "Nous gardons votre commande 48 heures. Passé ce délai, les articles repartent en vente.",
     "deliveryHeading": "Votre livraison",
     "deliveryAddressHeading": "Adresse de livraison",
@@ -463,7 +463,7 @@
       "address": {
         "heading": "Adresse de livraison",
         "pickupHeading": "Retrait en boutique",
-        "deadline": "À retirer avant le {date}",
+        "deadline": "À retirer au plus tard le {date}",
         "wilaya": "Wilaya",
         "commune": "Commune"
       },

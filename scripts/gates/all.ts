@@ -6,7 +6,7 @@
  */
 import { spawnSync } from "node:child_process";
 
-const GATES = ["lint", "typecheck", "test", "test:copy", "contrast", "verify:rtl", "lint:design", "check:csv"];
+const GATES = ["lint", "typecheck", "test", "test:money", "test:copy", "contrast", "verify:rtl", "lint:design", "check:csv"];
 
 const results: { gate: string; ok: boolean; seconds: number }[] = [];
 for (const gate of GATES) {

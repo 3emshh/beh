@@ -4,17 +4,17 @@
  * the owner reads this on her phone between two customers.
  *
  * The arithmetic and the period boundaries live in src/lib/admin/stats.ts;
- * this file only formats. Money goes through formatDzd (integer centimes),
- * counts and percentages through next-intl's number formatter, so French
- * grouping and the % sign follow the same rules as the storefront.
+ * this file only formats. Money, counts and percentages go through
+ * src/lib/money.ts (formatDzd, formatCount, formatPercent), so the grouping
+ * and the % sign follow the same rules as the storefront.
  */
 import type { Metadata } from "next";
-import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminPage, StatCard } from "@/components/admin/ui";
 import { routing } from "@/i18n/routing";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminStats } from "@/lib/admin/stats";
-import { formatDzd } from "@/lib/money";
+import { formatCount, formatDzd, formatPercent } from "@/lib/money";
 
 /** Reads the database on every request: never prerendered, never cached. */
 export const dynamic = "force-dynamic";
@@ -37,10 +37,9 @@ export default async function ChiffresPage() {
   setRequestLocale(LOCALE);
 
   const t = await getTranslations({ locale: LOCALE, namespace: "admin.numbers" });
-  const format = await getFormatter({ locale: LOCALE });
   const stats = await getAdminStats();
 
-  const count = (value: number) => format.number(value);
+  const count = formatCount;
 
   // Figure 1 is one figure with two horizons: today's count is the headline and
   // the week's count rides along in the caption, so the card count stays at
@@ -68,7 +67,7 @@ export default async function ChiffresPage() {
   const cancellation =
     stats.cancellationRate === null
       ? t("noData")
-      : format.number(stats.cancellationRate, { style: "percent", maximumFractionDigits: 0 });
+      : formatPercent(stats.cancellationRate);
   // Its own hint, not `noDataHint`: this figure is all-time, so "pas encore de
   // donnée sur cette période" would name a period it does not have.
   const cancellationCaption =
