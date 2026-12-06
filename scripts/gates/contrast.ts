@@ -49,6 +49,8 @@ const PAIRS: Pair[] = [
   { fg: "rouge", bg: "chaux", need: 3, use: "rand van een veld met een fout" },
   { fg: "rouge", bg: "chaux-ombree", need: 3, use: "rand van een veld met een fout in een kader" },
   { fg: "mimosa-rand", bg: "chaux", need: 3, use: "rand van de verdiepingstegel" },
+  { fg: "encre", bg: "chaux", need: 3, use: "rand van een keuzerondje of vinkje (ronde 4)" },
+  { fg: "rouge", bg: "rouge-pale", need: 3, use: "rand van de foutmelding bij het inloggen" },
 ];
 
 const errors: Finding[] = [];

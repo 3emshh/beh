@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { signOut } from "@/auth";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * Sign out. A real <form> POST to an inline server action, so it works with
@@ -22,7 +23,7 @@ export async function SignOutButton() {
     >
       <button
         type="submit"
-        className="tap inline-flex items-center rounded-full border border-ligne px-3 py-1.5 text-sm font-medium text-pierre"
+        className={buttonClass("secondary")}
       >
         {t("signOut")}
       </button>

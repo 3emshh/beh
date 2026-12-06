@@ -28,7 +28,7 @@ export function ConsentFilters({ query }: { query: LeadsQuery }): React.JSX.Elem
 
   return (
     <nav aria-label={t("filter.heading")} className="mt-4">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-3">
         {LEAD_CONSENT_FILTERS.map((filter) => {
           const isActive = filter === query.consent;
           return (
@@ -38,10 +38,10 @@ export function ConsentFilters({ query }: { query: LeadsQuery }): React.JSX.Elem
                 // one woman and wondering whether she may write to her.
                 href={leadsHref({ search: query.search, consent: filter })}
                 aria-current={isActive ? "page" : undefined}
-                className={`tap inline-flex items-center rounded-full border px-3 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border-2 px-3 text-base font-semibold ${
                   isActive
                     ? "border-feuille bg-feuille text-chaux"
-                    : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
+                    : "border-ligne bg-chaux text-encre hover:bg-chaux-ombree"
                 }`}
               >
                 {t(FILTER_LABEL_KEY[filter])}

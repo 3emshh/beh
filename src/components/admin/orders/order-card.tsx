@@ -8,6 +8,7 @@ import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone
 import type { AdminOrder, ConflictMap } from "@/lib/admin/orders";
 import { formatDzd } from "@/lib/money";
 import { labelled } from "@/lib/punctuation";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * Status label per status. Explicit map rather than `status.${value}`: the keys
@@ -107,7 +108,7 @@ export function OrderCard({
           <>
             <a
               href={`tel:+${international}`}
-              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-encre px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre"
+              className={`${buttonClass("secondary")} flex-1`}
               aria-label={t("actions.callAria", { number: order.orderNumber })}
             >
               {t("actions.call")}
@@ -116,7 +117,7 @@ export function OrderCard({
               href={`https://wa.me/${international}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+              className={`${buttonClass("secondary")} flex-1`}
               aria-label={t("actions.whatsappAria", { number: order.orderNumber })}
             >
               {t("actions.whatsapp")}
@@ -133,7 +134,7 @@ export function OrderCard({
       ) : null}
 
       <details open={open} className="group mt-3">
-        <summary className="tap flex cursor-pointer items-center text-sm font-semibold text-pierre">
+        <summary className="flex min-h-12 cursor-pointer items-center text-base font-semibold text-feuille underline decoration-2 underline-offset-4">
           <span className="group-open:hidden">{t("card.openDetails")}</span>
           <span className="hidden group-open:inline">{t("card.closeDetails")}</span>
         </summary>

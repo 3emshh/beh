@@ -2,6 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState, useId } from "react";
+import {
+  BusyLabel,
+  FieldError,
+  HINT_CLASS,
+  LABEL_CLASS,
+  buttonClass,
+  inputClass,
+} from "@/components/ui/controls";
 import { useRouter } from "@/i18n/navigation";
 import { lookupOrder } from "@/lib/checkout/actions";
 
@@ -44,14 +52,29 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
     null,
   );
 
+  const message =
+    state === null
+      ? null
+      : state.error === "throttled"
+        ? t("throttled")
+        : state.error === "unavailable"
+          ? t("unavailable")
+          : t("error");
+
   return (
     <form action={formAction} className="mt-6 text-start">
-      <label htmlFor={phoneId} className="block font-medium">
+      <label htmlFor={phoneId} className={LABEL_CLASS}>
         {t("phoneLabel")}
       </label>
-      <p id={hintId} className="mt-1 text-sm text-pierre">
+      <span id={hintId} className={HINT_CLASS}>
         {t("phoneHint")}
-      </p>
+      </span>
+      {/* The live region exists before the error does, so a screen reader
+          announces the message when it appears instead of missing the
+          insertion. It sits between the hint and the input (ronde 4). */}
+      <div role="status" aria-live="polite">
+        <FieldError id={errorId} message={message} />
+      </div>
       {/* dir="ltr" because a phone number is typed and read left to right on
           /ar too; inputMode="tel" gives a phone keypad on the owner's and the
           customer's phones. */}
@@ -68,36 +91,24 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
         // being pasted; `normalizeDzPhone` then strips everything but the
         // digits and rejects anything that is not a mobile number.
         maxLength={32}
-        aria-describedby={state === null ? hintId : `${hintId} ${errorId}`}
+        aria-describedby={message === null ? hintId : `${hintId} ${errorId}`}
         // Only "invalid" means the input is wrong. A throttle or an outage is
         // about us, not about what she typed.
         aria-invalid={state?.error === "invalid"}
-        className="tap mt-2 block w-full rounded-card border border-ligne bg-chaux px-4 py-2 text-base"
+        className={`${inputClass(state?.error === "invalid")} max-w-[16rem] text-start`}
       />
 
-      {/* The region exists before the error does, so a screen reader announces
-          the message when it appears instead of missing the insertion. */}
-      <p
-        id={errorId}
-        role="status"
-        aria-live="polite"
-        className="mt-2 min-h-6 text-sm font-medium text-rouge"
-      >
-        {state === null
-          ? ""
-          : state.error === "throttled"
-            ? t("throttled")
-            : state.error === "unavailable"
-              ? t("unavailable")
-              : t("error")}
-      </p>
-
+      {/* aria-disabled, never disabled: the button keeps the focus while the
+          lookup runs, and a second tap is refused here. */}
       <button
         type="submit"
-        disabled={pending}
-        className="tap mt-2 inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:opacity-60"
+        aria-disabled={pending ? true : undefined}
+        onClick={(event) => {
+          if (pending) event.preventDefault();
+        }}
+        className={`${buttonClass("primary")} mt-6`}
       >
-        {pending ? t("submitting") : t("submit")}
+        <BusyLabel busy={pending} label={t("submit")} busyLabel={t("submitting")} />
       </button>
     </form>
   );

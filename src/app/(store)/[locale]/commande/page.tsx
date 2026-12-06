@@ -5,6 +5,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link, redirect } from "@/i18n/navigation";
+import { FieldError, HINT_CLASS, LABEL_CLASS, buttonClass, inputClass } from "@/components/ui/controls";
 import { routing } from "@/i18n/routing";
 import { orderNumberSchema } from "@/lib/checkout/schema";
 import { buildAlternates } from "@/lib/seo";
@@ -79,12 +80,18 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
       <p className="mt-4 leading-relaxed text-pierre">{t("findIntro")}</p>
 
       <form method="get" className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
-        <label htmlFor="order-number" className="block font-medium">
+        <label htmlFor="order-number" className={LABEL_CLASS}>
           {t("orderNumberLabel")}
         </label>
-        <p id="order-number-hint" className="mt-1 text-sm text-pierre">
+        <span id="order-number-hint" className={HINT_CLASS}>
           {t("orderNumberHint")}
-        </p>
+        </span>
+        {/* Mounted whether or not there is a message, so the error is announced
+            when it appears rather than missed as an insertion. Between the hint
+            and the input, as every field since ronde 4. */}
+        <div role="status" aria-live="polite">
+          <FieldError id="order-number-error" message={invalid ? t("error") : null} />
+        </div>
         {/* An order number is Latin text with digits: left to right on /ar too. */}
         <input
           id="order-number"
@@ -101,24 +108,10 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
             invalid ? "order-number-hint order-number-error" : "order-number-hint"
           }
           aria-invalid={invalid || undefined}
-          className="tap mt-2 block w-full rounded-card border border-ligne bg-chaux px-4 py-2 text-base"
+          className={`${inputClass(invalid)} max-w-[16rem] text-start`}
         />
 
-        {/* Mounted whether or not there is a message, so the error is announced
-            when it appears rather than missed as an insertion. */}
-        <p
-          id="order-number-error"
-          role="status"
-          aria-live="polite"
-          className="mt-2 min-h-6 text-sm font-medium text-rouge"
-        >
-          {invalid ? t("error") : ""}
-        </p>
-
-        <button
-          type="submit"
-          className="tap mt-2 inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
-        >
+        <button type="submit" className={`${buttonClass("primary")} mt-6`}>
           {t("findSubmit")}
         </button>
       </form>
@@ -134,7 +127,7 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
 
       <Link
         href="/"
-        className="tap mt-6 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
+        className={`${buttonClass("secondary")} mt-6`}
       >
         {tConfirmation("backToShop")}
       </Link>

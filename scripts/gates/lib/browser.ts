@@ -103,8 +103,12 @@ export async function settle(page: Page): Promise<void> {
 export type DomCheck = {
   overflowX: boolean;
   scrollWidth: number;
-  /** Visible interactive elements smaller than 48 x 48 CSS px. */
-  smallTargets: { text: string; w: number; h: number }[];
+  /**
+   * Visible interactive elements smaller than 48 x 48 CSS px. `zone` says where
+   * the element sits (header, nav, footer or main), so a round can tell its own
+   * screens from the navigation of a later round.
+   */
+  smallTargets: { text: string; w: number; h: number; zone: string }[];
   interactive: number;
 };
 
@@ -133,18 +137,26 @@ const DOM_CHECK_SOURCE = `(() => {
       ((el.parentElement && el.parentElement.textContent) || "").trim().length >
         (el.textContent || "").trim().length + 20;
   }
+  // A label that wraps a radio or checkbox is the real target, also when the
+  // input itself is visually hidden (ronde 4): then the label is measured.
+  function targetOf(el) {
+    return (el.tagName === "INPUT" && el.closest("label")) || el;
+  }
+  function zoneOf(el) {
+    const z = el.closest("header, nav, footer");
+    return z ? z.tagName.toLowerCase() : "main";
+  }
   const nodes = Array.from(document.querySelectorAll(
     "a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=tab]"
-  )).filter(visible);
+  )).filter(function (el) { return visible(targetOf(el)); });
   const small = nodes
     .filter(function (el) { return !inlineInText(el); })
     .map(function (el) {
-      // A label that wraps a small radio or checkbox is the real target.
-      const target = (el.tagName === "INPUT" && el.closest("label")) || el;
+      const target = targetOf(el);
       const r = target.getBoundingClientRect();
-      const text = (el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.tagName)
+      const text = (target.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || el.tagName)
         .trim().replace(/\\s+/g, " ").slice(0, 40);
-      return { text: text, w: Math.round(r.width), h: Math.round(r.height) };
+      return { text: text, w: Math.round(r.width), h: Math.round(r.height), zone: zoneOf(el) };
     })
     .filter(function (x) { return x.w < 48 || x.h < 48; });
   const se = document.scrollingElement || document.documentElement;

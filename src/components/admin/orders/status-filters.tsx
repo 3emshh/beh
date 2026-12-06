@@ -40,7 +40,7 @@ export function StatusFilters({
 
   return (
     <nav aria-label={t("filters.heading")} className="mt-2">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-3">
         {ORDER_FILTERS.map((filter) => {
           const isActive = filter === active;
           return (
@@ -48,10 +48,10 @@ export function StatusFilters({
               <Link
                 href={`/admin?statut=${filter}`}
                 aria-current={isActive ? "page" : undefined}
-                className={`tap inline-flex items-center gap-1.5 rounded-full border px-3 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-control border-2 px-3 text-base font-semibold ${
                   isActive
                     ? "border-feuille bg-feuille text-chaux"
-                    : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
+                    : "border-ligne bg-chaux text-encre hover:bg-chaux-ombree"
                 }`}
               >
                 <span>{t(FILTER_LABEL_KEY[filter])}</span>

@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { buttonClass } from "@/components/ui/controls";
 
 export default function NotFoundPage() {
   const t = useTranslations("notFound");
@@ -14,7 +15,7 @@ export default function NotFoundPage() {
       </p>
       <Link
         href="/"
-        className="tap mt-8 inline-flex items-center rounded-full bg-encre px-6 font-semibold text-chaux transition-colors hover:bg-pierre"
+        className={`${buttonClass("primary")} mt-8`}
       >
         {t("backHome")}
       </Link>

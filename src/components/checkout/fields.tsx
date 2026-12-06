@@ -1,99 +1,26 @@
 "use client";
 
 import type { ReactNode } from "react";
+import {
+  FieldError,
+  HINT_CLASS,
+  LABEL_CLASS,
+  describedBy,
+  inputClass,
+} from "@/components/ui/controls";
 
 /**
- * Form primitives for the checkout screen.
+ * Form primitives for the checkout screen, on the building blocks of ronde 4
+ * (src/components/ui/controls.tsx): label, hint, error, input, in that order.
  *
- * Every control is at least 44px high (`tap`), carries a real <label>, and
- * wires `aria-invalid` / `aria-describedby` to its hint and its error. Logical
+ * Every control is at least 48 px high, carries a real <label>, and wires
+ * `aria-invalid` / `aria-describedby` to its hint and its error. Logical
  * properties only, so the whole form mirrors in Arabic without a second sheet.
+ * Every field of this form is required except the consent box, which says
+ * "Facultatif" itself, so there is no asterisk.
  */
 
-const CONTROL_BASE =
-  "tap mt-2 block w-full rounded-card border bg-chaux px-4 py-2.5 text-base text-encre";
-const CONTROL_OK = "border-ligne";
-const CONTROL_ERROR = "border-rouge bg-rouge-pale";
-
-function controlClass(hasError: boolean): string {
-  return `${CONTROL_BASE} ${hasError ? CONTROL_ERROR : CONTROL_OK}`;
-}
-
-/** ids of the hint and the error, in the order a screen reader should read them. */
-function describedBy(
-  id: string,
-  hasHint: boolean,
-  hasError: boolean,
-): string | undefined {
-  const ids = [hasHint ? `${id}-hint` : null, hasError ? `${id}-error` : null].filter(
-    (value): value is string => value !== null,
-  );
-  return ids.length > 0 ? ids.join(" ") : undefined;
-}
-
-export function FieldError({
-  id,
-  message,
-}: {
-  id: string;
-  message?: string | null;
-}) {
-  if (!message) return null;
-  return (
-    <p id={id} className="mt-2 text-sm font-medium text-rouge">
-      {message}
-    </p>
-  );
-}
-
-/**
- * Errors for something that is not a single input: the fulfillment radios, the
- * cart lines, the form as a whole. Same tone as FieldError so a problem always
- * looks the same wherever it lands.
- */
-export function ErrorList({
-  id,
-  messages,
-}: {
-  id?: string;
-  messages: string[];
-}) {
-  if (messages.length === 0) return null;
-  return (
-    <ul
-      id={id}
-      className="mt-3 space-y-1 text-sm font-medium text-rouge"
-    >
-      {/* Keyed by index, not by content: the list is re-rendered whole on every
-          failed attempt and never reordered, and two lines of the same product
-          can legitimately produce the same sentence. */}
-      {messages.map((message, index) => (
-        <li key={index}>{message}</li>
-      ))}
-    </ul>
-  );
-}
-
-function FieldLabel({
-  htmlFor,
-  children,
-  required,
-}: {
-  htmlFor: string;
-  children: ReactNode;
-  required?: boolean;
-}) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="block text-sm font-medium text-pierre"
-    >
-      {children}
-      {/* The asterisk is decoration: aria-required carries the meaning. */}
-      {required ? <span aria-hidden="true"> *</span> : null}
-    </label>
-  );
-}
+export { ErrorList, FieldError } from "@/components/ui/controls";
 
 interface FieldShellProps {
   id: string;
@@ -103,39 +30,38 @@ interface FieldShellProps {
    * The hint changes on its own while the visitor waits (a list loading, an
    * empty result, a failed fetch). Renders it as a permanently mounted live
    * region so a screen reader announces the change instead of missing the
-   * insertion — the field it describes is usually disabled meanwhile, and a
+   * insertion: the field it describes is usually disabled meanwhile, and a
    * control that goes silent and unusable with no explanation is the worst
    * case on this form.
    */
   hintLive?: boolean;
   error?: string | null;
-  required?: boolean;
   children: ReactNode;
 }
 
-function FieldShell({ id, label, hint, hintLive, error, required, children }: FieldShellProps) {
+function FieldShell({ id, label, hint, hintLive, error, children }: FieldShellProps) {
   return (
-    <div className="mt-5">
-      <FieldLabel htmlFor={id} required={required}>
+    <div className="mt-6">
+      <label htmlFor={id} className={LABEL_CLASS}>
         {label}
-      </FieldLabel>
+      </label>
       {hintLive ? (
-        <p
+        <span
           id={`${id}-hint`}
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="mt-1 min-h-5 text-sm text-pierre"
+          className={`${HINT_CLASS} min-h-6`}
         >
           {hint ?? ""}
-        </p>
+        </span>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-pierre">
+        <span id={`${id}-hint`} className={HINT_CLASS}>
           {hint}
-        </p>
+        </span>
       ) : null}
-      {children}
       <FieldError id={`${id}-error`} message={error} />
+      {children}
     </div>
   );
 }
@@ -145,6 +71,8 @@ interface TextFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  /** Checked when the field is left; an empty field waits for the submit. */
+  onBlur?: () => void;
   hint?: string | null;
   error?: string | null;
   required?: boolean;
@@ -158,6 +86,8 @@ interface TextFieldProps {
    */
   dir?: "ltr" | "rtl";
   maxLength?: number;
+  /** Extra classes for the input, e.g. a narrower width for a phone number. */
+  className?: string;
 }
 
 export function TextField({
@@ -165,6 +95,7 @@ export function TextField({
   label,
   value,
   onChange,
+  onBlur,
   hint,
   error,
   required,
@@ -173,15 +104,17 @@ export function TextField({
   type = "text",
   dir,
   maxLength,
+  className = "",
 }: TextFieldProps) {
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error} required={required}>
+    <FieldShell id={id} label={label} hint={hint} error={error}>
       <input
         id={id}
         name={id}
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
+        onBlur={onBlur}
         dir={dir}
         inputMode={inputMode}
         autoComplete={autoComplete}
@@ -189,7 +122,7 @@ export function TextField({
         aria-required={required ? true : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, Boolean(hint), Boolean(error))}
-        className={controlClass(Boolean(error))}
+        className={`${inputClass(Boolean(error))} ${className}`}
       />
     </FieldShell>
   );
@@ -221,7 +154,7 @@ export function TextAreaField({
   rows = 3,
 }: TextAreaFieldProps) {
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error} required={required}>
+    <FieldShell id={id} label={label} hint={hint} error={error}>
       <textarea
         id={id}
         name={id}
@@ -233,7 +166,7 @@ export function TextAreaField({
         aria-required={required ? true : undefined}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, Boolean(hint), Boolean(error))}
-        className={controlClass(Boolean(error))}
+        className={inputClass(Boolean(error))}
       />
     </FieldShell>
   );
@@ -268,14 +201,7 @@ export function SelectField({
   children,
 }: SelectFieldProps) {
   return (
-    <FieldShell
-      id={id}
-      label={label}
-      hint={hint}
-      hintLive={hintLive}
-      error={error}
-      required={required}
-    >
+    <FieldShell id={id} label={label} hint={hint} hintLive={hintLive} error={error}>
       <select
         id={id}
         name={id}
@@ -289,7 +215,7 @@ export function SelectField({
         // point at it: letting it flicker in and out would drop the region a
         // screen reader is listening to.
         aria-describedby={describedBy(id, hintLive === true || Boolean(hint), Boolean(error))}
-        className={`${controlClass(Boolean(error))} disabled:cursor-not-allowed disabled:bg-chaux-ombree disabled:text-pierre`}
+        className={inputClass(Boolean(error))}
       >
         {children}
       </select>

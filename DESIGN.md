@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: BEH, Deuxième étage
-description: Huisstijl van de winkel en het dashboard van Boutique d'Élégance Hollandaise, richting 3 uit ronde 0, afstemming Sapin, vastgelegd in ronde 3.
+description: Huisstijl van de winkel en het dashboard van Boutique d'Élégance Hollandaise, richting 3 uit ronde 0, afstemming Sapin, vastgelegd in ronde 3; bouwstenen Registre uit ronde 4.
 colors:
   primary: "#19604e"
   chaux: "#f3f8f8"
@@ -82,29 +82,62 @@ rounded:
 spacing:
   base: 4px
   page-x: 16px
-  tap: 44px
-  tap-target: 48px
+  tap: 48px
 components:
   button-primary:
     backgroundColor: "{colors.feuille}"
     textColor: "{colors.chaux}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.control}"
     height: 48px
+  button-primary-large:
+    backgroundColor: "{colors.feuille}"
+    textColor: "{colors.chaux}"
+    rounded: "{rounded.control}"
+    height: 56px
   button-primary-active:
     backgroundColor: "{colors.feuille-fonce}"
     textColor: "{colors.chaux}"
+  button-busy:
+    backgroundColor: "{colors.pierre}"
+    textColor: "{colors.chaux}"
+    rounded: "{rounded.control}"
+    height: 48px
   button-secondary:
     backgroundColor: "{colors.chaux}"
     textColor: "{colors.encre}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.control}"
+    height: 48px
+  button-quiet:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.feuille}"
     height: 48px
   field:
     backgroundColor: "{colors.chaux}"
     textColor: "{colors.encre}"
-    rounded: "{rounded.card}"
+    rounded: "{rounded.control}"
+    height: 48px
   field-error:
-    backgroundColor: "{colors.rouge-pale}"
+    backgroundColor: "{colors.chaux}"
     textColor: "{colors.rouge}"
+    rounded: "{rounded.control}"
+  choice-mark:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.encre}"
+    size: 32px
+  choice-mark-chosen:
+    backgroundColor: "{colors.feuille}"
+    textColor: "{colors.chaux}"
+    size: 32px
+  choice-tile:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.control}"
+    size: 48px
+  choice-tile-chosen:
+    backgroundColor: "{colors.feuille}"
+    textColor: "{colors.chaux}"
+    rounded: "{rounded.control}"
+    size: 48px
   option-chosen:
     backgroundColor: "{colors.feuille-pale}"
     textColor: "{colors.encre}"
@@ -222,7 +255,7 @@ Eén familie voor beide schriften: Noto Kufi Arabic (SIL OFL 1.1, geen Reserved 
 
 - Gsm eerst, 360 px als smalste breedte. Marge links en rechts 16 px.
 - Ruimte in stappen van 4 px (Tailwind).
-- Tikdoelen: vandaag 44 px (`spacing.tap`, utility `tap`). Ronde 4 brengt alles naar 48 × 48 px (`spacing.tap-target`).
+- Tikdoelen: minstens 48 × 48 px (`spacing.tap`, utility `tap`, of `min-h-12 min-w-12`). Hoogtes zijn minimumhoogtes in rem, zodat ze meegroeien bij 200 % tekst. Bij een keuze is de hele rij het tikdoel.
 - Lijsten in plaats van kaarten. Een kaart alleen voor een echt apart ding: het bonnetje op de bevestiging.
 
 ## Elevation & Depth
@@ -237,13 +270,13 @@ Een schaal, geen ronding voor alles. Binnenste ronding is de buitenste min de ra
 | --- | --- | --- |
 | `label` | 4 px | gewichtlabel van een lot |
 | `tile` | 6 px | verdiepingstegel van 24 px |
-| `control` | 8 px | chips, velden, de tegel van 40 px |
+| `control` | 8 px | knoppen, velden, keuzetegels, de tegel van 40 px |
 | `card` | 12 px | foto's, lijstgroepen, kaders |
 | `ticket` | 16 px | het bonnetje op de bevestiging |
 | `sheet` | 24 px | bovenhoeken van een onderblad |
-| `full` | pil | de hoofdknop |
+| `full` | pil | statussen, het keuzerondje |
 
-In ronde 3 is `card` van 20 naar 12 px gegaan. Chips en velden staan nog op pil of 12 px; ronde 4 zet ze op `control`.
+In ronde 3 is `card` van 20 naar 12 px gegaan. In ronde 4 zijn knoppen, velden en chips van pil of 12 px naar `control` gegaan; het vinkje heeft `tile` (6 px), en de knoppen binnen de teller hebben `tile`, want binnenste ronding is 8 px min de rand van 2 px.
 
 ## Components
 
@@ -257,7 +290,24 @@ De verdiepingstegel (`floor-tile`): een vierkant in Mimosa met een rand van 1,5 
 
 Nooit in de kop, de zijbalk of het PWA-icoon. De tegel komt pas op de site met de ronde van dat scherm (8, 11 en 13); in ronde 3 staat hij alleen op `/ontwerp/huisstijl`.
 
-Andere bouwstenen in de tokens: de hoofdknop (Vert sapin, pil), de tweede knop (Chaux met rand in Ligne), het veld, het veld met een fout, de gekozen optie, het kader, de niet-gekozen tab, de haarlijn, en twee statussen ("En attente" in Encre, klaar in Bleu fait). `control-edge` en `floor-tile-edge` beschrijven een rand als een lijn van 1 en 1,5 px, omdat het formaat geen randkleur kent. Ronde 4 maakt er echte componenten van.
+Andere bouwstenen in de tokens: de gekozen optie, het kader, de niet-gekozen tab, de haarlijn, en twee statussen ("En attente" in Encre, klaar in Bleu fait). `control-edge` en `floor-tile-edge` beschrijven een rand als een lijn van 1 en 1,5 px, omdat het formaat geen randkleur kent.
+
+### Knoppen, velden en keuzes (ronde 4, Registre)
+
+Gekozen in ronde 4, naar de techniek van het GOV.UK Design System. De code staat in één bestand, `src/components/ui/controls.tsx`; geen scherm tekent zijn eigen knop of veld.
+
+- Drie knoppen, allemaal 48 px hoog en met `control`:
+  - de hoofdknop in Vert sapin met tekst in Chaux, één per scherm; 56 px voor de laatste stap van een scherm (Confirmer ma commande, Enregistrer);
+  - de tweede knop in Chaux met een rand van 2 px in Ligne;
+  - de stille knop: tekst in Vert sapin, onderlijnd met een lijn van 2 px.
+- Een knop die werkt toont eerst een draaier met het woord ("Envoi en cours…"), dan pas start de actie. Hij krijgt `aria-disabled`, nooit `disabled`, en blijft dus focusbaar; een tweede tik doet niets. Een hoofdknop die bezig is wordt Pierre.
+- Een veld leest van boven naar onder: label (16 px, 600), hulptekst (16 px, Pierre), fout, veld. Het veld heeft een rand van 2 px in Ligne, 18 px tekst en `control`. Geen sterretje: wat facultatief is, zegt dat zelf.
+- Een fout staat bij het veld, tussen hulptekst en veld: een icoon, een verborgen "Erreur :" voor de schermlezer, en een zin in Rouge die zegt wat er moet gebeuren. De rand van het veld wordt Rouge, de grond blijft Chaux. Een veld wordt gekeurd bij het verlaten; een leeg veld pas bij het versturen. In de kassa gaat de focus na een mislukte verzending naar de foutsamenvatting bovenaan; in de productformulieren schuift het eerste veld met een fout in beeld.
+- Keuzerondjes en vinkjes zijn de echte inputs van de browser, verborgen. Ernaast staat een teken van 32 px met een rand van 2 px in Encre: een rondje met een stip in Vert sapin, of een vierkant met `tile` dat Vert sapin wordt met een vinkje in Chaux. De hele rij met label en uitleg is het tikdoel, en de focusring ligt rond die rij.
+- Een keuze met korte waarden (een maat, een kleur, 3, 5 of 10 kg, een filter) is een tegel van minstens 48 × 48 px met een rand van 2 px in Ligne. Gekozen: Vert sapin met tekst in Chaux. Niet beschikbaar: gestippelde rand, doorgestreept, op Chaux ombrée.
+- Retrait of livraison staat als twee rijen met hun voorwaarden, zodat de klant beide ziet voor ze kiest. Niets is vooraf gekozen; retrait staat eerst en begint met "Gratuit".
+- Geen vaste balk onderaan in een formulier: hij kan een veld bedekken als het toetsenbord open staat.
+- Alleen het indrukken beweegt: `scale(0.98)` in 100 ms, uit bij `prefers-reduced-motion`. Kleuren wisselen zonder overgang.
 
 ## Do's and Don'ts
 

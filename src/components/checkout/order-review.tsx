@@ -50,7 +50,8 @@ interface OrderReviewProps {
    * page shows what it actually stored.
    */
   shippingDzd: number | null;
-  fulfillment: "pickup" | "delivery";
+  /** null while the customer has not chosen yet: nothing is preselected. */
+  fulfillment: "pickup" | "delivery" | null;
 }
 
 /** Step 5: what the visitor is about to order, priced with the cart snapshot. */
@@ -74,7 +75,7 @@ export function OrderReview({
         </h3>
         <Link
           href="/panier"
-          className="text-sm font-medium underline underline-offset-4 hover:text-feuille"
+          className="inline-flex min-h-12 items-center px-1 text-base font-medium text-feuille underline decoration-2 underline-offset-4 hover:decoration-4"
         >
           {t("review.edit")}
         </Link>
@@ -147,9 +148,11 @@ export function OrderReview({
         </div>
       </div>
 
-      <p className="mt-3 text-sm text-pierre">
-        {fulfillment === "pickup" ? t("shippingFree") : t("shippingNote")}
-      </p>
+      {fulfillment !== null ? (
+        <p className="mt-3 text-sm text-pierre">
+          {fulfillment === "pickup" ? t("shippingFree") : t("shippingNote")}
+        </p>
+      ) : null}
       <p className="mt-2 text-sm text-pierre">{t("review.paymentNote")}</p>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * "Installer l'application", on /admin only.
@@ -165,7 +166,7 @@ export function InstallHint(): React.JSX.Element | null {
           <button
             type="button"
             onClick={install}
-            className="tap mt-4 inline-flex items-center justify-center rounded-full bg-feuille px-5 py-2 text-sm font-semibold text-chaux"
+            className={`${buttonClass("primary")} mt-4`}
           >
             {t("install.button")}
           </button>
@@ -186,7 +187,7 @@ export function InstallHint(): React.JSX.Element | null {
         <button
           type="button"
           onClick={dismiss}
-          className="tap mt-3 inline-flex items-center text-sm font-medium text-pierre underline underline-offset-4"
+          className={`${buttonClass("quiet")} mt-3`}
         >
           {t("install.dismiss")}
         </button>

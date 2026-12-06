@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { leadsHref, type LeadsQuery } from "@/components/admin/leads/query";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * The CSV download, and the sentence that says what is in it.
@@ -36,7 +37,7 @@ export function ExportLink({ query }: { query: LeadsQuery }): React.JSX.Element 
     <div className="mt-4 rounded-card border border-filet bg-chaux px-4 py-4">
       <a
         href={leadsHref(query, "/admin/leads/export")}
-        className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+        className={buttonClass("primary", { full: true })}
       >
         {t("export.button")}
       </a>

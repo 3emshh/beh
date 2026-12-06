@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   createPiece,
   updatePiece,
@@ -12,7 +12,10 @@ import {
   type ProductActionResult,
   type ProductField,
 } from "@/lib/admin/product-actions";
+import { BusyLabel, ErrorList, buttonClass } from "@/components/ui/controls";
+import { useBusyAction } from "@/components/ui/use-busy-action";
 import { useProductActionErrorText } from "./error-text";
+import { checkPrice } from "./checks";
 import { CheckboxField, FormSection, NumberField, TextAreaField, TextField } from "./fields";
 import { PhotoUpload } from "./photo-upload";
 import { emptyVariantRow, firstDuplicateRow, VariantEditor, type VariantRow } from "./variant-editor";
@@ -78,11 +81,14 @@ export function PieceForm({
   // Bumped once per REFUSED save, and the only trigger of the scroll effect
   // below. See the comment there.
   const [refusals, setRefusals] = useState(0);
-  const [isPending, startTransition] = useTransition();
+  // Spinner first, then the save (ronde 4); `busy` covers both.
+  const save = useBusyAction();
+  const isPending = save.busy;
   // Lifted out of PhotoUpload: saving while a photo is still on its way would
   // post the image list without it and confirm the save anyway.
   const [photoBusy, setPhotoBusy] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const formId = useId();
 
   // A refusal has to be VISIBLE. The sentence under the button says something
   // went wrong; this puts the thing that went wrong back on the screen. She
@@ -169,7 +175,7 @@ export function PieceForm({
       images: values.images.map((url) => ({ url })),
     };
 
-    startTransition(async () => {
+    save.run(async () => {
       let result: ProductActionResult;
       try {
         result =
@@ -204,6 +210,7 @@ export function PieceForm({
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
+        if (isPending || photoBusy) return;
         submit();
       }}
     >
@@ -252,6 +259,7 @@ export function PieceForm({
           value={values.price}
           onChange={(value) => set("price", value)}
           error={fields.price}
+          check={(value) => checkPrice(value, t("errors.invalidPrice"))}
         />
       </FormSection>
 
@@ -296,36 +304,41 @@ export function PieceForm({
         dir="rtl"
       />
 
-      <div className="mt-6 flex flex-col gap-2">
+      <div className="mt-8 flex flex-col gap-3">
         <button
           type="submit"
-          disabled={isPending || photoBusy}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
+          // aria-disabled, never disabled: the button keeps the focus while it
+          // saves, and the submit handler refuses a second save.
+          aria-disabled={isPending || photoBusy ? true : undefined}
+          aria-describedby={photoBusy ? `${formId}-photo-wait` : undefined}
+          className={buttonClass("primary", { large: true, full: true })}
         >
-          {isPending ? t("form.saving") : t("form.save")}
+          <BusyLabel busy={isPending} label={t("form.save")} busyLabel={t("form.saving")} />
         </button>
         {/* A disabled button with no reason reads as broken. */}
         {photoBusy ? (
-          <p className="text-sm leading-relaxed text-pierre">{t("upload.waitForPhoto")}</p>
+          <p id={`${formId}-photo-wait`} className="text-base text-pierre">
+            {t("upload.waitForPhoto")}
+          </p>
         ) : null}
         <Link
           href="/admin/produits"
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
+          className={buttonClass("secondary", { full: true })}
         >
           {tCommon("cancel")}
         </Link>
       </div>
 
-      <p
+      <div
         role="alert"
         aria-live="assertive"
         /* Marks THIS paragraph as the form-level one, so the scroll effect above
            can skip it: it sits under the button, which is where she already is. */
         data-form-alert=""
-        className="mt-3 min-h-5 text-sm font-medium text-rouge"
+        className="mt-3 min-h-6"
       >
-        {formError ?? ""}
-      </p>
+        <ErrorList messages={formError ? [formError] : []} className="" />
+      </div>
     </form>
   );
 }

@@ -6,6 +6,7 @@ import { formatDzPhone } from "@/lib/dz/phone";
 import type { OrderView } from "@/lib/checkout/order-lookup";
 import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
 import { SHOP } from "@/lib/shop-info";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * The confirmation of one order, rendered on the server.
@@ -351,7 +352,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
         </p>
         <Link
           href="/"
-          className="tap mt-5 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
+          className={`${buttonClass("secondary")} mt-5`}
         >
           {t("backToShop")}
         </Link>

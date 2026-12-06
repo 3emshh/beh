@@ -99,7 +99,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                     </p>
                     <Link
                       href="/fr"
-                      className="text-xs font-medium text-feuille underline decoration-ligne underline-offset-4"
+                      className="inline-flex min-h-12 items-center text-sm font-medium text-feuille underline decoration-ligne underline-offset-4"
                     >
                       {t("nav.backToShop")}
                     </Link>

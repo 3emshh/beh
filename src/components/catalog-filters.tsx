@@ -39,16 +39,18 @@ type ChipProps = {
 };
 
 function Chip({ href, active, children }: ChipProps) {
+  // The tile of ronde 4 (Registre), as a link: same edge, same chosen state as
+  // a size on a product page.
   const tone = active
-    ? "bg-encre text-chaux"
-    : "border border-filet bg-chaux text-encre hover:bg-chaux-ombree";
+    ? "border-feuille bg-feuille text-chaux"
+    : "border-ligne bg-chaux text-encre hover:bg-chaux-ombree";
   return (
     <Link
       href={href}
       // aria-current tells a screen reader which chip is on; the filled style
       // says the same thing to everyone else.
       aria-current={active ? "true" : undefined}
-      className={`tap inline-flex items-center rounded-full px-4 py-1 text-base font-medium transition-colors ${tone}`}
+      className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border-2 px-3 text-base font-semibold ${tone}`}
     >
       {children}
     </Link>
@@ -73,12 +75,12 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
 
       {facets.categories.length > 0 && (
         <div className="mt-3">
-          <h3 id="catalog-filter-category" className="text-sm font-medium text-pierre">
+          <h3 id="catalog-filter-category" className="text-base font-semibold text-encre">
             {t("filters.category")}
           </h3>
           <ul
             aria-labelledby="catalog-filter-category"
-            className="mt-2 flex flex-wrap items-center gap-2"
+            className="mt-2 flex flex-wrap items-center gap-3"
           >
             <li>
               <Chip
@@ -110,12 +112,12 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
 
       {facets.sizes.length > 0 && (
         <div className="mt-4">
-          <h3 id="catalog-filter-size" className="text-sm font-medium text-pierre">
+          <h3 id="catalog-filter-size" className="text-base font-semibold text-encre">
             {t("filters.size")}
           </h3>
           <ul
             aria-labelledby="catalog-filter-size"
-            className="mt-2 flex flex-wrap items-center gap-2"
+            className="mt-2 flex flex-wrap items-center gap-3"
           >
             <li>
               <Chip
@@ -150,7 +152,7 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
           <span className="text-pierre">{t("filters.applied")}</span>
           <Link
             href={basePath}
-            className="tap inline-flex items-center font-medium text-feuille underline underline-offset-4"
+            className="inline-flex min-h-12 items-center px-1 font-medium text-feuille underline decoration-2 underline-offset-4 hover:decoration-4"
           >
             {t("filters.clear")}
           </Link>

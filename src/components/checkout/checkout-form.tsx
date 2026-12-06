@@ -5,12 +5,20 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { useCheckoutErrorText } from "@/components/checkout/error-messages";
 import {
-  ErrorList,
   FormSection,
   SelectField,
   TextAreaField,
   TextField,
 } from "@/components/checkout/fields";
+import {
+  BusyLabel,
+  CheckboxRow,
+  ErrorList,
+  FieldError,
+  RadioRow,
+  buttonClass,
+} from "@/components/ui/controls";
+import { afterPaint } from "@/components/ui/use-busy-action";
 import { OrderReview } from "@/components/checkout/order-review";
 import { Link, useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -71,7 +79,7 @@ function CheckoutSkeleton({ label }: { label: string }) {
           >
             <div className="h-4 w-24 rounded-full bg-chaux-ombree" />
             <div className="mt-3 h-6 w-2/3 rounded-full bg-chaux-ombree" />
-            <div className="mt-4 h-11 w-full rounded-card bg-chaux-ombree" />
+            <div className="mt-4 h-12 w-full rounded-control bg-chaux-ombree" />
           </div>
         ))}
       </div>
@@ -90,16 +98,10 @@ function EmptyCheckout() {
       </h2>
       <p className="mt-2 text-pierre">{t("emptyCart")}</p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Link
-          href="/friperie"
-          className="tap inline-flex items-center justify-center rounded-full bg-feuille px-5 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
-        >
+        <Link href="/friperie" className={buttonClass("primary")}>
           {tCart("empty.friperie")}
         </Link>
-        <Link
-          href="/pret-a-porter"
-          className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
-        >
+        <Link href="/pret-a-porter" className={buttonClass("secondary")}>
           {tCart("empty.pretAPorter")}
         </Link>
       </div>
@@ -111,8 +113,9 @@ function EmptyCheckout() {
  * The checkout form.
  *
  * Sequence imposed by the client, and visible as five sections (four for a
- * pickup) that stay open: pickup or delivery first, pickup preselected because
- * it is the default of the shop; then the destination, whose price shows the
+ * pickup) that stay open: pickup or delivery first, nothing preselected (ronde
+ * 4, as GOV.UK advises: a preselected answer is easily sent unread), pickup
+ * listed first and opening on "Gratuit"; then the destination, whose price shows the
  * instant a wilaya is picked; then the contact details; then a separate,
  * unticked consent box; then the recap and the confirm button.
  *
@@ -135,7 +138,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
   const uid = useId();
   const fieldId = (name: string) => `${uid}-${name}`;
 
-  const [fulfillment, setFulfillment] = useState<Fulfillment>("pickup");
+  const [fulfillment, setFulfillment] = useState<Fulfillment | null>(null);
   const [wilayaCode, setWilayaCode] = useState("");
   const [communeCode, setCommuneCode] = useState("");
   const [communes, setCommunes] = useState<CommuneOptionDto[]>([]);
@@ -231,11 +234,14 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
     );
   }, [communes, locale]);
 
-  const shippingDzd = isDelivery
-    ? shippingOverride !== null && shippingOverride.code === wilayaCode
-      ? shippingOverride.priceDzd
-      : (selectedWilaya?.priceDzd ?? null)
-    : 0;
+  const shippingDzd =
+    fulfillment === null
+      ? null
+      : isDelivery
+        ? shippingOverride !== null && shippingOverride.code === wilayaCode
+          ? shippingOverride.priceDzd
+          : (selectedWilaya?.priceDzd ?? null)
+        : 0;
 
   function fieldError(field: keyof FieldErrors): string | null {
     const codes = errors?.[field];
@@ -253,6 +259,33 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
     setErrorSeq((sequence) => sequence + 1);
   }
 
+  /** Replace the errors of one field, leaving the others as they are. */
+  function setFieldErrors(field: keyof FieldErrors, codes: string[] | null) {
+    setErrors((previous) => {
+      const next: FieldErrors = { ...(previous ?? {}) };
+      if (codes === null) delete next[field];
+      else next[field] = codes;
+      return next;
+    });
+  }
+
+  /**
+   * The phone is checked when it is left: a wrong number is said at once, an
+   * empty field only on sending (design/ronde-0/plan.md, ronde 4). Once shown,
+   * the error goes as soon as the number is right.
+   */
+  function checkPhoneOnBlur() {
+    if (phone.trim() === "") return;
+    setFieldErrors("phone", normalizeDzPhone(phone) === null ? ["errors.invalidPhone"] : null);
+  }
+
+  function changePhone(value: string) {
+    setPhone(value);
+    if (errors?.phone !== undefined && normalizeDzPhone(value) !== null) {
+      setFieldErrors("phone", null);
+    }
+  }
+
   /**
    * Courtesy checks only. The server validates everything again and has the
    * last word on stock, prices and shipping; this only avoids a round trip for
@@ -260,9 +293,10 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
    */
   function validateLocally(): FieldErrors | null {
     const next: FieldErrors = {};
-    if (firstName.trim() === "") next.firstName = ["errors.required"];
-    if (lastName.trim() === "") next.lastName = ["errors.required"];
-    if (phone.trim() === "") next.phone = ["errors.required"];
+    if (fulfillment === null) next.fulfillment = ["errors.missingFulfillment"];
+    if (firstName.trim() === "") next.firstName = ["errors.missingFirstName"];
+    if (lastName.trim() === "") next.lastName = ["errors.missingLastName"];
+    if (phone.trim() === "") next.phone = ["errors.missingPhone"];
     else if (normalizeDzPhone(phone) === null) {
       next.phone = ["errors.invalidPhone"];
     }
@@ -285,12 +319,15 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
     if (phase !== "idle") return;
 
     const local = validateLocally();
-    if (local !== null) {
-      showErrors(local);
+    if (local !== null || fulfillment === null) {
+      showErrors(local ?? { fulfillment: ["errors.missingFulfillment"] });
       return;
     }
 
+    // Spinner first, then the request: the button shows it is working before
+    // the network is touched (ronde 4).
     setPhase("submitting");
+    await afterPaint();
 
     let result;
     try {
@@ -379,15 +416,16 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
         </div>
       ) : null}
 
-      <p className="mt-4 text-sm text-pierre">{t("requiredHint")}</p>
-
       {/* Step 1 - pickup or delivery. A real fieldset/legend with two radios:
           arrow keys move between them and the group is announced once. */}
       {/* The card is the wrapper, not the fieldset: a bordered fieldset makes
           the browser punch its legend through the top border, which a two-line
           legend inside a rounded card renders as a broken frame. */}
       <div className="mt-4 rounded-card border border-filet bg-chaux p-5 sm:p-6">
-        <fieldset className="min-w-0">
+        <fieldset
+          className="min-w-0"
+          aria-describedby={fieldError("fulfillment") ? fieldId("fulfillment-error") : undefined}
+        >
           <legend className="w-full p-0">
             <span className="block text-sm font-medium text-pierre">
               {stepLabel("fulfillment")}
@@ -397,60 +435,47 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
             </span>
           </legend>
 
-          <div className="mt-4 grid gap-3">
-            {/* The keys are read eagerly: next-intl types them as a union, so a
-                key built inside the loop would not type-check. */}
+          <FieldError
+            id={fieldId("fulfillment-error")}
+            message={fieldError("fulfillment")}
+            className="mt-3"
+          />
+
+          {/* Two rows, each with its conditions written out: the customer sees
+              what pickup and delivery cost before she chooses, which a
+              segmented control showing only the chosen side would hide. The
+              keys are read eagerly: next-intl types them as a union, so a key
+              built inside the loop would not type-check. */}
+          <div className="mt-3 space-y-2">
             {[
               {
                 value: "pickup" as const,
                 label: t("fulfillment.pickup.label"),
-                badge: t("fulfillment.pickup.badge"),
                 description: t("fulfillment.pickup.description"),
               },
               {
                 value: "delivery" as const,
                 label: t("fulfillment.delivery.label"),
-                badge: t("fulfillment.delivery.badge"),
                 description: t("fulfillment.delivery.description"),
               },
-            ].map((option) => {
-              const active = fulfillment === option.value;
-              return (
-                <label
-                  key={option.value}
-                  className={`tap flex cursor-pointer items-start gap-3 rounded-card border p-4 text-start transition-colors ${
-                    active
-                      ? "border-feuille bg-feuille-pale"
-                      : "border-ligne bg-chaux hover:bg-chaux-ombree"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="fulfillment"
-                    value={option.value}
-                    checked={active}
-                    onChange={() => setFulfillment(option.value)}
-                    className="mt-1 size-5 shrink-0 accent-feuille"
-                  />
-                  <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <span className="text-base font-semibold">
-                        {option.label}
-                      </span>
-                      <span className="rounded-full border border-filet bg-chaux px-2 py-0.5 text-xs font-medium text-pierre">
-                        {option.badge}
-                      </span>
-                    </span>
-                    <span className="mt-1 block text-sm text-pierre">
-                      {option.description}
-                    </span>
-                  </span>
-                </label>
-              );
-            })}
+            ].map((option, index) => (
+              <RadioRow
+                key={option.value}
+                id={index === 0 ? fieldId("fulfillment") : undefined}
+                name="fulfillment"
+                value={option.value}
+                checked={fulfillment === option.value}
+                onChange={() => {
+                  setFulfillment(option.value);
+                  setFieldErrors("fulfillment", null);
+                }}
+                label={option.label}
+                description={option.description}
+                descriptionId={fieldId(`fulfillment-${option.value}`)}
+                className="py-3"
+              />
+            ))}
           </div>
-
-          <ErrorList messages={fieldErrorList("fulfillment")} />
         </fieldset>
       </div>
 
@@ -567,7 +592,8 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
           id={fieldId("phone")}
           label={t("phone")}
           value={phone}
-          onChange={setPhone}
+          onChange={changePhone}
+          onBlur={checkPhoneOnBlur}
           required
           type="tel"
           // A phone number is typed and read left to right on /ar too: without
@@ -583,6 +609,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
           maxLength={32}
           hint={t("phoneHint")}
           error={fieldError("phone")}
+          className="max-w-[16rem] text-start"
         />
 
         {isDelivery ? (
@@ -608,22 +635,16 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
         stepLabel={stepLabel("consent")}
         title={t("steps.consent")}
       >
-        <label className="mt-4 flex cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            name="marketingConsent"
-            checked={marketingConsent}
-            onChange={(event) => setMarketingConsent(event.target.checked)}
-            className="mt-1 size-5 shrink-0 accent-feuille"
-          />
-          <span className="min-w-0">
-            <span className="block text-base">{t("consent.label")}</span>
-            {/* consent.note already opens on "Facultatif." in both languages. */}
-            <span className="mt-1 block text-sm text-pierre">
-              {t("consent.note")}
-            </span>
-          </span>
-        </label>
+        {/* consent.note already opens on "Facultatif." in both languages. */}
+        <CheckboxRow
+          name="marketingConsent"
+          checked={marketingConsent}
+          onChange={(event) => setMarketingConsent(event.target.checked)}
+          label={<span className="font-normal">{t("consent.label")}</span>}
+          description={t("consent.note")}
+          descriptionId={fieldId("consent-note")}
+          className="mt-4"
+        />
       </FormSection>
 
       {/* Step 5 - review and confirm. */}
@@ -645,15 +666,17 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
 
         <ErrorList id={fieldId("form-error")} messages={fieldErrorList("form")} />
 
+        {/* aria-disabled, never disabled: the button keeps the focus while it
+            works, and handleSubmit refuses a second order. */}
         <button
           type="submit"
-          disabled={phase !== "idle"}
+          aria-disabled={phase !== "idle" ? true : undefined}
           aria-describedby={
             fieldErrorList("form").length > 0 ? fieldId("form-error") : undefined
           }
-          className="tap mt-6 inline-flex w-full items-center justify-center rounded-full bg-feuille px-6 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
+          className={`${buttonClass("primary", { large: true, full: true })} mt-6`}
         >
-          {phase === "idle" ? t("submit") : t("submitting")}
+          <BusyLabel busy={phase !== "idle"} label={t("submit")} busyLabel={t("submitting")} />
         </button>
 
         {/* Next to the button, the two things that decide whether she dares to

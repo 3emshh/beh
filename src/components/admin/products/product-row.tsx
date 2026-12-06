@@ -7,6 +7,7 @@ import { formatDzd } from "@/lib/money";
 import { labelled } from "@/lib/punctuation";
 import { routing } from "@/i18n/routing";
 import { ActiveToggle } from "./active-toggle";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * One product in the list: photo, name, price, what kind it is, its stock (a
@@ -101,7 +102,7 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
       <div className="mt-3 flex flex-col gap-2">
         <Link
           href={`/admin/produits/${item.id}`}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-4 py-2 text-sm font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+          className={buttonClass("secondary", { full: true })}
         >
           {t("card.edit")}
         </Link>

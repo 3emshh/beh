@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { ErrorList, buttonClass, inputClass } from "@/components/ui/controls";
 
 /**
  * The size × colour × stock editor. PIECES ONLY.
@@ -71,8 +72,9 @@ export function firstDuplicateRow(rows: readonly VariantRow[]): number {
   return -1;
 }
 
-const CELL_CLASS =
-  "tap w-full rounded-2xl border border-ligne bg-chaux px-3 py-2 text-base text-encre";
+/** The ronde 4 field; a duplicate line marks both of its inputs. */
+const cellClass = (invalid: boolean) => inputClass(invalid);
+const CELL_LABEL = "block text-base font-semibold text-encre";
 
 export function VariantEditor({
   rows,
@@ -105,9 +107,9 @@ export function VariantEditor({
               duplicate === index ? "border-rouge" : "border-filet"
             }`}
           >
-            <div className="flex gap-2">
-              <label className="flex-1">
-                <span className="block text-xs font-medium text-pierre">{t("variantSize")}</span>
+            <div className="flex flex-wrap gap-3">
+              <label className="min-w-[8rem] flex-1">
+                <span className={CELL_LABEL}>{t("variantSize")}</span>
                 <input
                   type="text"
                   value={row.size}
@@ -116,11 +118,11 @@ export function VariantEditor({
                   autoComplete="off"
                   aria-invalid={duplicate === index ? true : undefined}
                   onChange={(event) => update(index, { size: event.target.value })}
-                  className={CELL_CLASS}
+                  className={cellClass(duplicate === index)}
                 />
               </label>
-              <label className="flex-1">
-                <span className="block text-xs font-medium text-pierre">{t("variantColor")}</span>
+              <label className="min-w-[8rem] flex-1">
+                <span className={CELL_LABEL}>{t("variantColor")}</span>
                 <input
                   type="text"
                   value={row.color}
@@ -129,14 +131,14 @@ export function VariantEditor({
                   autoComplete="off"
                   aria-invalid={duplicate === index ? true : undefined}
                   onChange={(event) => update(index, { color: event.target.value })}
-                  className={CELL_CLASS}
+                  className={cellClass(duplicate === index)}
                 />
               </label>
             </div>
 
-            <div className="mt-2 flex items-end gap-2">
+            <div className="mt-3 flex flex-wrap items-end gap-3">
               <label className="w-28">
-                <span className="block text-xs font-medium text-pierre">{t("variantStock")}</span>
+                <span className={CELL_LABEL}>{t("variantStock")}</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -145,14 +147,14 @@ export function VariantEditor({
                   disabled={disabled}
                   autoComplete="off"
                   onChange={(event) => update(index, { stockQty: event.target.value })}
-                  className={CELL_CLASS}
+                  className={`${cellClass(false)} tabular-nums`}
                 />
               </label>
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange(rows.filter((_, position) => position !== index))}
-                className="tap ms-auto inline-flex items-center rounded-full border border-ligne bg-chaux px-4 text-sm font-medium text-feuille transition-colors hover:bg-chaux-ombree disabled:text-pierre"
+                className={`${buttonClass("quiet")} ms-auto`}
               >
                 {t("removeVariant")}
               </button>
@@ -165,16 +167,19 @@ export function VariantEditor({
         type="button"
         disabled={disabled}
         onClick={() => onChange([...rows, emptyVariantRow()])}
-        className="tap mt-3 inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:text-pierre"
+        className={`${buttonClass("secondary", { full: true })} mt-4`}
       >
         {t("addVariant")}
       </button>
 
       {/* The duplicate message wins: it is about a line she can see, while the
           field-level error may be about the list as a whole. */}
-      <p role="alert" className="mt-2 min-h-5 text-sm font-medium text-rouge">
-        {duplicate >= 0 ? t("duplicateVariant") : (error ?? "")}
-      </p>
+      <div role="alert" className="mt-2 min-h-6">
+        <ErrorList
+          messages={duplicate >= 0 ? [t("duplicateVariant")] : error ? [error] : []}
+          className=""
+        />
+      </div>
     </div>
   );
 }

@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useState } from "react";
+import { BusyLabel, ErrorList, buttonClass } from "@/components/ui/controls";
+import { useBusyAction } from "@/components/ui/use-busy-action";
 import { setMarketingConsent, type ConsentActionResult } from "@/lib/admin/lead-actions";
 import { labelled } from "@/lib/punctuation";
 
@@ -39,15 +41,18 @@ export function ConsentToggle({
   const router = useRouter();
 
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  // Spinner first, then the change (ronde 4).
+  const action = useBusyAction();
+  const isPending = action.busy;
 
   const next = !marketingConsent;
   const label = next ? t("grant") : t("revoke");
 
   function submit() {
+    if (isPending) return;
     setError(null);
 
-    startTransition(async () => {
+    action.run(async () => {
       let result: ConsentActionResult;
       try {
         result = await setMarketingConsent(customerId, next);
@@ -77,22 +82,18 @@ export function ConsentToggle({
     >
       <button
         type="submit"
-        disabled={isPending}
+        aria-disabled={isPending ? true : undefined}
         aria-label={`${labelled(label, "fr")}${customerName}`}
-        className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
-          next
-            ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
-            : "border-encre bg-chaux-ombree text-encre hover:bg-filet"
-        }`}
+        className={buttonClass("secondary", { full: true })}
       >
-        {isPending ? t("saving") : label}
+        <BusyLabel busy={isPending} label={label} busyLabel={t("saving")} />
       </button>
-      <p className="mt-1 text-xs leading-relaxed text-pierre">
+      <p className="mt-1 text-sm text-pierre">
         {next ? t("grantHint") : t("revokeHint")}
       </p>
-      <p role="alert" className="min-h-5 text-xs font-medium text-rouge">
-        {error ?? ""}
-      </p>
+      <div role="alert" className="min-h-6">
+        <ErrorList messages={error ? [error] : []} className="mt-1" />
+      </div>
     </form>
   );
 }

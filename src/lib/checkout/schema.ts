@@ -61,11 +61,11 @@ const optionalText = () => z.string().trim().nullable();
 
 export const checkoutInputSchema = z
   .object({
-    fulfillment: z.enum(["pickup", "delivery"], "errors.required"),
-    firstName: z.string().trim().min(1, "errors.required").max(80, "errors.required"),
-    lastName: z.string().trim().min(1, "errors.required").max(80, "errors.required"),
+    fulfillment: z.enum(["pickup", "delivery"], "errors.missingFulfillment"),
+    firstName: z.string().trim().min(1, "errors.missingFirstName").max(80, "errors.required"),
+    lastName: z.string().trim().min(1, "errors.missingLastName").max(80, "errors.required"),
     /** Free-form here; normalised and format-checked inside the action. */
-    phone: z.string().trim().min(1, "errors.required"),
+    phone: z.string().trim().min(1, "errors.missingPhone"),
     /** Required when fulfillment === "delivery" (see the superRefine below). */
     wilayaCode: optionalText(),
     /** Commune PRIMARY KEY (5 digits), not its name. */

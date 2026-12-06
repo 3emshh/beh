@@ -1,35 +1,57 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
+import {
+  CheckboxRow,
+  ChoiceTile,
+  FieldError,
+  HINT_CLASS,
+  LABEL_CLASS,
+  LEGEND_CLASS,
+  inputClass,
+} from "@/components/ui/controls";
 
 /**
- * The field primitives both product forms are built from.
+ * The field primitives both product forms are built from, on the building
+ * blocks of ronde 4 (src/components/ui/controls.tsx).
  *
  * Shared LOOK, not shared logic: the lot form and the piece form are two
  * separate components with two separate server actions (a lot has no size, a
  * piece has no weight, and no hidden `kind` field decides which). What they do
- * share is what a field looks like under a thumb — a real <label>, a 44 px
- * target, a 16 px font so iOS does not zoom on focus, and the error sentence
- * directly under the input rather than in a banner at the top of the page.
+ * share is what a field looks like under a thumb: a real <label>, a 48 px
+ * target, a font of at least 16 px so iOS does not zoom on focus, and the error
+ * sentence at the field (label, hint, error, input) rather than in a banner at
+ * the top of the page.
+ *
+ * A field may take a `check`: it runs when the field is left, on a value that
+ * is not empty, so a wrong price shows at once and an empty field waits for the
+ * save. The server checks everything again and has the last word.
  *
  * Every input is controlled by the form's own state: the forms submit through a
  * server action with a typed object, not through FormData, because the variant
  * editor and the photo list are arrays and a flat FormData would flatten them.
  */
 
-const INPUT_CLASS =
-  "tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre";
+type Check = (value: string) => string | undefined;
 
-const INVALID_CLASS = "border-rouge";
+/** The error to show: the server's, else the one found when the field was left. */
+function useBlurCheck(value: string, check: Check | undefined) {
+  const [local, setLocal] = useState<string | undefined>(undefined);
+  return {
+    local,
+    onBlur: () => {
+      if (!check || value.trim() === "") return;
+      setLocal(check(value));
+    },
+    /** Once shown, the error goes as soon as the value is right. */
+    onValue: (next: string) => {
+      if (local !== undefined && check && check(next) === undefined) setLocal(undefined);
+    },
+  };
+}
 
-/** Red sentence under a field, and the id so the input can point at it. */
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} className="mt-1 text-sm font-medium text-rouge">
-      {message}
-    </p>
-  );
+function describe(...ids: (string | null)[]): string | undefined {
+  return ids.filter(Boolean).join(" ") || undefined;
 }
 
 export function TextField({
@@ -37,6 +59,7 @@ export function TextField({
   value,
   onChange,
   error,
+  check,
   dir,
   maxLength,
   autoComplete = "off",
@@ -49,6 +72,7 @@ export function TextField({
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  check?: Check;
   /** "rtl" for the Arabic name and description. */
   dir?: "ltr" | "rtl";
   maxLength?: number;
@@ -61,17 +85,20 @@ export function TextField({
   const id = useId();
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
+  const blur = useBlurCheck(value, check);
+  const shown = error ?? blur.local;
 
   return (
-    <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-encre">
+    <div className="mt-6">
+      <label htmlFor={id} className={LABEL_CLASS}>
         {label}
       </label>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-xs text-pierre">
+        <span id={hintId} className={HINT_CLASS}>
           {hint}
-        </p>
+        </span>
       ) : null}
+      <FieldError id={errorId} message={shown} />
       <input
         id={id}
         type="text"
@@ -82,14 +109,15 @@ export function TextField({
         maxLength={maxLength}
         inputMode={inputMode}
         autoComplete={autoComplete}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={[error ? errorId : null, hint ? hintId : null]
-          .filter(Boolean)
-          .join(" ") || undefined}
-        onChange={(event) => onChange(event.target.value)}
-        className={`${INPUT_CLASS} ${error ? INVALID_CLASS : ""}`}
+        aria-invalid={shown ? true : undefined}
+        aria-describedby={describe(hint ? hintId : null, shown ? errorId : null)}
+        onChange={(event) => {
+          onChange(event.target.value);
+          blur.onValue(event.target.value);
+        }}
+        onBlur={blur.onBlur}
+        className={inputClass(Boolean(shown))}
       />
-      <FieldError id={errorId} message={error} />
     </div>
   );
 }
@@ -125,10 +153,11 @@ export function TextAreaField({
   const errorId = `${id}-error`;
 
   return (
-    <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-encre">
+    <div className="mt-6">
+      <label htmlFor={id} className={LABEL_CLASS}>
         {label}
       </label>
+      <FieldError id={errorId} message={error} />
       <textarea
         id={id}
         dir={dir}
@@ -140,17 +169,14 @@ export function TextAreaField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className={`mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre ${
-          error ? INVALID_CLASS : ""
-        }`}
+        className={inputClass(Boolean(error))}
       />
-      <FieldError id={errorId} message={error} />
     </div>
   );
 }
 
 /**
- * A whole-number field with a numeric keypad and, above it, one-tap chips for
+ * A whole-number field with a numeric keypad and, above it, one-tap tiles for
  * the values she uses every day (3 / 5 / 10 kg).
  *
  * `inputMode="numeric"` rather than `type="number"`: the spinner arrows are
@@ -162,6 +188,7 @@ export function NumberField({
   value,
   onChange,
   error,
+  check,
   hint,
   presets,
   suffix,
@@ -171,45 +198,50 @@ export function NumberField({
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  check?: Check;
   hint?: string;
   /** One-tap values, e.g. ["3", "5", "10"]. */
   presets?: readonly string[];
-  /** Unit shown after the chips, e.g. "kg" or "DA". */
+  /** Unit shown in the tiles, e.g. "kg" or "DA". */
   suffix?: string;
   disabled?: boolean;
 }) {
   const id = useId();
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
+  const blur = useBlurCheck(value, check);
+  const shown = error ?? blur.local;
+
+  const set = (next: string) => {
+    onChange(next);
+    blur.onValue(next);
+  };
 
   return (
-    <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-encre">
+    <div className="mt-6">
+      <label htmlFor={id} className={LABEL_CLASS}>
         {label}
       </label>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-xs text-pierre">
+        <span id={hintId} className={HINT_CLASS}>
           {hint}
-        </p>
+        </span>
       ) : null}
+      <FieldError id={errorId} message={shown} />
 
       {presets && presets.length > 0 ? (
-        <div className="mt-2 flex flex-wrap gap-2">
+        // Shortcuts that fill the field below; the field stays the one value.
+        <div role="group" aria-label={label} className="mt-3 flex flex-wrap gap-3">
           {presets.map((preset) => (
-            <button
+            <ChoiceTile
               key={preset}
-              type="button"
+              name={`${id}-preset`}
+              value={preset}
+              checked={value === preset}
               disabled={disabled}
-              aria-pressed={value === preset}
-              onClick={() => onChange(preset)}
-              className={`tap inline-flex items-center rounded-full border px-4 text-sm font-medium transition-colors ${
-                value === preset
-                  ? "border-feuille bg-feuille text-chaux"
-                  : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
-              }`}
-            >
-              {suffix ? `${preset} ${suffix}` : preset}
-            </button>
+              onChange={() => set(preset)}
+              label={suffix ? `${preset} ${suffix}` : preset}
+            />
           ))}
         </div>
       ) : null}
@@ -222,20 +254,18 @@ export function NumberField({
         value={value}
         disabled={disabled}
         maxLength={9}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={[error ? errorId : null, hint ? hintId : null]
-          .filter(Boolean)
-          .join(" ") || undefined}
-        onChange={(event) => onChange(event.target.value)}
-        className={`${INPUT_CLASS} ${error ? INVALID_CLASS : ""}`}
+        aria-invalid={shown ? true : undefined}
+        aria-describedby={describe(hint ? hintId : null, shown ? errorId : null)}
+        onChange={(event) => set(event.target.value)}
+        onBlur={blur.onBlur}
+        className={`${inputClass(Boolean(shown))} max-w-[10rem] tabular-nums`}
       />
-      <FieldError id={errorId} message={error} />
     </div>
   );
 }
 
 /**
- * One choice among a few, as chips rather than a <select>: a native select on a
+ * One choice among a few, as tiles rather than a <select>: a native select on a
  * phone opens a wheel she has to scroll and confirm, for four values that fit on
  * one line. Radio semantics are kept for the screen reader.
  */
@@ -258,37 +288,27 @@ export function ChipChoice<T extends string>({
   const errorId = `${id}-error`;
 
   return (
-    <fieldset className="mt-4" aria-describedby={error ? errorId : undefined}>
-      <legend className="text-sm font-medium text-encre">{label}</legend>
-      <div className="mt-2 flex flex-wrap gap-2">
+    <fieldset className="mt-6" aria-describedby={error ? errorId : undefined}>
+      <legend className={LEGEND_CLASS}>{label}</legend>
+      <FieldError id={errorId} message={error} />
+      <div className="mt-3 flex flex-wrap gap-3">
         {options.map((option) => (
-          <label
+          <ChoiceTile
             key={option.value}
-            className={`tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-medium transition-colors ${
-              value === option.value
-                ? "border-feuille bg-feuille text-chaux"
-                : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
-            }`}
-          >
-            <input
-              type="radio"
-              name={id}
-              value={option.value}
-              checked={value === option.value}
-              disabled={disabled}
-              onChange={() => onChange(option.value)}
-              className="sr-only"
-            />
-            {option.label}
-          </label>
+            name={id}
+            value={option.value}
+            checked={value === option.value}
+            disabled={disabled}
+            onChange={() => onChange(option.value)}
+            label={option.label}
+          />
         ))}
       </div>
-      <FieldError id={errorId} message={error} />
     </fieldset>
   );
 }
 
-/** The "en vente" switch. A plain checkbox with a big label: no custom toggle. */
+/** The "en vente" box. A real checkbox with the whole row as its target. */
 export function CheckboxField({
   label,
   checked,
@@ -300,22 +320,14 @@ export function CheckboxField({
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
-  const id = useId();
-
   return (
-    <div className="mt-4">
-      <label htmlFor={id} className="tap flex items-center gap-3 text-base font-medium text-encre">
-        <input
-          id={id}
-          type="checkbox"
-          checked={checked}
-          disabled={disabled}
-          onChange={(event) => onChange(event.target.checked)}
-          className="size-6 rounded border-ligne accent-feuille"
-        />
-        {label}
-      </label>
-    </div>
+    <CheckboxRow
+      checked={checked}
+      disabled={disabled}
+      onChange={(event) => onChange(event.target.checked)}
+      label={label}
+      className="mt-4"
+    />
   );
 }
 
@@ -329,7 +341,7 @@ export function FormSection({
 }) {
   return (
     <section className="mt-6 rounded-card border border-filet bg-chaux-ombree/40 px-4 py-4">
-      <h2 className="text-base font-semibold text-encre">{title}</h2>
+      <h2 className="text-lg font-semibold text-encre">{title}</h2>
       {children}
     </section>
   );

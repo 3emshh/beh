@@ -30,6 +30,7 @@
  */
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { buttonClass } from "@/components/ui/controls";
 
 export default function AdminError({ reset }: { error: Error; reset: () => void }) {
   const t = useTranslations("admin");
@@ -43,13 +44,13 @@ export default function AdminError({ reset }: { error: Error; reset: () => void 
         <button
           type="button"
           onClick={reset}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+          className={buttonClass("primary", { full: true })}
         >
           {t("common.retry")}
         </button>
         <Link
           href="/admin/login"
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
+          className={buttonClass("secondary", { full: true })}
         >
           {t("error.signIn")}
         </Link>

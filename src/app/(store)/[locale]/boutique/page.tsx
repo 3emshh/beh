@@ -8,6 +8,7 @@ import { ShopDetail, ShopPhoneLine } from "@/components/shop-detail";
 import { routing } from "@/i18n/routing";
 import { buildAlternates } from "@/lib/seo";
 import { SHOP } from "@/lib/shop-info";
+import { buttonClass } from "@/components/ui/controls";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -199,7 +200,7 @@ export default async function BoutiquePage({ params }: Props) {
           href={MAP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="tap mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-encre px-5 py-2 font-semibold text-chaux transition-colors hover:bg-pierre"
+          className={`${buttonClass("primary")} mt-4 max-w-full`}
         >
           {t("mapLink")}
           <ExternalLinkIcon />

@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { QuantityStepper } from "@/components/cart/quantity-stepper";
+import { ChoiceTile, FieldError, LEGEND_CLASS, buttonClass } from "@/components/ui/controls";
 import { cartKey, MAX_QTY } from "@/lib/cart/storage";
 import type { CartPieceInput, VariantOption } from "@/lib/cart/types";
 import { colorLabel, sizeLabel } from "@/lib/display";
@@ -40,6 +41,10 @@ export function AddToCartPiece({
   const [color, setColor] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  // Which choice is missing after a tap on "Ajouter au panier": the button
+  // stays usable and says what to do, instead of sitting greyed out.
+  const [missing, setMissing] = useState<"size" | "color" | null>(null);
+  const uid = useId();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -96,6 +101,7 @@ export function AddToCartPiece({
 
   function chooseSize(next: string) {
     setSize(next);
+    setMissing(null);
     // The colour picked for the previous size may not exist in this one.
     const kept = variantFor(next, color);
     if (kept === null || kept.stockQty === 0) setColor(null);
@@ -104,6 +110,7 @@ export function AddToCartPiece({
 
   function chooseColor(next: string) {
     setColor(next);
+    setMissing(null);
     setQty(1);
   }
 
@@ -127,6 +134,15 @@ export function AddToCartPiece({
   const effectiveQty = Math.min(qty, stepperMax);
 
   function handleAdd() {
+    if (anyStock && (size === null || color === null)) {
+      const which = size === null ? "size" : "color";
+      setMissing(which);
+      // Focus the first choice that can still be taken in the missing group.
+      document
+        .querySelector<HTMLInputElement>(`input[name="${uid}-${which}"]:not(:disabled)`)
+        ?.focus();
+      return;
+    }
     if (selected === null || !available || room === 0) return;
     add(
       {
@@ -151,65 +167,56 @@ export function AddToCartPiece({
     timer.current = setTimeout(() => setAdded(false), CONFIRMATION_MS);
   }
 
-  const optionBase =
-    "tap inline-flex items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors";
-  // Out-of-stock options stay in the list but are truly unusable, not just pale.
-  const optionDisabled =
-    "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-chaux-ombree disabled:text-pierre disabled:line-through";
-
   return (
     <div className="mt-6">
-      <fieldset className="min-w-0">
-        <legend className="text-sm font-medium text-pierre">
-          {t("chooseSize")}
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {sizes.map((value) => {
-            const active = size === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                disabled={!sizeInStock(value)}
-                aria-pressed={active}
-                onClick={() => chooseSize(value)}
-                className={`${optionBase} ${optionDisabled} ${
-                  active
-                    ? "border-feuille bg-feuille text-chaux"
-                    : "border-ligne bg-chaux hover:bg-chaux-ombree"
-                }`}
-              >
-                {sizeLabel(tCatalog, value)}
-              </button>
-            );
-          })}
+      <fieldset
+        className="min-w-0"
+        aria-describedby={missing === "size" ? `${uid}-size-error` : undefined}
+      >
+        <legend className={LEGEND_CLASS}>{t("chooseSize")}</legend>
+        <FieldError
+          id={`${uid}-size-error`}
+          message={missing === "size" ? t("errors.chooseSize") : null}
+        />
+        {/* Radios, not toggle buttons: one size at a time, arrow keys move
+            within the group. A size out of stock stays in the list, struck
+            through and unusable. */}
+        <div className="mt-3 flex flex-wrap gap-3">
+          {sizes.map((value) => (
+            <ChoiceTile
+              key={value}
+              name={`${uid}-size`}
+              value={value}
+              checked={size === value}
+              disabled={!sizeInStock(value)}
+              onChange={() => chooseSize(value)}
+              label={sizeLabel(tCatalog, value)}
+            />
+          ))}
         </div>
       </fieldset>
 
-      <fieldset className="mt-5 min-w-0">
-        <legend className="text-sm font-medium text-pierre">
-          {t("chooseColor")}
-        </legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {colors.map((value) => {
-            const active = color === value;
-            return (
-              <button
-                key={value}
-                type="button"
-                disabled={!colorInStock(value)}
-                aria-pressed={active}
-                onClick={() => chooseColor(value)}
-                className={`${optionBase} ${optionDisabled} ${
-                  active
-                    ? "border-feuille bg-feuille text-chaux"
-                    : "border-ligne bg-chaux hover:bg-chaux-ombree"
-                }`}
-              >
-                {colorLabel(tCatalog, value)}
-              </button>
-            );
-          })}
+      <fieldset
+        className="mt-6 min-w-0"
+        aria-describedby={missing === "color" ? `${uid}-color-error` : undefined}
+      >
+        <legend className={LEGEND_CLASS}>{t("chooseColor")}</legend>
+        <FieldError
+          id={`${uid}-color-error`}
+          message={missing === "color" ? t("errors.chooseColor") : null}
+        />
+        <div className="mt-3 flex flex-wrap gap-3">
+          {colors.map((value) => (
+            <ChoiceTile
+              key={value}
+              name={`${uid}-color`}
+              value={value}
+              checked={color === value}
+              disabled={!colorInStock(value)}
+              onChange={() => chooseColor(value)}
+              label={colorLabel(tCatalog, value)}
+            />
+          ))}
         </div>
       </fieldset>
 
@@ -239,18 +246,20 @@ export function AddToCartPiece({
         <button
           type="button"
           onClick={handleAdd}
-          disabled={!available || full}
+          // Usable until there is truly nothing to add (sold out, or the whole
+          // stock already in the basket); a missing choice is said, not greyed.
+          aria-disabled={!anyStock || full ? true : undefined}
           aria-describedby={
-            !available ? "variant-state" : full ? "variant-limit" : undefined
+            !anyStock ? "variant-state" : full ? "variant-limit" : undefined
           }
-          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-6 py-2 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre sm:flex-none"
+          className={`${buttonClass("primary")} flex-1 sm:flex-none`}
         >
           {t("addToCart")}
         </button>
       </div>
 
       {/* Same wording as the cart page: the whole stock of this combination is
-          already in the basket, which is why the button above is disabled. */}
+          already in the basket, which is why the button above does nothing. */}
       {full ? (
         <p id="variant-limit" className="mt-2 text-sm text-encre">
           {tCart("stockLimit", { count: maxQty })}

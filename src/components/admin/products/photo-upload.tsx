@@ -4,6 +4,10 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useProductActionErrorText } from "./error-text";
+import { PRESS, buttonClass } from "@/components/ui/controls";
+
+/** Move up, move down, remove: 48 px squares on the ronde 4 edge. */
+const ICON_BUTTON = `inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border-2 border-ligne bg-chaux text-lg text-encre hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:border-dashed disabled:text-pierre ${PRESS}`;
 
 /**
  * The photo section of both product forms: take or choose a picture, watch it
@@ -340,13 +344,13 @@ export function PhotoUpload({
                 )}
               </div>
 
-              <div className="flex shrink-0 items-center gap-1">
+              <div className="flex shrink-0 items-center gap-2">
                 <button
                   type="button"
                   disabled={disabled || busy || index === 0}
                   onClick={() => move(index, -1)}
                   aria-label={t("moveUp")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-pierre disabled:text-pierre/50"
+                  className={ICON_BUTTON}
                 >
                   <span aria-hidden="true">&#8593;</span>
                 </button>
@@ -355,7 +359,7 @@ export function PhotoUpload({
                   disabled={disabled || busy || index === urls.length - 1}
                   onClick={() => move(index, 1)}
                   aria-label={t("moveDown")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-pierre disabled:text-pierre/50"
+                  className={ICON_BUTTON}
                 >
                   <span aria-hidden="true">&#8595;</span>
                 </button>
@@ -364,7 +368,7 @@ export function PhotoUpload({
                   disabled={disabled || busy}
                   onClick={() => remove(index)}
                   aria-label={t("removeImage")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-feuille disabled:text-pierre/50"
+                  className={ICON_BUTTON}
                 >
                   <span aria-hidden="true">&#215;</span>
                 </button>
@@ -400,12 +404,13 @@ export function PhotoUpload({
         }}
       />
 
-      <div className="mt-3 flex flex-col gap-2">
+      {/* Both secondary: "Enregistrer" is the one main button of the form. */}
+      <div className="mt-3 flex flex-col gap-3">
         <button
           type="button"
           disabled={disabled || busy || full}
           onClick={() => cameraRef.current?.click()}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
+          className={buttonClass("secondary", { full: true })}
         >
           {t("take")}
         </button>
@@ -413,7 +418,7 @@ export function PhotoUpload({
           type="button"
           disabled={disabled || busy || full}
           onClick={() => chooseRef.current?.click()}
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
+          className={buttonClass("secondary", { full: true })}
         >
           {t("choose")}
         </button>

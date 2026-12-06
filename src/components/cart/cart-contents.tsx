@@ -11,6 +11,7 @@ import { lineMaxQty } from "@/lib/cart/storage";
 import type { CartItem } from "@/lib/cart/types";
 import { colorLabel, sizeLabel } from "@/lib/display";
 import { Price } from "@/components/price";
+import { buttonClass } from "@/components/ui/controls";
 
 /** Both names travel with the line, so switching locale never empties the cart. */
 function itemName(item: CartItem, locale: AppLocale): string {
@@ -30,7 +31,7 @@ function CartSkeleton({ label }: { label: string }) {
             <div className="flex-1 space-y-2 py-1">
               <div className="h-4 w-2/3 rounded-full bg-chaux-ombree" />
               <div className="h-4 w-1/3 rounded-full bg-chaux-ombree" />
-              <div className="h-11 w-32 rounded-full bg-chaux-ombree" />
+              <div className="h-12 w-36 rounded-control bg-chaux-ombree" />
             </div>
           </li>
         ))}
@@ -50,13 +51,13 @@ function EmptyCart() {
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href="/friperie"
-          className="tap inline-flex items-center justify-center rounded-full bg-feuille px-5 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
+          className={buttonClass("primary")}
         >
           {t("empty.friperie")}
         </Link>
         <Link
           href="/pret-a-porter"
-          className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
+          className={buttonClass("secondary")}
         >
           {t("empty.pretAPorter")}
         </Link>
@@ -118,7 +119,7 @@ function CartLine({
           <div className="min-w-0">
             <Link
               href={`/p/${item.slug}`}
-              className="text-base font-medium underline-offset-4 hover:underline"
+              className="inline-flex min-h-12 items-center text-base font-medium underline-offset-4 hover:underline"
             >
               {name}
             </Link>
@@ -164,7 +165,7 @@ function CartLine({
               onRemoved();
             }}
             aria-label={t("removeItem", { name })}
-            className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-pierre underline-offset-4 transition-colors hover:bg-chaux-ombree hover:text-encre"
+            className={buttonClass("quiet")}
           >
             {t("remove")}
           </button>
@@ -234,13 +235,13 @@ export function CartContents() {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/commander"
-                className="tap inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
+                className={buttonClass("primary", { large: true })}
               >
                 {t("checkout")}
               </Link>
               <Link
                 href="/pret-a-porter"
-                className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-6 text-base font-medium transition-colors hover:bg-chaux-ombree"
+                className={buttonClass("secondary")}
               >
                 {t("continueShopping")}
               </Link>
@@ -251,7 +252,7 @@ export function CartContents() {
             <button
               type="button"
               onClick={clear}
-              className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-pierre underline-offset-4 transition-colors hover:bg-chaux-ombree hover:text-encre"
+              className={buttonClass("quiet")}
             >
               {t("clear")}
             </button>

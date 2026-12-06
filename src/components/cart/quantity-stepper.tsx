@@ -24,14 +24,15 @@ export function QuantityStepper(props: {
   const canDecrease = !disabled && value > 1;
   const canIncrease = !disabled && value < max;
 
+  // Inner radius = the group's 8 px minus its 2 px border (DESIGN.md, Shapes).
   const buttonBase =
-    "tap inline-flex items-center justify-center rounded-full text-xl leading-none transition-colors hover:bg-chaux-ombree aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
+    "inline-flex min-h-12 min-w-12 items-center justify-center rounded-tile text-xl leading-none hover:bg-chaux-ombree aria-disabled:cursor-not-allowed aria-disabled:text-ligne aria-disabled:hover:bg-transparent";
 
   return (
     <div
       role="group"
       aria-label={props.quantityLabel}
-      className="inline-flex items-center rounded-full border border-ligne bg-chaux"
+      className="inline-flex items-center rounded-control border-2 border-ligne bg-chaux"
     >
       <button
         type="button"

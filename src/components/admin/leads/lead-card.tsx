@@ -6,6 +6,7 @@ import { formatDate } from "@/lib/dates";
 import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone";
 import { formatDzd } from "@/lib/money";
 import { labelled } from "@/lib/punctuation";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * `213XXXXXXXXX` for tel: / wa.me, or null when the stored number is not
@@ -61,10 +62,10 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
           accessible label, so a screen reader announces "Appeler Amina Bennour"
           rather than the tenth identical "Appeler" of the page. */}
       {international ? (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex gap-3">
           <a
             href={`tel:+${international}`}
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-encre px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre"
+            className={`${buttonClass("secondary")} flex-1`}
           >
             {tOrders("actions.call")}
             <span className="sr-only"> {fullName}</span>
@@ -73,7 +74,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
             href={`https://wa.me/${international}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+            className={`${buttonClass("secondary")} flex-1`}
           >
             {tOrders("actions.whatsapp")}
             <span className="sr-only"> {fullName}</span>

@@ -13,6 +13,7 @@ import {
   parseKindFilter,
   parseSearch,
 } from "@/lib/admin/products";
+import { buttonClass } from "@/components/ui/controls";
 
 /**
  * /admin/produits — the catalogue as the owner sees it.
@@ -91,13 +92,13 @@ export default async function AdminProductsPage({
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/admin/produits/nouveau/lot"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+            className={`${buttonClass("primary")} flex-1`}
           >
             {t("new.lot")}
           </Link>
           <Link
             href="/admin/produits/nouveau/piece"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
+            className={`${buttonClass("secondary")} flex-1`}
           >
             {t("new.piece")}
           </Link>

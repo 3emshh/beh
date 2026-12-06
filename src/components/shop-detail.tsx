@@ -19,6 +19,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { labelled } from "@/lib/punctuation";
 import { isPending, telHref, whatsappHref } from "@/lib/shop-info";
+import { buttonClass } from "@/components/ui/controls";
 
 /** A bare number always reads left-to-right, Arabic pages included. */
 function PhoneNumber({ value }: { value: string }) {
@@ -87,7 +88,7 @@ export function ShopPhoneLine({
       <a
         href={href}
         {...(kind === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="tap inline-flex items-center font-medium text-feuille underline underline-offset-4"
+        className={buttonClass("quiet")}
       >
         <PhoneNumber value={value} />
       </a>

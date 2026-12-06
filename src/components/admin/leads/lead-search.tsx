@@ -6,6 +6,7 @@ import {
   SEARCH_PARAM,
   type LeadsQuery,
 } from "@/components/admin/leads/query";
+import { buttonClass, inputClass } from "@/components/ui/controls";
 
 /**
  * The one search box: a name or a phone number, in any format.
@@ -47,14 +48,14 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
           defaultValue={query.search}
           placeholder={t("search.placeholder")}
           aria-describedby="leads-search-hint"
-          className="tap min-w-0 flex-1 rounded-full border border-ligne bg-chaux px-4 text-base text-encre placeholder:text-pierre"
+          className={`${inputClass(false, { inline: true })} min-w-0 flex-1 placeholder:text-pierre`}
         />
         {/* Icon-only, with the label read out by a screen reader: at 320 px a
             button spelling "Rechercher une cliente" would leave the input
-            barely wider than the placeholder. Still 44 px square. */}
+            barely wider than the placeholder. Still 48 px square. */}
         <button
           type="submit"
-          className="tap flex shrink-0 items-center justify-center rounded-full bg-encre px-4 text-chaux transition-colors hover:bg-pierre"
+          className={`${buttonClass("secondary")} shrink-0 px-3`}
         >
           <svg
             width="20"
@@ -83,7 +84,7 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
               A link and not a reset button, so it works without JavaScript. */}
           <Link
             href={leadsHref({ search: "", consent: query.consent })}
-            className="tap inline-flex items-center text-sm font-medium text-feuille underline decoration-ligne underline-offset-4"
+            className={buttonClass("quiet")}
           >
             {t("search.clear")}
           </Link>

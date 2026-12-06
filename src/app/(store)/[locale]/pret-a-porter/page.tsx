@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { listPieceFacets, listPieces } from "@/lib/catalog";
 import { buildAlternates } from "@/lib/seo";
+import { buttonClass } from "@/components/ui/controls";
 
 const BASE_PATH = "/pret-a-porter";
 
@@ -107,7 +108,7 @@ export default async function PretAPorterPage({ params, searchParams }: Props) {
             {hasFilters && (
               <Link
                 href={BASE_PATH}
-                className="tap mt-4 inline-flex items-center rounded-full bg-encre px-5 font-medium text-chaux transition-colors hover:bg-pierre"
+                className={`${buttonClass("primary")} mt-4`}
               >
                 {tCatalog("empty.clearCta")}
               </Link>

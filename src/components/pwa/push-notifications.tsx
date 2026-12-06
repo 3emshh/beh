@@ -8,6 +8,8 @@ import {
   subscribeToOrderNotifications,
   unsubscribeFromOrderNotifications,
 } from "@/lib/push/actions";
+import { BusyLabel, buttonClass } from "@/components/ui/controls";
+import { afterPaint } from "@/components/ui/use-busy-action";
 
 /**
  * "Notifications de nouvelle commande" — the panel on /admin that registers
@@ -291,6 +293,8 @@ export function PushNotifications({
   const disable = useCallback(async () => {
     setMessage(null);
     setBusy("disabling");
+    // Spinner first, then the work (ronde 4).
+    await afterPaint();
 
     try {
       const registration = await serviceWorkerReady();
@@ -321,6 +325,7 @@ export function PushNotifications({
   const test = useCallback(async () => {
     setMessage(null);
     setBusy("testing");
+    await afterPaint();
     try {
       const result = await sendTestNotification();
       if (!alive.current) return;
@@ -350,21 +355,26 @@ export function PushNotifications({
         </h2>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-pierre">
           <span className="font-medium">{t("enabled")}</span>
+          {/* aria-disabled, never disabled: a busy button keeps the focus. */}
           <button
             type="button"
-            onClick={test}
-            disabled={busy !== null}
-            className="tap font-medium text-feuille underline underline-offset-4 disabled:opacity-70"
+            onClick={() => {
+              if (busy === null) void test();
+            }}
+            aria-disabled={busy !== null ? true : undefined}
+            className={buttonClass("quiet")}
           >
-            {busy === "testing" ? t("testSending") : t("testSend")}
+            <BusyLabel busy={busy === "testing"} label={t("testSend")} busyLabel={t("testSending")} />
           </button>
           <button
             type="button"
-            onClick={disable}
-            disabled={busy !== null}
-            className="tap font-medium text-pierre underline underline-offset-4 disabled:opacity-70"
+            onClick={() => {
+              if (busy === null) void disable();
+            }}
+            aria-disabled={busy !== null ? true : undefined}
+            className={buttonClass("quiet")}
           >
-            {t("disable")}
+            <BusyLabel busy={busy === "disabling"} label={t("disable")} />
           </button>
         </div>
         <p role="status" aria-live="polite" className="min-h-5 text-sm text-encre">
@@ -404,13 +414,17 @@ export function PushNotifications({
         {status === "off" ? (
           <>
             <p className="mt-3 text-sm font-medium text-pierre">{t("disabled")}</p>
+            {/* No wait before the work here: the permission prompt of the
+                browser must follow the tap directly. */}
             <button
               type="button"
-              onClick={enable}
-              disabled={busy !== null}
-              className="tap mt-3 inline-flex items-center justify-center rounded-full bg-feuille px-5 py-2 text-sm font-semibold text-chaux disabled:opacity-70"
+              onClick={() => {
+                if (busy === null) void enable();
+              }}
+              aria-disabled={busy !== null ? true : undefined}
+              className={`${buttonClass("primary")} mt-3`}
             >
-              {busy === "enabling" ? t("enabling") : t("enable")}
+              <BusyLabel busy={busy === "enabling"} label={t("enable")} busyLabel={t("enabling")} />
             </button>
           </>
         ) : null}

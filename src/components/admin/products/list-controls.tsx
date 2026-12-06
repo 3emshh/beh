@@ -1,6 +1,7 @@
 // next/link, NOT @/i18n/navigation: /admin is not locale-prefixed.
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { buttonClass, inputClass } from "@/components/ui/controls";
 import { ALL_KINDS_FILTER, PRODUCT_FILTERS, type ProductKindFilter } from "@/lib/admin/products";
 
 /**
@@ -37,7 +38,7 @@ export async function ProductListControls({
 
   return (
     <div className="mt-3">
-      <form action="/admin/produits" method="get" className="flex gap-2">
+      <form action="/admin/produits" method="get" className="flex gap-3">
         {/* The kind filter must survive a search, so it rides along hidden. */}
         {kind === ALL_KINDS_FILTER ? null : <input type="hidden" name="type" value={kind} />}
         <label htmlFor="product-search" className="sr-only">
@@ -50,18 +51,18 @@ export async function ProductListControls({
           defaultValue={search}
           placeholder={t("search.placeholder")}
           autoComplete="off"
-          className="tap min-w-0 flex-1 rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
+          className={`${inputClass(false, { inline: true })} min-w-0 flex-1 placeholder:text-pierre`}
         />
         <button
           type="submit"
-          className="tap inline-flex shrink-0 items-center justify-center rounded-full bg-feuille px-4 text-sm font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
+          className={`${buttonClass("secondary")} shrink-0`}
         >
           {t("search.label")}
         </button>
       </form>
 
       <nav aria-label={t("filter.heading")} className="mt-3">
-        <ul className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-3">
           {PRODUCT_FILTERS.map((filter) => {
             const isActive = filter === kind;
             return (
@@ -69,10 +70,10 @@ export async function ProductListControls({
                 <Link
                   href={href(filter, search)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`tap inline-flex items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-12 min-w-12 items-center justify-center rounded-control border-2 px-3 text-base font-semibold ${
                     isActive
                       ? "border-feuille bg-feuille text-chaux"
-                      : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
+                      : "border-ligne bg-chaux text-encre hover:bg-chaux-ombree"
                   }`}
                 >
                   {t(FILTER_LABEL_KEY[filter])}

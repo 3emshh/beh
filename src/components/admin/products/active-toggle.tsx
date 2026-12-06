@@ -2,7 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { BusyLabel, ErrorList, buttonClass } from "@/components/ui/controls";
+import { useBusyAction } from "@/components/ui/use-busy-action";
+import { useState } from "react";
 import { setProductActive, type ToggleActionResult } from "@/lib/admin/product-actions";
 import { labelled } from "@/lib/punctuation";
 import { useProductActionErrorText } from "./error-text";
@@ -37,18 +39,21 @@ export function ActiveToggle({
 
   const [optimistic, setOptimistic] = useState(active);
   const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
+  // Spinner first, then the change (ronde 4).
+  const action = useBusyAction();
+  const isPending = action.busy;
 
   // A prop that changed under us (after a refresh) wins over our local guess.
   const shown = isPending ? optimistic : active;
   const label = shown ? t("toggle.deactivate") : t("toggle.activate");
 
   function toggle() {
+    if (isPending) return;
     const next = !shown;
     setError(null);
     setOptimistic(next);
 
-    startTransition(async () => {
+    action.run(async () => {
       let result: ToggleActionResult;
       try {
         result = await setProductActive(productId, next);
@@ -72,20 +77,16 @@ export function ActiveToggle({
     <div className="mt-2">
       <button
         type="button"
-        disabled={isPending}
+        aria-disabled={isPending ? true : undefined}
         onClick={toggle}
         aria-label={`${labelled(label, "fr")}${productName}`}
-        className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
-          shown
-            ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
-            : "border-feuille bg-feuille text-chaux hover:bg-feuille-fonce"
-        }`}
+        className={buttonClass("secondary", { full: true })}
       >
-        {label}
+        <BusyLabel busy={isPending} label={label} />
       </button>
-      <p role="alert" className="min-h-5 text-xs font-medium text-rouge">
-        {error ?? ""}
-      </p>
+      <div role="alert" className="min-h-6">
+        <ErrorList messages={error ? [error] : []} className="mt-1" />
+      </div>
     </div>
   );
 }

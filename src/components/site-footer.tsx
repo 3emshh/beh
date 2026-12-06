@@ -50,29 +50,29 @@ export async function SiteFooter() {
                 number on paper (or in a WhatsApp message) has nowhere else to
                 type it: the confirmation page promises she can come back with
                 the number plus her phone, and this is where she starts. */}
-            <p className="mt-2">
+            <p className="mt-1">
               <Link
                 href="/commande"
-                className="underline underline-offset-4 hover:text-feuille"
+                className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-feuille"
               >
                 {t("findOrder")}
               </Link>
             </p>
             <div>
             <h2 className="font-semibold">{t("legalHeading")}</h2>
-            <ul className="mt-2 space-y-2 text-pierre">
+            <ul className="mt-1 text-pierre">
               <li>
-                <Link href="/cgv" className="underline underline-offset-4 hover:text-feuille">
+                <Link href="/cgv" className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-feuille">
                   {t("legal.cgv")}
                 </Link>
               </li>
               <li>
-                <Link href="/retours" className="underline underline-offset-4 hover:text-feuille">
+                <Link href="/retours" className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-feuille">
                   {t("legal.retours")}
                 </Link>
               </li>
               <li>
-                <Link href="/confidentialite" className="underline underline-offset-4 hover:text-feuille">
+                <Link href="/confidentialite" className="inline-flex min-h-12 items-center underline underline-offset-4 hover:text-feuille">
                   {t("legal.confidentialite")}
                 </Link>
               </li>

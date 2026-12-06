@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { listDeliverableWilayas } from "@/lib/checkout/shipping";
 import { buildAlternates } from "@/lib/seo";
+import { buttonClass } from "@/components/ui/controls";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -55,7 +56,7 @@ export default async function CheckoutPage({ params }: Props) {
       <div className="mt-5">
         <Link
           href="/panier"
-          className="tap inline-flex items-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
+          className={buttonClass("secondary")}
         >
           {t("backToCart")}
         </Link>

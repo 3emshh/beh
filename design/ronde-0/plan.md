@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 3. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2 en de huisstijl in tokens van ronde 3 (ronde 3 nog niet gecommit).
+Stand: 6 december 2026, na ronde 4. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2, de huisstijl in tokens van ronde 3 en de bouwstenen Registre van ronde 4.
 
 ## Uitgangspunten
 
@@ -87,6 +87,7 @@ Doel: één systeem van bouwstenen voor beide oppervlakken, elk tikdoel minstens
 - Keuzes: radio's en vinkjes waarvan de hele rij het tikdoel is (vandaag 20 px hoog in `commander`), segmentknoppen, chips met tekst.
 - Referenties: GOV.UK Design System (formulieren), Vinted (chips en filters), Things 3 (rust door lijnen).
 - Meten: tikdoelen via `measure`, focus met het toetsenbord, 200 % tekst.
+- Stand (6 december 2026): Registre gekozen en doorgevoerd op alle formulieren en keuzes van winkel en dashboard; `--spacing-tap` is 48 px; `/ontwerp/bouwstenen` is weg met een permanente doorverwijzing naar `/`. `measure` vindt op geen van de 64 schermen nog een tikdoel onder 48 px. Uitkomst in `design/ronde-4/rapport.md`. Afwijkingen van dit plan: retrait of livraison is niet vooraf gekozen (keuze van Amine, naar GOV.UK); de footerlinks en de link naar de winkel in het dashboard zijn alvast 48 px hoog.
 
 ## Ronde 5: navigatie van de winkel (ontwerp)
 

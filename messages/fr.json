@@ -23,7 +23,8 @@
       "backHome": "Retour à l'accueil",
       "skipToContent": "Aller au contenu"
     },
-    "pending": "à confirmer"
+    "pending": "à confirmer",
+    "errorPrefix": "Erreur : "
   },
   "home": {
     "eyebrow": "Bab Ezzouar, Alger",
@@ -163,6 +164,10 @@
     "backTo": {
       "friperie": "Retour à la friperie",
       "pretAPorter": "Retour au prêt-à-porter"
+    },
+    "errors": {
+      "chooseSize": "Choisissez votre taille.",
+      "chooseColor": "Choisissez votre couleur."
     }
   },
   "cart": {
@@ -195,7 +200,6 @@
     "backToCart": "Retour au panier",
     "summaryHeading": "Récapitulatif de votre panier",
     "stepLabel": "Étape {current} sur {total}",
-    "requiredHint": "Les champs suivis d'un astérisque sont obligatoires.",
     "optional": "Facultatif",
     "steps": {
       "fulfillment": "Retrait ou livraison",
@@ -213,8 +217,7 @@
       },
       "delivery": {
         "label": "Livraison à domicile",
-        "description": "Frais de livraison selon la wilaya. Vous payez la commande et la livraison en espèces à la réception.",
-        "badge": "Payant"
+        "description": "Frais de livraison selon la wilaya. Vous payez la commande et la livraison en espèces à la réception."
       }
     },
     "wilayaLabel": "Wilaya",
@@ -273,7 +276,11 @@
       "lineStock": "{name} : il ne reste que {available, plural, =0 {aucune pièce} one {# pièce} other {# pièces}} en stock. Réduisez la quantité.",
       "linePriceChanged": "Le prix de {name} a changé depuis que vous l'avez ajouté au panier. Vérifiez le nouveau montant avant de confirmer.",
       "priceChanged": "Un prix a changé depuis que vous avez rempli votre panier. Le montant à jour est affiché ci-dessus : vérifiez-le avant de confirmer.",
-      "generic": "Nous n'avons pas pu enregistrer votre commande. Réessayez dans un instant ou appelez-nous : nous prenons aussi les commandes par téléphone."
+      "generic": "Nous n'avons pas pu enregistrer votre commande. Réessayez dans un instant ou appelez-nous : nous prenons aussi les commandes par téléphone.",
+      "missingFulfillment": "Choisissez le retrait en boutique ou la livraison à domicile.",
+      "missingFirstName": "Indiquez votre prénom.",
+      "missingLastName": "Indiquez votre nom.",
+      "missingPhone": "Indiquez votre numéro de téléphone."
     }
   },
   "order": {

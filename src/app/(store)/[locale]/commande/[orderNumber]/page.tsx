@@ -11,6 +11,7 @@ import { routing } from "@/i18n/routing";
 import { getOrderForCookie } from "@/lib/checkout/order-lookup";
 import { orderNumberSchema } from "@/lib/checkout/schema";
 import { buildAlternates } from "@/lib/seo";
+import { buttonClass } from "@/components/ui/controls";
 
 type Props = { params: Promise<{ locale: string; orderNumber: string }> };
 
@@ -136,7 +137,7 @@ async function UnknownOrder() {
       />
       <Link
         href="/"
-        className="tap mt-6 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
+        className={`${buttonClass("secondary")} mt-6`}
       >
         {tConfirmation("backToShop")}
       </Link>

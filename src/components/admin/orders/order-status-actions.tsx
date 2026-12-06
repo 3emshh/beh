@@ -17,6 +17,15 @@ import {
   type AdminActionResult,
 } from "@/lib/admin/order-actions";
 import { useAdminActionErrorText } from "./error-text";
+import {
+  BusyLabel,
+  ErrorList,
+  FieldError,
+  LABEL_CLASS,
+  buttonClass,
+  inputClass,
+} from "@/components/ui/controls";
+import { afterPaint } from "@/components/ui/use-busy-action";
 
 /** Every status that can be a TARGET (nothing ever goes back to pending). */
 type TargetStatus = Exclude<OrderStatus, "pending">;
@@ -74,6 +83,7 @@ export function OrderStatusActions({
   const [error, setError] = useState<string | null>(null);
   const [askingReason, setAskingReason] = useState(false);
   const [reason, setReason] = useState("");
+  const [reasonError, setReasonError] = useState<string | null>(null);
 
   const targets = ALLOWED_TRANSITIONS[status]
     .filter((to): to is TargetStatus => to !== "pending")
@@ -87,10 +97,15 @@ export function OrderStatusActions({
   // A terminal order (retirée / livrée / annulée) has nothing left to offer.
   if (targets.length === 0) return null;
 
+  // A tap is busy from the moment it lands until the server answered.
+  const busy = isPending || busyTo !== null;
+
   function run(to: OrderStatus, action: () => Promise<AdminActionResult>) {
+    if (busy) return;
     setError(null);
     setBusyTo(to);
-    startTransition(async () => {
+    // Spinner first, then the request (ronde 4).
+    void afterPaint().then(() => startTransition(async () => {
       let result: AdminActionResult;
       try {
         result = await action();
@@ -129,14 +144,16 @@ export function OrderStatusActions({
         return;
       }
       setError(errorText(result.error, result.params));
-    });
+    }));
   }
 
   function submitCancel() {
     const trimmed = reason.trim();
     if (trimmed.length === 0) {
-      // The server refuses it too; this only saves her a round trip.
-      setError(tCancel("reasonRequired"));
+      // The server refuses it too; this only saves her a round trip. Said at
+      // the field it is about, like every field since ronde 4.
+      setReasonError(tCancel("reasonRequired"));
+      document.getElementById(`reason-${orderNumber}`)?.focus();
       return;
     }
     run("cancelled", () => cancelOrder(orderNumber, trimmed));
@@ -144,28 +161,31 @@ export function OrderStatusActions({
 
   return (
     <div className="mt-5 border-t border-filet pt-4">
-      <div className="flex flex-col gap-2">
+      {/* aria-disabled, never disabled: a busy button keeps the focus, and
+          `run` refuses a second tap. */}
+      <div className="flex flex-col gap-3">
         {forward.map((to) => (
           <button
             key={to}
             type="button"
-            disabled={isPending}
+            aria-disabled={busy ? true : undefined}
             onClick={() => run(to, () => changeStatus(orderNumber, to))}
-            className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
+            className={buttonClass("primary", { full: true })}
           >
-            {busyTo === to ? tCommon("loading") : t(ACTION_LABEL_KEY[to])}
+            <BusyLabel busy={busyTo === to} label={t(ACTION_LABEL_KEY[to])} busyLabel={tCommon("loading")} />
           </button>
         ))}
 
         {canCancel && !askingReason ? (
           <button
             type="button"
-            disabled={isPending}
+            aria-disabled={busy ? true : undefined}
             onClick={() => {
+              if (busy) return;
               setError(null);
               setAskingReason(true);
             }}
-            className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
+            className={buttonClass("secondary", { full: true })}
           >
             {t(ACTION_LABEL_KEY.cancelled)}
           </button>
@@ -176,26 +196,30 @@ export function OrderStatusActions({
         <div className="mt-4 rounded-card border border-filet bg-chaux p-4">
           <h4 className="text-base font-semibold">{tCancel("headingFor", { number: orderNumber })}</h4>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          {/* Shortcuts that fill the reason below; she can still edit it. */}
+          <div className="mt-3 flex flex-wrap gap-3">
             {CANCEL_PRESETS.map((preset) => (
               <button
                 key={preset}
                 type="button"
-                disabled={isPending}
+                aria-disabled={busy ? true : undefined}
                 onClick={() => {
+                  if (busy) return;
                   setReason(tCancel(`presets.${preset}`));
+                  setReasonError(null);
                   setError(null);
                 }}
-                className="tap inline-flex items-center rounded-full border border-ligne bg-chaux-ombree px-4 text-sm font-medium text-pierre transition-colors hover:bg-filet disabled:cursor-not-allowed disabled:text-pierre"
+                className={buttonClass("secondary")}
               >
                 {tCancel(`presets.${preset}`)}
               </button>
             ))}
           </div>
 
-          <label className="mt-3 block text-sm font-medium text-pierre" htmlFor={`reason-${orderNumber}`}>
+          <label className={`${LABEL_CLASS} mt-4`} htmlFor={`reason-${orderNumber}`}>
             {tCancel("reasonLabel")}
           </label>
+          <FieldError id={`reason-${orderNumber}-error`} message={reasonError} />
           <textarea
             id={`reason-${orderNumber}`}
             name="reason"
@@ -203,28 +227,35 @@ export function OrderStatusActions({
             rows={2}
             maxLength={500}
             value={reason}
-            onChange={(event) => setReason(event.target.value)}
-            className="mt-1 w-full rounded-2xl border border-ligne bg-chaux px-3 py-2 text-base"
+            onChange={(event) => {
+              setReason(event.target.value);
+              if (event.target.value.trim() !== "") setReasonError(null);
+            }}
+            aria-invalid={reasonError ? true : undefined}
+            aria-describedby={reasonError ? `reason-${orderNumber}-error` : undefined}
+            className={inputClass(Boolean(reasonError))}
           />
 
-          <div className="mt-3 flex flex-col gap-2">
+          <div className="mt-4 flex flex-col gap-3">
             <button
               type="button"
-              disabled={isPending}
+              aria-disabled={busy ? true : undefined}
               onClick={submitCancel}
-              className="tap inline-flex w-full items-center justify-center rounded-full bg-encre px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre disabled:cursor-not-allowed disabled:bg-pierre"
+              className={buttonClass("primary", { full: true })}
             >
-              {busyTo === "cancelled" ? tCommon("loading") : tCancel("confirm")}
+              <BusyLabel busy={busyTo === "cancelled"} label={tCancel("confirm")} busyLabel={tCommon("loading")} />
             </button>
             <button
               type="button"
-              disabled={isPending}
+              aria-disabled={busy ? true : undefined}
               onClick={() => {
+                if (busy) return;
                 setAskingReason(false);
                 setReason("");
+                setReasonError(null);
                 setError(null);
               }}
-              className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
+              className={buttonClass("secondary", { full: true })}
             >
               {tCancel("abort")}
             </button>
@@ -235,9 +266,9 @@ export function OrderStatusActions({
       {/* Always in the DOM, so a message that appears later is announced instead
           of being silently swapped in. Failures only: the confirmation is
           rendered by the page (see `fait` above), which outlives this card. */}
-      <p role="alert" aria-live="assertive" className="mt-3 min-h-5 text-sm font-medium text-rouge">
-        {error ?? ""}
-      </p>
+      <div role="alert" aria-live="assertive" className="mt-3 min-h-6">
+        <ErrorList messages={error ? [error] : []} className="" />
+      </div>
     </div>
   );
 }

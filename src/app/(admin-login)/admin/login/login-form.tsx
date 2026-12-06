@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState, useId } from "react";
+import { AlertIcon, BusyLabel, LABEL_CLASS, buttonClass, inputClass } from "@/components/ui/controls";
 import { login, type LoginState } from "./actions";
 
 /**
@@ -23,17 +24,20 @@ export function LoginForm() {
         <p
           id={errorId}
           role="alert"
-          className="mb-4 rounded-card border border-rouge bg-rouge-pale px-4 py-3 text-sm leading-relaxed text-encre"
+          className="mb-4 flex items-start gap-2 rounded-card border-2 border-rouge bg-rouge-pale px-4 py-3 text-base font-medium text-encre"
         >
-          {state.error === "notConfigured"
-            ? t("notConfigured")
-            : state.error === "throttled"
-              ? t("throttled")
-              : t("error")}
+          <AlertIcon />
+          <span>
+            {state.error === "notConfigured"
+              ? t("notConfigured")
+              : state.error === "throttled"
+                ? t("throttled")
+                : t("error")}
+          </span>
         </p>
       ) : null}
 
-      <label htmlFor={usernameId} className="block text-sm font-medium text-encre">
+      <label htmlFor={usernameId} className={LABEL_CLASS}>
         {t("username")}
       </label>
       <input
@@ -46,13 +50,10 @@ export function LoginForm() {
         autoCorrect="off"
         spellCheck={false}
         aria-describedby={state ? errorId : undefined}
-        className="tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
+        className={inputClass(false)}
       />
 
-      <label
-        htmlFor={passwordId}
-        className="mt-4 block text-sm font-medium text-encre"
-      >
+      <label htmlFor={passwordId} className={`${LABEL_CLASS} mt-6`}>
         {t("password")}
       </label>
       <input
@@ -62,15 +63,20 @@ export function LoginForm() {
         required
         autoComplete="current-password"
         aria-describedby={state ? errorId : undefined}
-        className="tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
+        className={inputClass(false)}
       />
 
+      {/* aria-disabled, never disabled: the button keeps the focus while the
+          login runs, and a second tap is refused here. */}
       <button
         type="submit"
-        disabled={pending}
-        className="tap mt-6 w-full rounded-card bg-feuille px-4 py-3 text-base font-semibold text-chaux disabled:opacity-70"
+        aria-disabled={pending ? true : undefined}
+        onClick={(event) => {
+          if (pending) event.preventDefault();
+        }}
+        className={`${buttonClass("primary", { full: true })} mt-8`}
       >
-        {pending ? t("submitting") : t("submit")}
+        <BusyLabel busy={pending} label={t("submit")} busyLabel={t("submitting")} />
       </button>
     </form>
   );

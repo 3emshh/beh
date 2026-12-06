@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import { QuantityStepper } from "@/components/cart/quantity-stepper";
+import { buttonClass } from "@/components/ui/controls";
 import { cartKey, MAX_QTY } from "@/lib/cart/storage";
 import type { CartLotInput } from "@/lib/cart/types";
 
@@ -62,7 +63,7 @@ export function AddToCartLot({ item }: { item: CartLotInput }) {
         <button
           type="button"
           onClick={handleAdd}
-          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-6 py-2 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce sm:flex-none"
+          className={`${buttonClass("primary")} flex-1 sm:flex-none`}
         >
           {t("addToCart")}
         </button>
