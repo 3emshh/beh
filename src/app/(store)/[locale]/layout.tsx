@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { NavSectionProvider } from "@/components/nav/nav-section";
+import { ScrollInsets } from "@/components/nav/scroll-insets";
+import { TabBar, TabBarRoom } from "@/components/nav/tab-bar";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 import { getDirection, routing } from "@/i18n/routing";
 import { arabicFont, latinFont } from "@/fonts";
@@ -118,11 +121,16 @@ export default async function LocaleLayout({ children, params }: Props) {
               reads its labels from next-intl. The cart itself lives in
               localStorage, so this provider holds no server state. */}
           <CartProvider>
-            <SiteHeader />
-            <main id="main" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            <SiteFooter />
+            <NavSectionProvider>
+              <SiteHeader />
+              <TabBar />
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <SiteFooter />
+              <TabBarRoom />
+              <ScrollInsets />
+            </NavSectionProvider>
           </CartProvider>
         </NextIntlClientProvider>
       </body>

@@ -31,7 +31,7 @@ export function LocaleSwitcher() {
       onClick={switchLocale}
       disabled={isPending}
       title={t("label")}
-      className="tap inline-flex items-center whitespace-nowrap rounded-full border border-ligne px-3 text-sm font-medium transition-colors hover:bg-chaux-ombree disabled:opacity-60 sm:px-4"
+      className="tap inline-flex shrink-0 items-center whitespace-nowrap rounded-control border border-ligne px-3 text-sm font-medium hover:bg-chaux-ombree disabled:opacity-60"
     >
       <span lang={target} dir={target === "ar" ? "rtl" : "ltr"}>
         {t("switchTo")}

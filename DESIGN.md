@@ -148,6 +148,13 @@ components:
   tab-unselected:
     backgroundColor: "{colors.chaux}"
     textColor: "{colors.pierre}"
+  tab-selected:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.encre}"
+  tab-bar:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.pierre}"
+    height: 64px
   divider:
     backgroundColor: "{colors.filet}"
     height: 1px
@@ -308,6 +315,18 @@ Gekozen in ronde 4, naar de techniek van het GOV.UK Design System. De code staat
 - Retrait of livraison staat als twee rijen met hun voorwaarden, zodat de klant beide ziet voor ze kiest. Niets is vooraf gekozen; retrait staat eerst en begint met "Gratuit".
 - Geen vaste balk onderaan in een formulier: hij kan een veld bedekken als het toetsenbord open staat.
 - Alleen het indrukken beweegt: `scale(0.98)` in 100 ms, uit bij `prefers-reduced-motion`. Kleuren wisselen zonder overgang.
+
+### Navigatie van de winkel (ronde 5, Onglets)
+
+Gekozen in ronde 5, naar de navigation bar van Material 3. De code staat in `src/components/nav/` (`tab-bar.tsx`, `icons.tsx`, `nav-section.tsx`, `scroll-insets.tsx`).
+
+- Op de gsm een tabbalk onderaan (`tab-bar`, minstens 64 px hoog plus de veilige zone van het toestel), op Chaux met een haarlijn in Filet erboven. Vier tabs: Friperie, Neuf, Panier, Boutique. Elke tab is een icoon van 24 px met een label van 13 px eronder, altijd zichtbaar.
+- De gekozen tab (`tab-selected`): gevuld icoon, label vet in Encre, `aria-current="page"`. Niet gekozen (`tab-unselected`): lijnicoon, label in Pierre. Op Accueil is geen tab gekozen; BEH in de kop leidt naar Accueil. Een fiche hoort bij Friperie of Neuf volgens het soort product.
+- De tablabels zijn korter dan de paginatitels ("Neuf" voor Prêt-à-porter, "Boutique" voor La boutique). Bij 200 % tekst neemt een label hooguit twee regels; het woord wordt afgebroken, nooit afgesneden.
+- De mand toont het aantal stuks in een badge in Vert sapin met tekst in Chaux, nooit rood. Het aantal staat ook in de naam van de link ("Panier, 2 articles").
+- Geen tabbalk op `commander` (geen vaste balk in een formulier).
+- De kop is niet sticky: BEH en de taalwissel als woord in de andere taal ("العربية" / "Français"). Vanaf 768 px staan de vier tabs in de kop en verdwijnt de tabbalk.
+- `scroll-padding` volgt de echte hoogte van de balken plus 8 px (`ScrollInsets`); `npm run verify:header` bewaakt dat geen kop en geen focus onder een balk valt.
 
 ## Do's and Don'ts
 

@@ -387,7 +387,17 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
   }
 
   if (!ready) return <CheckoutSkeleton label={tCart("loading")} />;
-  if (items.length === 0 && phase === "idle") return <EmptyCheckout />;
+  if (items.length === 0 && phase === "idle") {
+    // As tall as the skeleton above (three blocks of 9.75rem plus 2px, two
+    // gaps of 1rem), so the footer does not jump into view when the empty
+    // cart is known (CLS, ronde 5: the header got shorter and the footer now
+    // stands right below the fold). Ronde 11 redesigns this screen.
+    return (
+      <div className="min-h-[calc(31.25rem+6px)]">
+        <EmptyCheckout />
+      </div>
+    );
+  }
 
   const summaryMessages = ERROR_ORDER.flatMap((field) =>
     (errors?.[field] ?? []).map((code) => ({ field, code })),

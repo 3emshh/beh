@@ -19,7 +19,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const BASE = process.env.GATES_BASE_URL ?? "http://localhost:3210";
-const PAGES = ["/fr", "/ar", "/fr/friperie", "/fr/p/robe-midi-fleurie-zara", "/fr/commander"];
+// Paths given as arguments replace the default list, for example a design
+// page: npm run lighthouse -- "/ontwerp/navigatie?v=2&lang=ar"
+const ARG_PAGES = process.argv.slice(2).filter((a) => a.startsWith("/"));
+const PAGES = ARG_PAGES.length ? ARG_PAGES : ["/fr", "/ar", "/fr/friperie", "/fr/p/robe-midi-fleurie-zara", "/fr/commander"];
 const PORT = 9333;
 
 async function assertServer() {
@@ -49,7 +52,7 @@ async function main() {
       });
       if (!result) throw new Error(`geen resultaat voor ${p}`);
       const { lhr, report } = result;
-      writeFileSync(join(out, `${p.replace(/^\//, "").replace(/\//g, "_") || "home"}.html`), String(report));
+      writeFileSync(join(out, `${p.replace(/^\//, "").replace(/[^\w.-]/g, "_") || "home"}.html`), String(report));
       const score = (k) => Math.round((lhr.categories[k]?.score ?? 0) * 100);
       const audit = (k) => lhr.audits[k]?.displayValue ?? "";
       const row = {

@@ -15,6 +15,7 @@
     "test:copy": "tsx scripts/gates/copy.ts",
     "contrast": "tsx scripts/gates/contrast.ts",
     "verify:rtl": "tsx scripts/gates/rtl.ts",
+    "verify:header": "tsx scripts/gates/header.ts",
     "lint:design": "tsx scripts/gates/lint-design.ts",
     "gates": "tsx scripts/gates/all.ts",
     "shots": "tsx scripts/gates/shots.ts",

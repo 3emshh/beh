@@ -16,6 +16,8 @@
       "boutique": "المحل",
       "cart": "السلة",
       "cartCount": "{count, plural, zero {السلة، فارغة} one {السلة، قطعة واحدة} two {السلة، قطعتان} few {السلة، # قطع} many {السلة، # قطعة} other {السلة، # قطعة}}",
+      "tabNeuf": "جديد",
+      "tabBoutique": "المحل",
       "menuLabel": "القائمة الرئيسية"
     },
     "actions": {

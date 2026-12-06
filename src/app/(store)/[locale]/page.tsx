@@ -101,7 +101,7 @@ export default async function HomePage({ params }: Props) {
         {/* The shop's name is a claim of origin and is never translated: on
             /ar it stays Latin (isolated by BrandName so the apostrophe does
             not migrate) and the Arabic subtitle below carries the meaning. */}
-        <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl rtl:tracking-normal">
+        <h1 className="mt-3 break-words text-4xl font-semibold leading-tight tracking-tight sm:text-5xl rtl:tracking-normal">
           <BrandName>{t("heading")}</BrandName>
         </h1>
         <p className="mt-2 max-w-2xl text-lg font-medium text-pierre">

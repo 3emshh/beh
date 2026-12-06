@@ -72,6 +72,38 @@ html[lang="ar"] {
 
 html {
   -webkit-text-size-adjust: 100%;
+  /*
+    Room for the fixed bars when the browser scrolls to an anchor or a focused
+    element: bar height + 8 px. These values only hold until ScrollInsets
+    (src/components/nav/scroll-insets.tsx) has measured the real bars; then it
+    writes the measured values on <html>. The shop header is not sticky, the
+    tab bar (4rem) is fixed at the bottom on a phone. `npm run verify:header`
+    checks the result.
+  */
+  scroll-padding-top: 0.5rem;
+  scroll-padding-bottom: 4.5rem;
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-bottom: 0.5rem;
+  }
+}
+
+/*
+  Tab labels: at 200 % text a label may take two lines, never be cut off.
+  The browser hyphenates where it knows the language (Bou-tique); where it
+  does not, overflow-wrap breaks the word rather than letting it overflow.
+*/
+.tab-label {
+  max-width: 100%;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Room after the page for the tab bar, so the footer is never under it. */
+.tabbar-room {
+  height: var(--bar-bottom, 4rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 4. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2, de huisstijl in tokens van ronde 3 en de bouwstenen Registre van ronde 4.
+Stand: 6 december 2026, na ronde 5. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2, de huisstijl in tokens van ronde 3, de bouwstenen Registre van ronde 4 en de tabbalk Onglets van ronde 5.
 
 ## Uitgangspunten
 
@@ -97,6 +97,7 @@ Doel: binnen tien seconden ziet een klant de twee gammes, haar mand en de taalwi
 - Versies: (1) onderste tabbalk met Friperie, Prêt-à-porter, Panier en La boutique, kop met alleen merk en taal; (2) compacte kop met een segmentknop Friperie | Prêt-à-porter en de mand; (3) compacte kop en een menu in een onderblad.
 - RTL gespiegeld, de mand met een telbadge zonder rood, de taalwissel als woord ("العربية" / "Français").
 - Referenties: Vinted, Zalando, Too Good To Go, de webversie van Jumia.
+- Stand (6 december 2026): Onglets gekozen en doorgevoerd in de winkel: een tabbalk onderaan met Friperie, Neuf, Panier en Boutique, niet op `commander`; de kop is niet meer sticky; `/ontwerp/navigatie` is weg met een permanente doorverwijzing naar `/`. De controle "kop onder de vaste menubalk" is `npm run verify:header`, met een zelftest in `npm test`: 68 fouten, was 1185; wat overblijft staat op 360 px met 200 % tekst op de accueil (ronde 13) en de catalogus (ronde 7); het dashboard is 0. Uitkomst in `design/ronde-5/rapport.md`. Afwijkingen van dit plan: Zalando en Jumia niet gezien (laadde niet, en een controlepagina tegen automatische browsers); Material 3 als extra referentie; kortere tablabels ("Neuf", "Boutique") dan de paginatitels, op vraag van Amine.
 
 ## Ronde 6: skelet van het dashboard (ontwerp)
 

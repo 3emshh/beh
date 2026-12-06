@@ -12,6 +12,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { getProductBySlug, type ProductDetail } from "@/lib/catalog";
 import { categoryLabel } from "@/lib/display";
 import { buildAlternates } from "@/lib/seo";
+import { NavSection } from "@/components/nav/nav-section";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -125,6 +126,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
+      <NavSection value={isLot ? "friperie" : "pretAPorter"} />
       <Link
         href={isLot ? "/friperie" : "/pret-a-porter"}
         className="tap inline-flex items-center gap-2 text-base font-medium text-pierre hover:text-encre"
@@ -133,8 +135,11 @@ export default async function ProductPage({ params }: Props) {
         {t(isLot ? "backTo.friperie" : "backTo.pretAPorter")}
       </Link>
 
+      {/* min-w-0 on both columns: a grid item is otherwise as wide as its
+          widest content, and the photo strip would push the page sideways
+          at 200 % text (ronde 5, the tab bar went off the screen). */}
       <div className="mt-4 grid gap-8 md:grid-cols-2 md:gap-10">
-        <div>
+        <div className="min-w-0">
           <ProductImage
             src={coverUrl}
             alt={cover ? imageAlt(cover, locale, name) : tCatalog("imagePlaceholder")}
@@ -163,7 +168,7 @@ export default async function ProductPage({ params }: Props) {
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <p className="text-sm font-medium uppercase tracking-wide text-pierre rtl:tracking-normal">
             {t(isLot ? "kind.lot" : "kind.piece")}
           </p>
@@ -173,8 +178,10 @@ export default async function ProductPage({ params }: Props) {
 
           <p className="mt-3 text-2xl font-semibold">
             <Price centimes={product.priceDzd} locale={locale} />
+            {/* A real space, so "pour le lot" can go to the next line at 200 % text. */}
+            {isLot && " "}
             {isLot && (
-              <span className="ms-2 text-base font-normal text-pierre">
+              <span className="text-base font-normal text-pierre">
                 {tFriperie("perLot")}
               </span>
             )}
