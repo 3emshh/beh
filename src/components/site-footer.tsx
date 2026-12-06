@@ -10,7 +10,7 @@ export async function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t border-sand bg-cream-deep">
+    <footer className="mt-16 border-t border-filet bg-chaux-ombree">
       <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
         {/* Latin brand, then the subtitle in the page language: on /ar the name
             is not translated, the subtitle says what the shop sells instead. */}
@@ -18,7 +18,7 @@ export async function SiteFooter() {
           <p className="font-semibold tracking-tight rtl:tracking-normal">
             <BrandName>{tCommon("brand")}</BrandName>
           </p>
-          <p className="mt-1 text-sm text-charcoal-soft">
+          <p className="mt-1 text-sm text-pierre">
             {tCommon("brandSubtitle")}
           </p>
         </div>
@@ -26,7 +26,7 @@ export async function SiteFooter() {
         <div className="mt-8 grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <h2 className="font-semibold">{t("storeHeading")}</h2>
-            <address className="mt-2 not-italic leading-relaxed text-charcoal-soft">
+            <address className="mt-2 not-italic leading-relaxed text-pierre">
               <span className="block">{t("addressLine1")}</span>
               <span className="block">{t("addressLine2")}</span>
             </address>
@@ -53,26 +53,26 @@ export async function SiteFooter() {
             <p className="mt-2">
               <Link
                 href="/commande"
-                className="underline underline-offset-4 hover:text-accent-deep"
+                className="underline underline-offset-4 hover:text-feuille"
               >
                 {t("findOrder")}
               </Link>
             </p>
             <div>
             <h2 className="font-semibold">{t("legalHeading")}</h2>
-            <ul className="mt-2 space-y-2 text-charcoal-soft">
+            <ul className="mt-2 space-y-2 text-pierre">
               <li>
-                <Link href="/cgv" className="underline underline-offset-4 hover:text-accent-deep">
+                <Link href="/cgv" className="underline underline-offset-4 hover:text-feuille">
                   {t("legal.cgv")}
                 </Link>
               </li>
               <li>
-                <Link href="/retours" className="underline underline-offset-4 hover:text-accent-deep">
+                <Link href="/retours" className="underline underline-offset-4 hover:text-feuille">
                   {t("legal.retours")}
                 </Link>
               </li>
               <li>
-                <Link href="/confidentialite" className="underline underline-offset-4 hover:text-accent-deep">
+                <Link href="/confidentialite" className="underline underline-offset-4 hover:text-feuille">
                   {t("legal.confidentialite")}
                 </Link>
               </li>
@@ -81,8 +81,8 @@ export async function SiteFooter() {
         </div>
         </div>
       </div>
-      <div className="border-t border-sand">
-        <p className="mx-auto w-full max-w-5xl px-4 py-4 text-sm text-muted sm:px-6">
+      <div className="border-t border-filet">
+        <p className="mx-auto w-full max-w-5xl px-4 py-4 text-sm text-pierre sm:px-6">
           {t.rich("copyright", {
             year,
             brand: (chunks) => <BrandName>{chunks}</BrandName>,

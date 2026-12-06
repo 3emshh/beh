@@ -77,7 +77,7 @@ export default async function ChiffresPage() {
 
   return (
     <AdminPage title={t("title")}>
-      <p className="mb-4 text-sm text-muted">{t("intro")}</p>
+      <p className="mb-4 text-sm text-pierre">{t("intro")}</p>
 
       <div className="grid gap-3">
         <StatCard

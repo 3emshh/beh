@@ -26,7 +26,7 @@ export function NoProspectionBadge(): React.JSX.Element {
   const t = useTranslations("admin.leads");
 
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-deep bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-deep">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-encre bg-chaux-ombree px-2.5 py-1 text-xs font-semibold text-encre">
       {/* Decorative: the text carries the whole meaning. */}
       <svg
         width="14"

@@ -6,6 +6,18 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  /**
+   * Design pages of rounds that are decided (docs/belvi-designdraaiboek.md,
+   * section 2): once a choice is made the page goes away with a permanent
+   * redirect, so an old link never ends on a 404. The (ontwerp) route group and
+   * its root layout stay for the design pages of later rounds.
+   */
+  async redirects() {
+    return [
+      { source: "/ontwerp/richtingen", destination: "/", permanent: true },
+      { source: "/ontwerp/huisstijl", destination: "/", permanent: true },
+    ];
+  },
   images: {
     // Only local images are ever served (no third-party hosts, see hard constraint 3).
     remotePatterns: [],

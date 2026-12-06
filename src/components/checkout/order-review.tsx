@@ -69,18 +69,18 @@ export function OrderReview({
   return (
     <div className="mt-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-base font-medium text-charcoal-soft">
+        <h3 className="text-base font-medium text-pierre">
           {t("review.items")}
         </h3>
         <Link
           href="/panier"
-          className="text-sm font-medium underline underline-offset-4 hover:text-accent-deep"
+          className="text-sm font-medium underline underline-offset-4 hover:text-feuille"
         >
           {t("review.edit")}
         </Link>
       </div>
 
-      <ul className="mt-3 divide-y divide-sand border-y border-sand">
+      <ul className="mt-3 divide-y divide-filet border-y border-filet">
         {items.map((item) => {
           const name = itemName(item, locale);
           const details = [
@@ -93,13 +93,13 @@ export function OrderReview({
               <div className="min-w-0">
                 <p className="text-base font-medium">{name}</p>
                 {details.length > 0 ? (
-                  <p className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">
+                  <p className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-pierre">
                     {details.map((detail) => (
                       <span key={detail}>{detail}</span>
                     ))}
                   </p>
                 ) : null}
-                <p className="mt-0.5 text-sm text-muted">
+                <p className="mt-0.5 text-sm text-pierre">
                   {t("review.itemQuantity", { count: item.qty })}
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function OrderReview({
           )}
         </AmountRow>
 
-        <div className="border-t border-sand pt-3">
+        <div className="border-t border-filet pt-3">
           <AmountRow label={t("review.total")} strong>
             {totalDzd === null ? (
               <>
@@ -147,10 +147,10 @@ export function OrderReview({
         </div>
       </div>
 
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-3 text-sm text-pierre">
         {fulfillment === "pickup" ? t("shippingFree") : t("shippingNote")}
       </p>
-      <p className="mt-2 text-sm text-muted">{t("review.paymentNote")}</p>
+      <p className="mt-2 text-sm text-pierre">{t("review.paymentNote")}</p>
     </div>
   );
 }

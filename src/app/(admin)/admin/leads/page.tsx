@@ -90,7 +90,7 @@ export default async function AdminLeadsPage({
 
   return (
     <AdminPage title={t("title")}>
-      <p className="text-sm text-muted">{t("intro")}</p>
+      <p className="text-sm text-pierre">{t("intro")}</p>
 
       <LeadSearch query={query} />
       <ConsentFilters query={query} />
@@ -99,20 +99,20 @@ export default async function AdminLeadsPage({
       {/* The legal limit, once, in words, above the list it explains. Not a
           tooltip and not inside a disclosure: something she can leave closed is
           something she never read. */}
-      <p className="mt-4 rounded-card border border-accent-deep bg-accent-soft px-4 py-3 text-sm leading-relaxed text-charcoal">
+      <p className="mt-4 rounded-card border border-encre bg-chaux-ombree px-4 py-3 text-sm leading-relaxed text-encre">
         {t("noProspectionHelp")}
       </p>
 
       {/* The REAL total, which can exceed the cards rendered below. Hidden at
           zero: the empty state already says "Aucune cliente", and saying it
           twice reads like a bug. */}
-      {total > 0 ? <p className="mt-4 text-sm text-muted">{t("count", { count: total })}</p> : null}
+      {total > 0 ? <p className="mt-4 text-sm text-pierre">{t("count", { count: total })}</p> : null}
 
       {/* The count above is the real total; when the page shows fewer cards than
           that, say so and say where the whole list is. A silently short list is
           how someone concludes half her customers vanished. */}
       {truncated ? (
-        <p className="mt-1 text-xs leading-relaxed font-medium text-charcoal-soft">
+        <p className="mt-1 text-xs leading-relaxed font-medium text-pierre">
           {t("truncated", { count: rows.length })}
         </p>
       ) : null}
@@ -120,13 +120,13 @@ export default async function AdminLeadsPage({
       {/* Which orders the money counts, so this screen and /admin/chiffres can
           never be read as disagreeing. */}
       {total > 0 ? (
-        <p className="mt-1 text-xs leading-relaxed text-muted">{t("spentCaption")}</p>
+        <p className="mt-1 text-xs leading-relaxed text-pierre">{t("spentCaption")}</p>
       ) : null}
 
       {rows.length === 0 ? (
-        <div className="mt-4 rounded-card bg-cream-deep/60 p-4">
+        <div className="mt-4 rounded-card bg-chaux-ombree/60 p-4">
           <h2 className="text-base font-semibold">{t(emptyTitleKey)}</h2>
-          <p className="mt-1 text-sm text-charcoal-soft">{t(emptyBodyKey)}</p>
+          <p className="mt-1 text-sm text-pierre">{t(emptyBodyKey)}</p>
         </div>
       ) : (
         <ul className="mt-4 flex flex-col gap-4">

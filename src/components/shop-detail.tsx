@@ -41,11 +41,11 @@ export function ShopDetail({
   const t = useTranslations("common");
   return (
     <p className={className}>
-      {label ? <span className="text-muted">{label} : </span> : null}
+      {label ? <span className="text-pierre">{label} : </span> : null}
       {isPending(value) ? (
-        <span className="italic text-muted">{t("pending")}</span>
+        <span className="italic text-pierre">{t("pending")}</span>
       ) : (
-        <span className="font-medium text-charcoal">{value}</span>
+        <span className="font-medium text-encre">{value}</span>
       )}
     </p>
   );
@@ -72,19 +72,19 @@ export function ShopPhoneLine({
   if (!href) {
     return (
       <p className={className}>
-        <span className="text-muted">{label} : </span>
-        <span className="italic text-muted">{t("pending")}</span>
+        <span className="text-pierre">{label} : </span>
+        <span className="italic text-pierre">{t("pending")}</span>
       </p>
     );
   }
 
   return (
     <p className={className}>
-      <span className="text-muted">{label} : </span>
+      <span className="text-pierre">{label} : </span>
       <a
         href={href}
         {...(kind === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="tap inline-flex items-center font-medium text-accent-deep underline underline-offset-4"
+        className="tap inline-flex items-center font-medium text-feuille underline underline-offset-4"
       >
         <PhoneNumber value={value} />
       </a>

@@ -143,7 +143,7 @@ export function OrderStatusActions({
   }
 
   return (
-    <div className="mt-5 border-t border-sand pt-4">
+    <div className="mt-5 border-t border-filet pt-4">
       <div className="flex flex-col gap-2">
         {forward.map((to) => (
           <button
@@ -151,7 +151,7 @@ export function OrderStatusActions({
             type="button"
             disabled={isPending}
             onClick={() => run(to, () => changeStatus(orderNumber, to))}
-            className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:bg-muted"
+            className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
           >
             {busyTo === to ? tCommon("loading") : t(ACTION_LABEL_KEY[to])}
           </button>
@@ -165,7 +165,7 @@ export function OrderStatusActions({
               setError(null);
               setAskingReason(true);
             }}
-            className="tap inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep disabled:cursor-not-allowed disabled:text-muted"
+            className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
           >
             {t(ACTION_LABEL_KEY.cancelled)}
           </button>
@@ -173,7 +173,7 @@ export function OrderStatusActions({
       </div>
 
       {canCancel && askingReason ? (
-        <div className="mt-4 rounded-card border border-sand bg-cream p-4">
+        <div className="mt-4 rounded-card border border-filet bg-chaux p-4">
           <h4 className="text-base font-semibold">{tCancel("headingFor", { number: orderNumber })}</h4>
 
           <div className="mt-3 flex flex-wrap gap-2">
@@ -186,14 +186,14 @@ export function OrderStatusActions({
                   setReason(tCancel(`presets.${preset}`));
                   setError(null);
                 }}
-                className="tap inline-flex items-center rounded-full border border-sand bg-cream-deep px-4 text-sm font-medium text-charcoal-soft transition-colors hover:bg-sand disabled:cursor-not-allowed disabled:text-muted"
+                className="tap inline-flex items-center rounded-full border border-ligne bg-chaux-ombree px-4 text-sm font-medium text-pierre transition-colors hover:bg-filet disabled:cursor-not-allowed disabled:text-pierre"
               >
                 {tCancel(`presets.${preset}`)}
               </button>
             ))}
           </div>
 
-          <label className="mt-3 block text-sm font-medium text-charcoal-soft" htmlFor={`reason-${orderNumber}`}>
+          <label className="mt-3 block text-sm font-medium text-pierre" htmlFor={`reason-${orderNumber}`}>
             {tCancel("reasonLabel")}
           </label>
           <textarea
@@ -204,7 +204,7 @@ export function OrderStatusActions({
             maxLength={500}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            className="mt-1 w-full rounded-2xl border border-sand bg-cream px-3 py-2 text-base"
+            className="mt-1 w-full rounded-2xl border border-ligne bg-chaux px-3 py-2 text-base"
           />
 
           <div className="mt-3 flex flex-col gap-2">
@@ -212,7 +212,7 @@ export function OrderStatusActions({
               type="button"
               disabled={isPending}
               onClick={submitCancel}
-              className="tap inline-flex w-full items-center justify-center rounded-full bg-accent-deep px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:bg-muted"
+              className="tap inline-flex w-full items-center justify-center rounded-full bg-encre px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre disabled:cursor-not-allowed disabled:bg-pierre"
             >
               {busyTo === "cancelled" ? tCommon("loading") : tCancel("confirm")}
             </button>
@@ -224,7 +224,7 @@ export function OrderStatusActions({
                 setReason("");
                 setError(null);
               }}
-              className="tap inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep disabled:cursor-not-allowed disabled:text-muted"
+              className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
             >
               {tCancel("abort")}
             </button>
@@ -235,7 +235,7 @@ export function OrderStatusActions({
       {/* Always in the DOM, so a message that appears later is announced instead
           of being silently swapped in. Failures only: the confirmation is
           rendered by the page (see `fait` above), which outlives this card. */}
-      <p role="alert" aria-live="assertive" className="mt-3 min-h-5 text-sm font-medium text-accent-deep">
+      <p role="alert" aria-live="assertive" className="mt-3 min-h-5 text-sm font-medium text-rouge">
         {error ?? ""}
       </p>
     </div>

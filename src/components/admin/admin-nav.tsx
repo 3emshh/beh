@@ -80,7 +80,7 @@ export function AdminNav() {
   return (
     <nav
       aria-label={t("menuLabel")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-sand bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-filet bg-chaux/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
     >
       <ul className="mx-auto flex max-w-screen-sm">
         {ITEMS.map((item) => {
@@ -93,7 +93,7 @@ export function AdminNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`tap flex flex-col items-center justify-center gap-1 px-1 py-2 text-[0.7rem] font-medium leading-tight ${
-                  active ? "text-accent-deep" : "text-muted"
+                  active ? "text-feuille" : "text-pierre"
                 }`}
               >
                 <Icon name={item.key} />

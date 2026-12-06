@@ -21,7 +21,7 @@ export function AdminPage({
 }): React.JSX.Element {
   return (
     <div className="mx-auto w-full max-w-screen-sm px-4 py-5">
-      <h1 className="text-2xl font-semibold tracking-tight text-charcoal">{title}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-encre">{title}</h1>
       <div className="mt-5">{children}</div>
     </div>
   );
@@ -42,12 +42,12 @@ export function StatCard({
   caption?: string;
 }): React.JSX.Element {
   return (
-    <div className="rounded-card border border-sand bg-cream-deep/60 px-4 py-4">
-      <p className="text-sm font-medium text-muted">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-charcoal">
+    <div className="rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4">
+      <p className="text-sm font-medium text-pierre">{label}</p>
+      <p className="mt-1 text-3xl font-semibold tabular-nums tracking-tight text-encre">
         {value}
       </p>
-      {caption ? <p className="mt-2 text-xs leading-relaxed text-muted">{caption}</p> : null}
+      {caption ? <p className="mt-2 text-xs leading-relaxed text-pierre">{caption}</p> : null}
     </div>
   );
 }

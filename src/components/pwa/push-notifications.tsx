@@ -348,13 +348,13 @@ export function PushNotifications({
         <h2 id="push-title" className="sr-only">
           {t("title")}
         </h2>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-charcoal-soft">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-pierre">
           <span className="font-medium">{t("enabled")}</span>
           <button
             type="button"
             onClick={test}
             disabled={busy !== null}
-            className="tap font-medium text-accent-deep underline underline-offset-4 disabled:opacity-70"
+            className="tap font-medium text-feuille underline underline-offset-4 disabled:opacity-70"
           >
             {busy === "testing" ? t("testSending") : t("testSend")}
           </button>
@@ -362,12 +362,12 @@ export function PushNotifications({
             type="button"
             onClick={disable}
             disabled={busy !== null}
-            className="tap font-medium text-muted underline underline-offset-4 disabled:opacity-70"
+            className="tap font-medium text-pierre underline underline-offset-4 disabled:opacity-70"
           >
             {t("disable")}
           </button>
         </div>
-        <p role="status" aria-live="polite" className="min-h-5 text-sm text-accent-deep">
+        <p role="status" aria-live="polite" className="min-h-5 text-sm text-encre">
           {message ?? ""}
         </p>
       </section>
@@ -379,36 +379,36 @@ export function PushNotifications({
       aria-labelledby="push-title"
       className="mx-auto w-full max-w-screen-sm px-4 pt-4"
     >
-      <div className="rounded-card border border-sand bg-cream-deep/60 px-4 py-4">
-        <h2 id="push-title" className="text-base font-semibold leading-snug text-charcoal">
+      <div className="rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4">
+        <h2 id="push-title" className="text-base font-semibold leading-snug text-encre">
           {t("title")}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-charcoal-soft">{t("intro")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-pierre">{t("intro")}</p>
 
         {status === "unsupported" ? (
-          <p className="mt-3 text-sm leading-relaxed text-charcoal-soft">{t("unsupported")}</p>
+          <p className="mt-3 text-sm leading-relaxed text-pierre">{t("unsupported")}</p>
         ) : null}
 
         {status === "notConfigured" ? (
-          <p className="mt-3 rounded-card border border-accent bg-accent-soft px-4 py-3 text-sm leading-relaxed text-charcoal">
+          <p className="mt-3 rounded-card border border-encre bg-chaux px-4 py-3 text-sm leading-relaxed text-encre">
             {t("notConfigured")}
           </p>
         ) : null}
 
         {status === "denied" ? (
-          <p className="mt-3 rounded-card border border-accent bg-accent-soft px-4 py-3 text-sm leading-relaxed text-charcoal">
+          <p className="mt-3 rounded-card border border-encre bg-chaux px-4 py-3 text-sm leading-relaxed text-encre">
             {t("denied")}
           </p>
         ) : null}
 
         {status === "off" ? (
           <>
-            <p className="mt-3 text-sm font-medium text-charcoal-soft">{t("disabled")}</p>
+            <p className="mt-3 text-sm font-medium text-pierre">{t("disabled")}</p>
             <button
               type="button"
               onClick={enable}
               disabled={busy !== null}
-              className="tap mt-3 inline-flex items-center justify-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-cream disabled:opacity-70"
+              className="tap mt-3 inline-flex items-center justify-center rounded-full bg-feuille px-5 py-2 text-sm font-semibold text-chaux disabled:opacity-70"
             >
               {busy === "enabling" ? t("enabling") : t("enable")}
             </button>
@@ -417,7 +417,7 @@ export function PushNotifications({
 
         {/* One live region for every outcome, so a screen reader announces the
             result of the tap she just made. */}
-        <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-accent-deep">
+        <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-encre">
           {message ?? ""}
         </p>
       </div>

@@ -92,14 +92,14 @@ async function LookupUnavailable({ orderNumber }: { orderNumber: string }) {
         {t("title")}
       </h1>
 
-      <div className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
-        <p className="text-sm font-medium text-muted">{t("orderNumberLabel")}</p>
+      <div className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
+        <p className="text-sm font-medium text-pierre">{t("orderNumberLabel")}</p>
         <p className="mt-1">
           <bdi dir="ltr" className="text-xl font-semibold tabular-nums">
             {orderNumber}
           </bdi>
         </p>
-        <p className="mt-4 leading-relaxed text-charcoal-soft">{t("unavailable")}</p>
+        <p className="mt-4 leading-relaxed text-pierre">{t("unavailable")}</p>
       </div>
 
       <ShopPhoneLine
@@ -127,7 +127,7 @@ async function UnknownOrder() {
       <h1 className="text-3xl font-semibold tracking-tight rtl:tracking-normal">
         {t("notFoundTitle")}
       </h1>
-      <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
+      <p className="mt-4 leading-relaxed text-pierre">{t("callShop")}</p>
       <ShopPhoneLine
         className="mt-2"
         label={tBoutique("phoneLabel")}
@@ -136,7 +136,7 @@ async function UnknownOrder() {
       />
       <Link
         href="/"
-        className="tap mt-6 inline-flex items-center rounded-full border border-sand bg-cream px-5 font-medium transition-colors hover:bg-cream-deep"
+        className="tap mt-6 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
       >
         {tConfirmation("backToShop")}
       </Link>
@@ -157,10 +157,10 @@ async function LookupGate({ orderNumber }: { orderNumber: string }) {
       <h1 className="text-3xl font-semibold tracking-tight rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-4 leading-relaxed text-charcoal-soft">{t("intro")}</p>
+      <p className="mt-4 leading-relaxed text-pierre">{t("intro")}</p>
 
-      <div className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
-        <p className="text-sm font-medium text-muted">{t("orderNumberLabel")}</p>
+      <div className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
+        <p className="text-sm font-medium text-pierre">{t("orderNumberLabel")}</p>
         {/* Only what the visitor already typed in the address bar is echoed
             here — that it is displayed proves nothing about it existing. */}
         <p className="mt-1">
@@ -172,10 +172,10 @@ async function LookupGate({ orderNumber }: { orderNumber: string }) {
         <OrderLookupForm orderNumber={orderNumber} />
       </div>
 
-      <p className="mt-4 text-sm leading-relaxed text-muted">
+      <p className="mt-4 text-sm leading-relaxed text-pierre">
         {t("privacyNote")}
       </p>
-      <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
+      <p className="mt-4 leading-relaxed text-pierre">{t("callShop")}</p>
       <ShopPhoneLine
         className="mt-1"
         label={tBoutique("phoneLabel")}

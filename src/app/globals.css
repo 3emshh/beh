@@ -1,37 +1,71 @@
 @import "tailwindcss";
 
 /*
-  BEH design tokens (light theme only for phase 1).
-  Warm off-white ground, deep charcoal text, one terracotta accent.
+  BEH design tokens: direction 3, "Deuxième étage", tuning Sapin (ronde 3). The source of
+  truth is DESIGN.md at the root of the repo; a new value goes there first and
+  then here. Light theme only.
 
-  Fonts: every root layout (storefront now, admin in phase 4) applies the
-  next/font classes that expose --font-latin / --font-arabic on <html>, and
-  --font-active picks the face per language below. A root layout that sets
-  neither simply falls back to the system sans stack.
+  Colours are designed in OKLCH (the values are in DESIGN.md) and written here
+  as hex, because `npm run contrast` reads these lines and measures every pair
+  the site really uses. Ground and text carry a trace of the brand green.
+  Mimosa is for the floor tile only (the "2" of the second floor), never for
+  anything else. Red is for an error in a form, nothing else.
+
+  Fonts: every root layout applies the next/font/local classes from
+  src/fonts/index.ts that expose --font-latin / --font-arabic on <html>, and
+  --font-active picks the face per language below.
 */
 @theme {
-  --color-cream: #faf6f0;
-  --color-cream-deep: #f1eae0;
-  --color-sand: #e5dccd;
-  --color-charcoal: #24211d;
-  --color-charcoal-soft: #4e4841;
-  --color-muted: #665e56; /* 5.9:1 on cream, 5.3:1 on cream-deep (WCAG AA) */
-  --color-accent: #b5533b;
-  --color-accent-deep: #96432f;
-  --color-accent-soft: #f5e3dc;
+  /* Ground and surfaces */
+  --color-chaux: #f3f8f8; /* ground, text on a green button */
+  --color-chaux-ombree: #e0eaea; /* surfaces: panels, sheets, chosen tab */
+  --color-filet: #d0dcdc; /* hairline, empty photo slot; decoration, no contrast need */
+  --color-ligne: #667878; /* edge of a field or a choice, 3:1 */
+
+  /* Text */
+  --color-encre: #10221d; /* all text and prices */
+  --color-pierre: #455b54; /* secondary text, hints, unchosen tab */
+
+  /* The one action colour: main button, link, chosen option, focus ring. Never a status. */
+  --color-feuille: #19604e;
+  --color-feuille-fonce: #054839; /* pressed or hovered */
+  --color-feuille-pale: #d2f0e5; /* ground of a chosen option */
+
+  /* The signature: the floor tile, and nothing else */
+  --color-mimosa: #f4c947;
+  --color-mimosa-rand: #7a5a00;
+
+  /* Status done (Retirée, Livrée), always with a check mark and a word */
+  --color-bleu-fait: #23588a;
+  --color-bleu-pale: #d9eafc;
+
+  /* Only for an error in a form */
+  --color-rouge: #b0261c;
+  --color-rouge-pale: #fde9e6;
 
   --font-sans: var(--font-active, ui-sans-serif), system-ui, sans-serif;
 
-  --radius-card: 1.25rem;
+  /* Never smaller than 13px (CLAUDE.md, Native skelet). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: calc(1.125 / 0.8125);
 
-  --spacing-tap: 2.75rem; /* 44px minimum tap target */
+  /* Radius scale: 4 weight label, 6 tile, 8 chip and field, 12 photo and list
+     group, 16 the one real card (the receipt), 24 sheet, pill for the main button. */
+  --radius-label: 0.25rem;
+  --radius-tile: 0.375rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-ticket: 1rem;
+  --radius-sheet: 1.5rem;
+
+  --spacing-tap: 2.75rem; /* 44px today; 48px comes with ronde 4 */
 }
 
 html[lang="fr"] {
   --font-active: var(--font-latin);
 }
 
-/* Arabic first; Inter covers "BEH", phone numbers and any Latin fragment. */
+/* Arabic first; the Latin file covers "BEH", digits, phone numbers and U+202F. */
 html[lang="ar"] {
   --font-active: var(--font-arabic), var(--font-latin);
 }
@@ -47,8 +81,8 @@ html {
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-charcoal);
+  background-color: var(--color-chaux);
+  color: var(--color-encre);
   font-family: var(--font-sans);
   font-feature-settings: "kern";
   -webkit-font-smoothing: antialiased;
@@ -68,7 +102,7 @@ html[dir="rtl"] body {
 */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-feuille);
     outline-offset: 3px;
   }
 }

@@ -223,7 +223,7 @@ export function PieceForm({
           dir="rtl"
           maxLength={200}
         />
-        <p className="mt-2 text-xs leading-relaxed text-muted">{t("form.slugNotice")}</p>
+        <p className="mt-2 text-xs leading-relaxed text-pierre">{t("form.slugNotice")}</p>
       </FormSection>
 
       <FormSection title={t("piece.brand")}>
@@ -279,7 +279,7 @@ export function PieceForm({
           checked={values.active}
           onChange={(checked) => set("active", checked)}
         />
-        <p className="mt-2 text-xs leading-relaxed text-muted">{t("deleteNotice")}</p>
+        <p className="mt-2 text-xs leading-relaxed text-pierre">{t("deleteNotice")}</p>
       </FormSection>
 
       <TextAreaField
@@ -300,17 +300,17 @@ export function PieceForm({
         <button
           type="submit"
           disabled={isPending || photoBusy}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:bg-muted"
+          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
         >
           {isPending ? t("form.saving") : t("form.save")}
         </button>
         {/* A disabled button with no reason reads as broken. */}
         {photoBusy ? (
-          <p className="text-sm leading-relaxed text-muted">{t("upload.waitForPhoto")}</p>
+          <p className="text-sm leading-relaxed text-pierre">{t("upload.waitForPhoto")}</p>
         ) : null}
         <Link
           href="/admin/produits"
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep"
+          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
         >
           {tCommon("cancel")}
         </Link>
@@ -322,7 +322,7 @@ export function PieceForm({
         /* Marks THIS paragraph as the form-level one, so the scroll effect above
            can skip it: it sits under the button, which is where she already is. */
         data-form-alert=""
-        className="mt-3 min-h-5 text-sm font-medium text-accent-deep"
+        className="mt-3 min-h-5 text-sm font-medium text-rouge"
       >
         {formError ?? ""}
       </p>

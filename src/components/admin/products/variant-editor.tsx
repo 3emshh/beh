@@ -72,7 +72,7 @@ export function firstDuplicateRow(rows: readonly VariantRow[]): number {
 }
 
 const CELL_CLASS =
-  "tap w-full rounded-2xl border border-sand bg-cream px-3 py-2 text-base text-charcoal";
+  "tap w-full rounded-2xl border border-ligne bg-chaux px-3 py-2 text-base text-encre";
 
 export function VariantEditor({
   rows,
@@ -101,13 +101,13 @@ export function VariantEditor({
         {rows.map((row, index) => (
           <li
             key={index}
-            className={`rounded-card border bg-cream px-3 py-3 ${
-              duplicate === index ? "border-accent" : "border-sand"
+            className={`rounded-card border bg-chaux px-3 py-3 ${
+              duplicate === index ? "border-rouge" : "border-filet"
             }`}
           >
             <div className="flex gap-2">
               <label className="flex-1">
-                <span className="block text-xs font-medium text-muted">{t("variantSize")}</span>
+                <span className="block text-xs font-medium text-pierre">{t("variantSize")}</span>
                 <input
                   type="text"
                   value={row.size}
@@ -120,7 +120,7 @@ export function VariantEditor({
                 />
               </label>
               <label className="flex-1">
-                <span className="block text-xs font-medium text-muted">{t("variantColor")}</span>
+                <span className="block text-xs font-medium text-pierre">{t("variantColor")}</span>
                 <input
                   type="text"
                   value={row.color}
@@ -136,7 +136,7 @@ export function VariantEditor({
 
             <div className="mt-2 flex items-end gap-2">
               <label className="w-28">
-                <span className="block text-xs font-medium text-muted">{t("variantStock")}</span>
+                <span className="block text-xs font-medium text-pierre">{t("variantStock")}</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -152,7 +152,7 @@ export function VariantEditor({
                 type="button"
                 disabled={disabled}
                 onClick={() => onChange(rows.filter((_, position) => position !== index))}
-                className="tap ms-auto inline-flex items-center rounded-full border border-sand bg-cream px-4 text-sm font-medium text-accent-deep transition-colors hover:bg-cream-deep disabled:text-muted"
+                className="tap ms-auto inline-flex items-center rounded-full border border-ligne bg-chaux px-4 text-sm font-medium text-feuille transition-colors hover:bg-chaux-ombree disabled:text-pierre"
               >
                 {t("removeVariant")}
               </button>
@@ -165,14 +165,14 @@ export function VariantEditor({
         type="button"
         disabled={disabled}
         onClick={() => onChange([...rows, emptyVariantRow()])}
-        className="tap mt-3 inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep disabled:text-muted"
+        className="tap mt-3 inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:text-pierre"
       >
         {t("addVariant")}
       </button>
 
       {/* The duplicate message wins: it is about a line she can see, while the
           field-level error may be about the list as a whole. */}
-      <p role="alert" className="mt-2 min-h-5 text-sm font-medium text-accent-deep">
+      <p role="alert" className="mt-2 min-h-5 text-sm font-medium text-rouge">
         {duplicate >= 0 ? t("duplicateVariant") : (error ?? "")}
       </p>
     </div>

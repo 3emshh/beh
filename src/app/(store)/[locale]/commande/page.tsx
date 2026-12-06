@@ -76,13 +76,13 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
       <h1 className="text-3xl font-semibold tracking-tight rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-4 leading-relaxed text-charcoal-soft">{t("findIntro")}</p>
+      <p className="mt-4 leading-relaxed text-pierre">{t("findIntro")}</p>
 
-      <form method="get" className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
+      <form method="get" className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
         <label htmlFor="order-number" className="block font-medium">
           {t("orderNumberLabel")}
         </label>
-        <p id="order-number-hint" className="mt-1 text-sm text-muted">
+        <p id="order-number-hint" className="mt-1 text-sm text-pierre">
           {t("orderNumberHint")}
         </p>
         {/* An order number is Latin text with digits: left to right on /ar too. */}
@@ -101,7 +101,7 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
             invalid ? "order-number-hint order-number-error" : "order-number-hint"
           }
           aria-invalid={invalid || undefined}
-          className="tap mt-2 block w-full rounded-card border border-sand bg-cream px-4 py-2 text-base"
+          className="tap mt-2 block w-full rounded-card border border-ligne bg-chaux px-4 py-2 text-base"
         />
 
         {/* Mounted whether or not there is a message, so the error is announced
@@ -110,21 +110,21 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
           id="order-number-error"
           role="status"
           aria-live="polite"
-          className="mt-2 min-h-6 text-sm font-medium text-accent-deep"
+          className="mt-2 min-h-6 text-sm font-medium text-rouge"
         >
           {invalid ? t("error") : ""}
         </p>
 
         <button
           type="submit"
-          className="tap mt-2 inline-flex items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+          className="tap mt-2 inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {t("findSubmit")}
         </button>
       </form>
 
-      <p className="mt-4 text-sm leading-relaxed text-muted">{t("privacyNote")}</p>
-      <p className="mt-4 leading-relaxed text-charcoal-soft">{t("callShop")}</p>
+      <p className="mt-4 text-sm leading-relaxed text-pierre">{t("privacyNote")}</p>
+      <p className="mt-4 leading-relaxed text-pierre">{t("callShop")}</p>
       <ShopPhoneLine
         className="mt-1"
         label={tBoutique("phoneLabel")}
@@ -134,7 +134,7 @@ export default async function FindOrderPage({ params, searchParams }: Props) {
 
       <Link
         href="/"
-        className="tap mt-6 inline-flex items-center rounded-full border border-sand bg-cream px-5 font-medium transition-colors hover:bg-cream-deep"
+        className="tap mt-6 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
       >
         {tConfirmation("backToShop")}
       </Link>

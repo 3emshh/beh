@@ -56,8 +56,8 @@ function EntranceCard({
 }: EntranceCardProps) {
   const toneClasses =
     tone === "friperie"
-      ? "bg-charcoal text-cream hover:bg-charcoal-soft"
-      : "bg-accent-soft text-charcoal hover:bg-sand";
+      ? "bg-encre text-chaux hover:bg-pierre"
+      : "bg-chaux-ombree text-encre hover:bg-filet";
 
   return (
     <Link
@@ -95,7 +95,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-16">
       <section className="text-start">
-        <p className="text-sm font-medium uppercase tracking-widest text-accent rtl:tracking-normal">
+        <p className="text-sm font-medium uppercase tracking-widest text-feuille rtl:tracking-normal">
           {t("eyebrow")}
         </p>
         {/* The shop's name is a claim of origin and is never translated: on
@@ -104,10 +104,10 @@ export default async function HomePage({ params }: Props) {
         <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl rtl:tracking-normal">
           <BrandName>{t("heading")}</BrandName>
         </h1>
-        <p className="mt-2 max-w-2xl text-lg font-medium text-charcoal-soft">
+        <p className="mt-2 max-w-2xl text-lg font-medium text-pierre">
           {t("headingSubtitle")}
         </p>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-charcoal-soft">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pierre">
           {t("pitch")}
         </p>
       </section>
@@ -136,19 +136,19 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="mt-8 rounded-card border border-sand bg-cream-deep p-5 sm:mt-10 sm:p-6">
+      <section className="mt-8 rounded-card border border-filet bg-chaux-ombree p-5 sm:mt-10 sm:p-6">
         <ul className="space-y-2 text-base leading-relaxed">
           <li className="flex gap-3">
             <span
               aria-hidden="true"
-              className="mt-2 size-2 shrink-0 rounded-full bg-accent"
+              className="mt-2 size-2 shrink-0 rounded-full bg-feuille"
             />
             <span>{t("reassurance.pickup")}</span>
           </li>
           <li className="flex gap-3">
             <span
               aria-hidden="true"
-              className="mt-2 size-2 shrink-0 rounded-full bg-accent"
+              className="mt-2 size-2 shrink-0 rounded-full bg-feuille"
             />
             <span>{t("reassurance.delivery")}</span>
           </li>
@@ -159,14 +159,14 @@ export default async function HomePage({ params }: Props) {
         <h2 id="store-heading" className="text-2xl font-semibold tracking-tight rtl:tracking-normal">
           {t("store.heading")}
         </h2>
-        <address className="mt-3 not-italic leading-relaxed text-charcoal-soft">
-          <span className="block font-medium text-charcoal">
+        <address className="mt-3 not-italic leading-relaxed text-pierre">
+          <span className="block font-medium text-encre">
             {t("store.floor")}
           </span>
           <span className="block">{t("store.mall")}</span>
           <span className="block">{t("store.city")}</span>
         </address>
-        <p className="mt-3 text-muted">{t("store.note")}</p>
+        <p className="mt-3 text-pierre">{t("store.note")}</p>
       </section>
     </div>
   );

@@ -50,11 +50,11 @@ export async function ProductListControls({
           defaultValue={search}
           placeholder={t("search.placeholder")}
           autoComplete="off"
-          className="tap min-w-0 flex-1 rounded-card border border-sand bg-cream px-4 py-2.5 text-base text-charcoal"
+          className="tap min-w-0 flex-1 rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
         />
         <button
           type="submit"
-          className="tap inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-4 text-sm font-semibold text-cream transition-colors hover:bg-accent-deep"
+          className="tap inline-flex shrink-0 items-center justify-center rounded-full bg-feuille px-4 text-sm font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {t("search.label")}
         </button>
@@ -71,8 +71,8 @@ export async function ProductListControls({
                   aria-current={isActive ? "page" : undefined}
                   className={`tap inline-flex items-center rounded-full border px-4 text-sm font-medium transition-colors ${
                     isActive
-                      ? "border-accent bg-accent text-cream"
-                      : "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
+                      ? "border-feuille bg-feuille text-chaux"
+                      : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
                   }`}
                 >
                   {t(FILTER_LABEL_KEY[filter])}

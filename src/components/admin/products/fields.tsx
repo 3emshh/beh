@@ -18,15 +18,15 @@ import { useId } from "react";
  */
 
 const INPUT_CLASS =
-  "tap mt-1 w-full rounded-card border border-sand bg-cream px-4 py-2.5 text-base text-charcoal";
+  "tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre";
 
-const INVALID_CLASS = "border-accent";
+const INVALID_CLASS = "border-rouge";
 
 /** Red sentence under a field, and the id so the input can point at it. */
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-1 text-sm font-medium text-accent-deep">
+    <p id={id} className="mt-1 text-sm font-medium text-rouge">
       {message}
     </p>
   );
@@ -64,11 +64,11 @@ export function TextField({
 
   return (
     <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-charcoal">
+      <label htmlFor={id} className="block text-sm font-medium text-encre">
         {label}
       </label>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-xs text-muted">
+        <p id={hintId} className="mt-0.5 text-xs text-pierre">
           {hint}
         </p>
       ) : null}
@@ -126,7 +126,7 @@ export function TextAreaField({
 
   return (
     <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-charcoal">
+      <label htmlFor={id} className="block text-sm font-medium text-encre">
         {label}
       </label>
       <textarea
@@ -140,7 +140,7 @@ export function TextAreaField({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className={`mt-1 w-full rounded-card border border-sand bg-cream px-4 py-2.5 text-base text-charcoal ${
+        className={`mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre ${
           error ? INVALID_CLASS : ""
         }`}
       />
@@ -184,11 +184,11 @@ export function NumberField({
 
   return (
     <div className="mt-4">
-      <label htmlFor={id} className="block text-sm font-medium text-charcoal">
+      <label htmlFor={id} className="block text-sm font-medium text-encre">
         {label}
       </label>
       {hint ? (
-        <p id={hintId} className="mt-0.5 text-xs text-muted">
+        <p id={hintId} className="mt-0.5 text-xs text-pierre">
           {hint}
         </p>
       ) : null}
@@ -204,8 +204,8 @@ export function NumberField({
               onClick={() => onChange(preset)}
               className={`tap inline-flex items-center rounded-full border px-4 text-sm font-medium transition-colors ${
                 value === preset
-                  ? "border-accent bg-accent text-cream"
-                  : "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
+                  ? "border-feuille bg-feuille text-chaux"
+                  : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
               }`}
             >
               {suffix ? `${preset} ${suffix}` : preset}
@@ -259,15 +259,15 @@ export function ChipChoice<T extends string>({
 
   return (
     <fieldset className="mt-4" aria-describedby={error ? errorId : undefined}>
-      <legend className="text-sm font-medium text-charcoal">{label}</legend>
+      <legend className="text-sm font-medium text-encre">{label}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {options.map((option) => (
           <label
             key={option.value}
             className={`tap inline-flex cursor-pointer items-center rounded-full border px-4 text-sm font-medium transition-colors ${
               value === option.value
-                ? "border-accent bg-accent text-cream"
-                : "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
+                ? "border-feuille bg-feuille text-chaux"
+                : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
             }`}
           >
             <input
@@ -304,14 +304,14 @@ export function CheckboxField({
 
   return (
     <div className="mt-4">
-      <label htmlFor={id} className="tap flex items-center gap-3 text-base font-medium text-charcoal">
+      <label htmlFor={id} className="tap flex items-center gap-3 text-base font-medium text-encre">
         <input
           id={id}
           type="checkbox"
           checked={checked}
           disabled={disabled}
           onChange={(event) => onChange(event.target.checked)}
-          className="size-6 rounded border-sand accent-[var(--color-accent)]"
+          className="size-6 rounded border-ligne accent-feuille"
         />
         {label}
       </label>
@@ -328,8 +328,8 @@ export function FormSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mt-6 rounded-card border border-sand bg-cream-deep/40 px-4 py-4">
-      <h2 className="text-base font-semibold text-charcoal">{title}</h2>
+    <section className="mt-6 rounded-card border border-filet bg-chaux-ombree/40 px-4 py-4">
+      <h2 className="text-base font-semibold text-encre">{title}</h2>
       {children}
     </section>
   );

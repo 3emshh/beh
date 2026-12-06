@@ -37,8 +37,8 @@ export function LegalPage({
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
         {title}
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-charcoal-soft">{intro}</p>
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-4 text-lg leading-relaxed text-pierre">{intro}</p>
+      <p className="mt-3 text-sm text-pierre">
         {lastUpdatedLabel} :{" "}
         {formatDate(LEGAL_LAST_UPDATED, locale)}
       </p>
@@ -60,7 +60,7 @@ export function LegalSection({
       <h2 className="text-xl font-semibold tracking-tight sm:text-2xl rtl:tracking-normal">
         {heading}
       </h2>
-      <div className="mt-3 space-y-3 leading-relaxed text-charcoal-soft">
+      <div className="mt-3 space-y-3 leading-relaxed text-pierre">
         {children}
       </div>
     </section>

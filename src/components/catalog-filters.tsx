@@ -40,8 +40,8 @@ type ChipProps = {
 
 function Chip({ href, active, children }: ChipProps) {
   const tone = active
-    ? "bg-charcoal text-cream"
-    : "border border-sand bg-cream text-charcoal hover:bg-cream-deep";
+    ? "bg-encre text-chaux"
+    : "border border-filet bg-chaux text-encre hover:bg-chaux-ombree";
   return (
     <Link
       href={href}
@@ -73,7 +73,7 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
 
       {facets.categories.length > 0 && (
         <div className="mt-3">
-          <h3 id="catalog-filter-category" className="text-sm font-medium text-muted">
+          <h3 id="catalog-filter-category" className="text-sm font-medium text-pierre">
             {t("filters.category")}
           </h3>
           <ul
@@ -110,7 +110,7 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
 
       {facets.sizes.length > 0 && (
         <div className="mt-4">
-          <h3 id="catalog-filter-size" className="text-sm font-medium text-muted">
+          <h3 id="catalog-filter-size" className="text-sm font-medium text-pierre">
             {t("filters.size")}
           </h3>
           <ul
@@ -147,10 +147,10 @@ export async function CatalogFilters({ facets, selected, basePath }: CatalogFilt
 
       {hasFilters && (
         <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span className="text-muted">{t("filters.applied")}</span>
+          <span className="text-pierre">{t("filters.applied")}</span>
           <Link
             href={basePath}
-            className="tap inline-flex items-center font-medium text-accent-deep underline underline-offset-4"
+            className="tap inline-flex items-center font-medium text-feuille underline underline-offset-4"
           >
             {t("filters.clear")}
           </Link>

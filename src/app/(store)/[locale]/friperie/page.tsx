@@ -33,11 +33,11 @@ export default async function FriperiePage({ params }: Props) {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-3 max-w-2xl text-lg text-charcoal-soft">{t("intro")}</p>
+      <p className="mt-3 max-w-2xl text-lg text-pierre">{t("intro")}</p>
 
       {/* A lot is sold as a whole: there is nothing to choose, and saying so
           here saves the customer from hunting for a size selector. */}
-      <p className="mt-4 max-w-2xl rounded-card border border-sand bg-cream-deep p-4 text-base text-charcoal-soft">
+      <p className="mt-4 max-w-2xl rounded-card border border-filet bg-chaux-ombree p-4 text-base text-pierre">
         {t("noSizes")}
       </p>
 
@@ -49,16 +49,16 @@ export default async function FriperiePage({ params }: Props) {
           >
             {t("listHeading")}
           </h2>
-          <p className="text-base text-muted">{t("results", { count: lots.length })}</p>
+          <p className="text-base text-pierre">{t("results", { count: lots.length })}</p>
         </div>
 
         {lots.length === 0 ? (
-          <div className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
+          <div className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
             {/* Not the catalogue's "no match" copy: this page has no filters,
                 so telling the visitor to remove one would be nonsense, and it
                 counts in lots rather than in articles. */}
             <h3 className="text-lg font-semibold">{t("emptyTitle")}</h3>
-            <p className="mt-2 text-charcoal-soft">{t("emptyDescription")}</p>
+            <p className="mt-2 text-pierre">{t("emptyDescription")}</p>
           </div>
         ) : (
           <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">

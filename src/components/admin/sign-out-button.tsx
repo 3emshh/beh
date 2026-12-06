@@ -22,7 +22,7 @@ export async function SignOutButton() {
     >
       <button
         type="submit"
-        className="tap inline-flex items-center rounded-full border border-sand px-3 py-1.5 text-sm font-medium text-muted"
+        className="tap inline-flex items-center rounded-full border border-ligne px-3 py-1.5 text-sm font-medium text-pierre"
       >
         {t("signOut")}
       </button>

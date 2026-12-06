@@ -36,20 +36,20 @@ export default function AdminError({ reset }: { error: Error; reset: () => void 
 
   return (
     <div className="mx-auto w-full max-w-screen-sm px-4 py-10">
-      <h1 className="text-xl font-semibold text-charcoal">{t("error.title")}</h1>
-      <p className="mt-3 text-sm leading-relaxed text-charcoal-soft">{t("error.description")}</p>
+      <h1 className="text-xl font-semibold text-encre">{t("error.title")}</h1>
+      <p className="mt-3 text-sm leading-relaxed text-pierre">{t("error.description")}</p>
 
       <div className="mt-6 flex flex-col gap-2">
         <button
           type="button"
           onClick={reset}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {t("common.retry")}
         </button>
         <Link
           href="/admin/login"
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep"
+          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
         >
           {t("error.signIn")}
         </Link>

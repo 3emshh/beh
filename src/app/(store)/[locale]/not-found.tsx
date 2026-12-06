@@ -9,12 +9,12 @@ export default function NotFoundPage() {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-3 max-w-2xl text-lg text-charcoal-soft">
+      <p className="mt-3 max-w-2xl text-lg text-pierre">
         {t("description")}
       </p>
       <Link
         href="/"
-        className="tap mt-8 inline-flex items-center rounded-full bg-charcoal px-6 font-semibold text-cream transition-colors hover:bg-charcoal-soft"
+        className="tap mt-8 inline-flex items-center rounded-full bg-encre px-6 font-semibold text-chaux transition-colors hover:bg-pierre"
       >
         {t("backHome")}
       </Link>

@@ -67,11 +67,11 @@ function CheckoutSkeleton({ label }: { label: string }) {
         {[0, 1, 2].map((block) => (
           <div
             key={block}
-            className="rounded-card border border-sand bg-cream p-5"
+            className="rounded-card border border-filet bg-chaux p-5"
           >
-            <div className="h-4 w-24 rounded-full bg-cream-deep" />
-            <div className="mt-3 h-6 w-2/3 rounded-full bg-cream-deep" />
-            <div className="mt-4 h-11 w-full rounded-card bg-cream-deep" />
+            <div className="h-4 w-24 rounded-full bg-chaux-ombree" />
+            <div className="mt-3 h-6 w-2/3 rounded-full bg-chaux-ombree" />
+            <div className="mt-4 h-11 w-full rounded-card bg-chaux-ombree" />
           </div>
         ))}
       </div>
@@ -84,21 +84,21 @@ function EmptyCheckout() {
   const tCart = useTranslations("cart");
 
   return (
-    <div className="mt-8 rounded-card border border-sand bg-cream-deep p-6">
+    <div className="mt-8 rounded-card border border-filet bg-chaux-ombree p-6">
       <h2 className="text-xl font-semibold tracking-tight rtl:tracking-normal">
         {tCart("empty.title")}
       </h2>
-      <p className="mt-2 text-charcoal-soft">{t("emptyCart")}</p>
+      <p className="mt-2 text-pierre">{t("emptyCart")}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href="/friperie"
-          className="tap inline-flex items-center justify-center rounded-full bg-accent px-5 text-base font-medium text-cream transition-colors hover:bg-accent-deep"
+          className="tap inline-flex items-center justify-center rounded-full bg-feuille px-5 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {tCart("empty.friperie")}
         </Link>
         <Link
           href="/pret-a-porter"
-          className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream px-5 text-base font-medium transition-colors hover:bg-cream-deep"
+          className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
         >
           {tCart("empty.pretAPorter")}
         </Link>
@@ -364,12 +364,12 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
         <div
           ref={summaryRef}
           tabIndex={-1}
-          className="rounded-card border border-accent-deep bg-accent-soft p-5 outline-none"
+          className="rounded-card border border-rouge bg-rouge-pale p-5 outline-none"
         >
           <h2 className="text-lg font-semibold tracking-tight rtl:tracking-normal">
             {t("errors.heading")}
           </h2>
-          <ul className="mt-2 list-disc space-y-1 ps-5 text-charcoal-soft">
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-pierre">
             {/* Keyed by index: two lines of the same product can produce the
                 same message, and the list is rebuilt whole on every attempt. */}
             {summaryMessages.map(({ field, code }, index) => (
@@ -379,17 +379,17 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
         </div>
       ) : null}
 
-      <p className="mt-4 text-sm text-muted">{t("requiredHint")}</p>
+      <p className="mt-4 text-sm text-pierre">{t("requiredHint")}</p>
 
       {/* Step 1 - pickup or delivery. A real fieldset/legend with two radios:
           arrow keys move between them and the group is announced once. */}
       {/* The card is the wrapper, not the fieldset: a bordered fieldset makes
           the browser punch its legend through the top border, which a two-line
           legend inside a rounded card renders as a broken frame. */}
-      <div className="mt-4 rounded-card border border-sand bg-cream p-5 sm:p-6">
+      <div className="mt-4 rounded-card border border-filet bg-chaux p-5 sm:p-6">
         <fieldset className="min-w-0">
           <legend className="w-full p-0">
-            <span className="block text-sm font-medium text-muted">
+            <span className="block text-sm font-medium text-pierre">
               {stepLabel("fulfillment")}
             </span>
             <span className="mt-1 block text-xl font-semibold tracking-tight rtl:tracking-normal">
@@ -420,8 +420,8 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
                   key={option.value}
                   className={`tap flex cursor-pointer items-start gap-3 rounded-card border p-4 text-start transition-colors ${
                     active
-                      ? "border-accent bg-accent-soft"
-                      : "border-sand bg-cream hover:bg-cream-deep"
+                      ? "border-feuille bg-feuille-pale"
+                      : "border-ligne bg-chaux hover:bg-chaux-ombree"
                   }`}
                 >
                   <input
@@ -430,18 +430,18 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
                     value={option.value}
                     checked={active}
                     onChange={() => setFulfillment(option.value)}
-                    className="mt-1 size-5 shrink-0 accent-accent"
+                    className="mt-1 size-5 shrink-0 accent-feuille"
                   />
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="text-base font-semibold">
                         {option.label}
                       </span>
-                      <span className="rounded-full border border-sand bg-cream px-2 py-0.5 text-xs font-medium text-charcoal-soft">
+                      <span className="rounded-full border border-filet bg-chaux px-2 py-0.5 text-xs font-medium text-pierre">
                         {option.badge}
                       </span>
                     </span>
-                    <span className="mt-1 block text-sm text-charcoal-soft">
+                    <span className="mt-1 block text-sm text-pierre">
                       {option.description}
                     </span>
                   </span>
@@ -486,7 +486,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
           {/* Always rendered, so the price is announced when it lands. */}
           <p
             aria-live="polite"
-            className="mt-3 rounded-card border border-sand bg-cream-deep p-4 text-base font-medium"
+            className="mt-3 rounded-card border border-filet bg-chaux-ombree p-4 text-base font-medium"
           >
             {selectedWilaya !== null ? (
               t("shippingPriceForWilaya", {
@@ -497,7 +497,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
             ) : wilayas.length === 0 ? (
               t("shippingUnknown")
             ) : (
-              <span className="font-normal text-charcoal-soft">
+              <span className="font-normal text-pierre">
                 {t("shippingNote")}
               </span>
             )}
@@ -614,12 +614,12 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
             name="marketingConsent"
             checked={marketingConsent}
             onChange={(event) => setMarketingConsent(event.target.checked)}
-            className="mt-1 size-5 shrink-0 accent-accent"
+            className="mt-1 size-5 shrink-0 accent-feuille"
           />
           <span className="min-w-0">
             <span className="block text-base">{t("consent.label")}</span>
             {/* consent.note already opens on "Facultatif." in both languages. */}
-            <span className="mt-1 block text-sm text-muted">
+            <span className="mt-1 block text-sm text-pierre">
               {t("consent.note")}
             </span>
           </span>
@@ -651,7 +651,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
           aria-describedby={
             fieldErrorList("form").length > 0 ? fieldId("form-error") : undefined
           }
-          className="tap mt-6 inline-flex w-full items-center justify-center rounded-full bg-accent px-6 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:bg-muted"
+          className="tap mt-6 inline-flex w-full items-center justify-center rounded-full bg-feuille px-6 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
         >
           {phase === "idle" ? t("submit") : t("submitting")}
         </button>
@@ -659,7 +659,7 @@ export function CheckoutForm({ wilayas }: { wilayas: WilayaRate[] }) {
         {/* Next to the button, the two things that decide whether she dares to
             press it: we telephone to confirm, and nothing is paid online (the
             recap just above ends on the payment note). */}
-        <p className="mt-3 text-sm text-charcoal-soft">{t("phoneNote")}</p>
+        <p className="mt-3 text-sm text-pierre">{t("phoneNote")}</p>
       </FormSection>
     </form>
   );

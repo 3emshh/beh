@@ -80,16 +80,16 @@ export function ConsentToggle({
         aria-label={`${label} : ${customerName}`}
         className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
           next
-            ? "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
-            : "border-accent-deep bg-accent-soft text-accent-deep hover:bg-accent-soft/70"
+            ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
+            : "border-encre bg-chaux-ombree text-encre hover:bg-filet"
         }`}
       >
         {isPending ? t("saving") : label}
       </button>
-      <p className="mt-1 text-xs leading-relaxed text-muted">
+      <p className="mt-1 text-xs leading-relaxed text-pierre">
         {next ? t("grantHint") : t("revokeHint")}
       </p>
-      <p role="alert" className="min-h-5 text-xs font-medium text-accent-deep">
+      <p role="alert" className="min-h-5 text-xs font-medium text-rouge">
         {error ?? ""}
       </p>
     </form>

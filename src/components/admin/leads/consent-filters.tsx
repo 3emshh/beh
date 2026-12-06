@@ -40,8 +40,8 @@ export function ConsentFilters({ query }: { query: LeadsQuery }): React.JSX.Elem
                 aria-current={isActive ? "page" : undefined}
                 className={`tap inline-flex items-center rounded-full border px-3 text-sm font-medium transition-colors ${
                   isActive
-                    ? "border-accent bg-accent text-cream"
-                    : "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
+                    ? "border-feuille bg-feuille text-chaux"
+                    : "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
                 }`}
               >
                 {t(FILTER_LABEL_KEY[filter])}

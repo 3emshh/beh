@@ -11,9 +11,9 @@ import type { ReactNode } from "react";
  */
 
 const CONTROL_BASE =
-  "tap mt-2 block w-full rounded-card border bg-cream px-4 py-2.5 text-base text-charcoal";
-const CONTROL_OK = "border-sand";
-const CONTROL_ERROR = "border-accent-deep bg-accent-soft/40";
+  "tap mt-2 block w-full rounded-card border bg-chaux px-4 py-2.5 text-base text-encre";
+const CONTROL_OK = "border-ligne";
+const CONTROL_ERROR = "border-rouge bg-rouge-pale";
 
 function controlClass(hasError: boolean): string {
   return `${CONTROL_BASE} ${hasError ? CONTROL_ERROR : CONTROL_OK}`;
@@ -40,7 +40,7 @@ export function FieldError({
 }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-2 text-sm font-medium text-accent-deep">
+    <p id={id} className="mt-2 text-sm font-medium text-rouge">
       {message}
     </p>
   );
@@ -62,7 +62,7 @@ export function ErrorList({
   return (
     <ul
       id={id}
-      className="mt-3 space-y-1 text-sm font-medium text-accent-deep"
+      className="mt-3 space-y-1 text-sm font-medium text-rouge"
     >
       {/* Keyed by index, not by content: the list is re-rendered whole on every
           failed attempt and never reordered, and two lines of the same product
@@ -86,7 +86,7 @@ function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="block text-sm font-medium text-charcoal-soft"
+      className="block text-sm font-medium text-pierre"
     >
       {children}
       {/* The asterisk is decoration: aria-required carries the meaning. */}
@@ -125,12 +125,12 @@ function FieldShell({ id, label, hint, hintLive, error, required, children }: Fi
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="mt-1 min-h-5 text-sm text-muted"
+          className="mt-1 min-h-5 text-sm text-pierre"
         >
           {hint ?? ""}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
+        <p id={`${id}-hint`} className="mt-1 text-sm text-pierre">
           {hint}
         </p>
       ) : null}
@@ -289,7 +289,7 @@ export function SelectField({
         // point at it: letting it flicker in and out would drop the region a
         // screen reader is listening to.
         aria-describedby={describedBy(id, hintLive === true || Boolean(hint), Boolean(error))}
-        className={`${controlClass(Boolean(error))} disabled:cursor-not-allowed disabled:bg-cream-deep disabled:text-muted`}
+        className={`${controlClass(Boolean(error))} disabled:cursor-not-allowed disabled:bg-chaux-ombree disabled:text-pierre`}
       >
         {children}
       </select>
@@ -317,9 +317,9 @@ export function FormSection({
   return (
     <section
       aria-labelledby={`${id}-heading`}
-      className="mt-8 rounded-card border border-sand bg-cream p-5 sm:p-6"
+      className="mt-8 rounded-card border border-filet bg-chaux p-5 sm:p-6"
     >
-      <p className="text-sm font-medium text-muted">{stepLabel}</p>
+      <p className="text-sm font-medium text-pierre">{stepLabel}</p>
       <h2
         id={`${id}-heading`}
         className="mt-1 text-xl font-semibold tracking-tight rtl:tracking-normal"

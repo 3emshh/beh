@@ -89,7 +89,7 @@ function CgvContent() {
           {t("withdrawal.p1")}{" "}
           <Link
             href="/retours"
-            className="underline underline-offset-4 hover:text-accent-deep"
+            className="underline underline-offset-4 hover:text-feuille"
           >
             {tFooter("retours")}
           </Link>
@@ -101,7 +101,7 @@ function CgvContent() {
           {t("data.p1")}{" "}
           <Link
             href="/confidentialite"
-            className="underline underline-offset-4 hover:text-accent-deep"
+            className="underline underline-offset-4 hover:text-feuille"
           >
             {tFooter("confidentialite")}
           </Link>

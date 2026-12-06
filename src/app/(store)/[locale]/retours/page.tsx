@@ -38,19 +38,19 @@ function RetoursContent() {
       {/* The legal right first, and visually stronger than the commercial
           gesture below it: the two are constantly confused, and only one of
           them gives the customer her money back. */}
-      <div className="rounded-card border border-accent-soft bg-accent-soft/40 p-5 sm:p-6">
+      <div className="rounded-card border border-filet bg-chaux-ombree p-5 sm:p-6">
         <LegalSection heading={t("legal.heading")}>
           <p>{t("legal.p1")}</p>
           <p>{t("legal.p2")}</p>
           <p>{t("legal.p3")}</p>
-          <p className="font-medium text-charcoal">{t("legal.p4")}</p>
+          <p className="font-medium text-encre">{t("legal.p4")}</p>
         </LegalSection>
       </div>
 
-      <div className="rounded-card border border-sand bg-cream-deep p-5 sm:p-6">
+      <div className="rounded-card border border-filet bg-chaux-ombree p-5 sm:p-6">
         <LegalSection heading={t("exchange.heading")}>
           <p>{t("exchange.p1")}</p>
-          <p className="font-medium text-charcoal">{t("exchange.p2")}</p>
+          <p className="font-medium text-encre">{t("exchange.p2")}</p>
           <p>{t("exchange.p3")}</p>
         </LegalSection>
       </div>

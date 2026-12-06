@@ -32,13 +32,13 @@ export default async function AdminLoginPage() {
 
   return (
     <main className="mx-auto w-full max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold tracking-tight text-charcoal">{t("title")}</h1>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{t("intro")}</p>
+      <h1 className="text-2xl font-semibold tracking-tight text-encre">{t("title")}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-pierre">{t("intro")}</p>
 
       {configured ? (
         <LoginForm />
       ) : (
-        <p className="mt-6 rounded-card border border-sand bg-cream-deep/60 px-4 py-4 text-sm leading-relaxed text-charcoal-soft">
+        <p className="mt-6 rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4 text-sm leading-relaxed text-pierre">
           {t("notConfigured")}
         </p>
       )}

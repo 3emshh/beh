@@ -50,12 +50,12 @@ export default async function CheckoutPage({ params }: Props) {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-4 text-charcoal-soft">{t("intro")}</p>
+      <p className="mt-4 text-pierre">{t("intro")}</p>
 
       <div className="mt-5">
         <Link
           href="/panier"
-          className="tap inline-flex items-center rounded-full border border-sand bg-cream px-5 text-base font-medium transition-colors hover:bg-cream-deep"
+          className="tap inline-flex items-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
         >
           {t("backToCart")}
         </Link>

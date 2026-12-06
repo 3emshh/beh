@@ -74,7 +74,7 @@ export default async function PretAPorterPage({ params, searchParams }: Props) {
       <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
         {t("title")}
       </h1>
-      <p className="mt-3 max-w-2xl text-lg text-charcoal-soft">{t("intro")}</p>
+      <p className="mt-3 max-w-2xl text-lg text-pierre">{t("intro")}</p>
 
       <CatalogFilters facets={facets} selected={selected} basePath={BASE_PATH} />
 
@@ -88,26 +88,26 @@ export default async function PretAPorterPage({ params, searchParams }: Props) {
           </h2>
           {/* aria-live: after a filter click the count is the only proof that
               anything happened for someone who does not see the grid. */}
-          <p aria-live="polite" className="text-base text-muted">
+          <p aria-live="polite" className="text-base text-pierre">
             {tCatalog("results", { count: pieces.length })}
           </p>
         </div>
 
         {pieces.length === 0 ? (
-          <div className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
+          <div className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
             {/* Without a filter there is nothing to remove: the "no match"
                 wording would send the visitor looking for a selection that
                 does not exist. */}
             <h3 className="text-lg font-semibold">
               {tCatalog(hasFilters ? "empty.title" : "empty.noneYetTitle")}
             </h3>
-            <p className="mt-2 text-charcoal-soft">
+            <p className="mt-2 text-pierre">
               {tCatalog(hasFilters ? "empty.description" : "empty.noneYet")}
             </p>
             {hasFilters && (
               <Link
                 href={BASE_PATH}
-                className="tap mt-4 inline-flex items-center rounded-full bg-charcoal px-5 font-medium text-cream transition-colors hover:bg-charcoal-soft"
+                className="tap mt-4 inline-flex items-center rounded-full bg-encre px-5 font-medium text-chaux transition-colors hover:bg-pierre"
               >
                 {tCatalog("empty.clearCta")}
               </Link>
@@ -115,7 +115,7 @@ export default async function PretAPorterPage({ params, searchParams }: Props) {
           </div>
         ) : (
           <>
-            {!hasFilters && <p className="mt-2 text-sm text-muted">{tCatalog("sortNote")}</p>}
+            {!hasFilters && <p className="mt-2 text-sm text-pierre">{tCatalog("sortNote")}</p>}
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {pieces.map((piece, index) => (
                 <li key={piece.id}>

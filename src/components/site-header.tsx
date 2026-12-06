@@ -8,7 +8,7 @@ export async function SiteHeader() {
   const t = await getTranslations("common");
 
   return (
-    <header className="sticky top-0 z-10 border-b border-sand bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-10 border-b border-filet bg-chaux/95 backdrop-blur">
       {/* flex-wrap: on very narrow phones (< ~346px) or large font settings the
           nav + switcher group drops to a second line instead of overflowing. */}
       <div className="mx-auto flex w-full min-w-0 max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 sm:px-6">
@@ -28,7 +28,7 @@ export async function SiteHeader() {
               <li>
                 <Link
                   href="/friperie"
-                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-cream-deep"
+                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-chaux-ombree"
                 >
                   {t("nav.friperie")}
                 </Link>
@@ -36,7 +36,7 @@ export async function SiteHeader() {
               <li>
                 <Link
                   href="/pret-a-porter"
-                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-cream-deep"
+                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-chaux-ombree"
                 >
                   {t("nav.pretAPorter")}
                 </Link>
@@ -44,7 +44,7 @@ export async function SiteHeader() {
               <li>
                 <Link
                   href="/boutique"
-                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-cream-deep"
+                  className="tap inline-flex items-center whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-chaux-ombree"
                 >
                   {t("nav.boutique")}
                 </Link>

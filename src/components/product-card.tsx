@@ -27,7 +27,7 @@ function imageAlt(image: CatalogImage | null, locale: AppLocale, name: string): 
 
 /** Shared card shell: the whole card is ONE link, which is the only tap target. */
 const CARD_CLASS =
-  "group tap flex h-full w-full flex-col rounded-card bg-cream-deep/60 p-3 transition-colors hover:bg-cream-deep focus-visible:bg-cream-deep";
+  "group tap flex h-full w-full flex-col rounded-card bg-chaux-ombree/60 p-3 transition-colors hover:bg-chaux-ombree focus-visible:bg-chaux-ombree";
 
 type LotCardProps = {
   lot: LotListItem;
@@ -54,21 +54,21 @@ export async function LotCard({ lot, locale, priority = false }: LotCardProps) {
         />
         {/* The weight is the single most important fact about a lot, so it
             sits on the photo and not only in the text below. */}
-        <span className="absolute start-2 top-2 rounded-full bg-charcoal px-3 py-1 text-sm font-semibold text-cream">
+        <span className="absolute start-2 top-2 rounded-full bg-encre px-3 py-1 text-sm font-semibold text-chaux">
           {tFriperie("lotBadge", { weight: String(lot.weightKg) })}
         </span>
       </div>
 
       <h3 className="mt-3 text-lg font-semibold leading-snug">{name}</h3>
 
-      <p className="mt-1 text-base text-charcoal-soft">
-        <span className="text-muted">{tFriperie("audienceLabel")}</span>{" "}
+      <p className="mt-1 text-base text-pierre">
+        <span className="text-pierre">{tFriperie("audienceLabel")}</span>{" "}
         {tProduct(`audience.${lot.targetAudience}`)}
       </p>
 
       <p className="mt-2 text-lg font-semibold">
         <Price centimes={lot.priceDzd} locale={locale} />{" "}
-        <span className="text-base font-normal text-muted">{tFriperie("perLot")}</span>
+        <span className="text-base font-normal text-pierre">{tFriperie("perLot")}</span>
       </p>
     </Link>
   );
@@ -99,14 +99,14 @@ export async function PieceCard({ piece, locale, priority = false }: PieceCardPr
           className={piece.hasStock ? "" : "opacity-60"}
         />
         {!piece.hasStock && (
-          <span className="absolute start-2 top-2 rounded-full bg-charcoal px-3 py-1 text-sm font-semibold text-cream">
+          <span className="absolute start-2 top-2 rounded-full bg-encre px-3 py-1 text-sm font-semibold text-chaux">
             {tProduct("stock.out")}
           </span>
         )}
       </div>
 
       {piece.brand && (
-        <p className="mt-3 text-sm font-medium uppercase tracking-wide text-muted rtl:tracking-normal">
+        <p className="mt-3 text-sm font-medium uppercase tracking-wide text-pierre rtl:tracking-normal">
           {piece.brand}
         </p>
       )}
@@ -114,13 +114,13 @@ export async function PieceCard({ piece, locale, priority = false }: PieceCardPr
       <h3 className="mt-1 text-lg font-semibold leading-snug">{name}</h3>
 
       {piece.category && (
-        <p className="mt-1 text-base text-charcoal-soft">
+        <p className="mt-1 text-base text-pierre">
           {categoryLabel(tCatalog, piece.category)}
         </p>
       )}
 
       {piece.sizes.length > 0 && (
-        <p className="mt-1 text-sm text-muted">
+        <p className="mt-1 text-sm text-pierre">
           {!isOneSizeOnly(piece.sizes) && <>{tProduct("sizeLabel")}{" "}</>}
           {piece.sizes.map((size) => sizeLabel(tCatalog, size)).join(" · ")}
         </p>

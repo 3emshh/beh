@@ -33,15 +33,15 @@ export function ExportLink({ query }: { query: LeadsQuery }): React.JSX.Element 
         : t("export.all");
 
   return (
-    <div className="mt-4 rounded-card border border-sand bg-cream px-4 py-4">
+    <div className="mt-4 rounded-card border border-filet bg-chaux px-4 py-4">
       <a
         href={leadsHref(query, "/admin/leads/export")}
-        className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-4 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+        className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
       >
         {t("export.button")}
       </a>
-      <p className="mt-2 text-xs leading-relaxed text-muted">{t("export.hint")}</p>
-      <p className="mt-1 text-xs leading-relaxed font-medium text-charcoal-soft">{scopeNote}</p>
+      <p className="mt-2 text-xs leading-relaxed text-pierre">{t("export.hint")}</p>
+      <p className="mt-1 text-xs leading-relaxed font-medium text-pierre">{scopeNote}</p>
     </div>
   );
 }

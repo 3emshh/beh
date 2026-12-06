@@ -76,28 +76,28 @@ export default async function AdminProductsPage({
         <p
           role="status"
           aria-live="polite"
-          className="rounded-2xl bg-accent-soft px-3 py-2 text-sm font-medium text-charcoal-soft"
+          className="rounded-2xl bg-chaux-ombree px-3 py-2 text-sm font-medium text-pierre"
         >
           {t("form.saved")}
         </p>
       ) : null}
 
-      <p className="text-sm leading-relaxed text-muted">{t("intro")}</p>
+      <p className="text-sm leading-relaxed text-pierre">{t("intro")}</p>
 
       {/* The two creation routes are separate on purpose: a lot and a piece are
           not one form with a switch. She picks what she is adding first. */}
       <div className="mt-4">
-        <h2 className="text-sm font-semibold text-charcoal">{t("new.heading")}</h2>
+        <h2 className="text-sm font-semibold text-encre">{t("new.heading")}</h2>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/admin/produits/nouveau/lot"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
           >
             {t("new.lot")}
           </Link>
           <Link
             href="/admin/produits/nouveau/piece"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep"
+            className="tap inline-flex flex-1 items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree"
           >
             {t("new.piece")}
           </Link>
@@ -107,12 +107,12 @@ export default async function AdminProductsPage({
       <ProductListControls kind={kind} search={search} />
 
       {/* The REAL total for this filter, which can exceed the cards rendered. */}
-      {total > 0 ? <p className="mt-3 text-sm text-muted">{t("count", { count: total })}</p> : null}
+      {total > 0 ? <p className="mt-3 text-sm text-pierre">{t("count", { count: total })}</p> : null}
 
       {items.length === 0 ? (
-        <div className="mt-4 rounded-card bg-cream-deep/60 p-4">
+        <div className="mt-4 rounded-card bg-chaux-ombree/60 p-4">
           <h2 className="text-base font-semibold">{t("empty.title")}</h2>
-          <p className="mt-1 text-sm text-charcoal-soft">{t("empty.description")}</p>
+          <p className="mt-1 text-sm text-pierre">{t("empty.description")}</p>
         </div>
       ) : (
         <ul className="mt-4 flex flex-col gap-3">
@@ -125,7 +125,7 @@ export default async function AdminProductsPage({
       )}
 
       {/* Said once, at the bottom, where she looks for a delete button. */}
-      <p className="mt-5 rounded-card border border-sand bg-cream-deep/40 px-4 py-3 text-xs leading-relaxed text-muted">
+      <p className="mt-5 rounded-card border border-filet bg-chaux-ombree/40 px-4 py-3 text-xs leading-relaxed text-pierre">
         {t("deleteNotice")}
       </p>
     </AdminPage>

@@ -37,11 +37,11 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
   return (
     <article
       className={`rounded-card border px-3 py-3 ${
-        item.active ? "border-sand bg-cream-deep/50" : "border-sand bg-cream-deep/20"
+        item.active ? "border-filet bg-chaux-ombree/50" : "border-filet bg-chaux-ombree/20"
       }`}
     >
       <div className="flex gap-3">
-        <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-sand">
+        <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-filet">
           {item.imageUrl ? (
             /* `unoptimized`: one owner, one phone — the optimizer would re-fetch
                /media/products/... from the app itself for a 80 px thumbnail. The
@@ -55,7 +55,7 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
               className={`object-cover ${item.active ? "" : "opacity-60"}`}
             />
           ) : (
-            <span className="flex h-full items-center justify-center px-1 text-center text-[0.65rem] leading-tight text-muted">
+            <span className="flex h-full items-center justify-center px-1 text-center text-[0.65rem] leading-tight text-pierre">
               {t("card.noImage")}
             </span>
           )}
@@ -63,31 +63,31 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-charcoal px-2.5 py-0.5 text-xs font-semibold text-cream">
+            <span className="rounded-full bg-encre px-2.5 py-0.5 text-xs font-semibold text-chaux">
               {t(KIND_LABEL_KEY[item.kind])}
             </span>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                item.active ? "bg-accent-soft text-charcoal" : "bg-sand text-charcoal-soft"
+                item.active ? "bg-chaux-ombree text-encre" : "bg-filet text-pierre"
               }`}
             >
               {item.active ? t("card.active") : t("card.inactive")}
             </span>
           </div>
 
-          <h2 className="mt-1 text-base font-semibold leading-snug text-charcoal">{item.nameFr}</h2>
+          <h2 className="mt-1 text-base font-semibold leading-snug text-encre">{item.nameFr}</h2>
 
-          <p className="mt-0.5 text-sm font-semibold tabular-nums text-charcoal-soft">
+          <p className="mt-0.5 text-sm font-semibold tabular-nums text-pierre">
             {formatDzd(item.priceDzd, routing.defaultLocale)}
           </p>
 
           {item.kind === "lot" ? (
-            <p className="mt-0.5 text-sm text-muted">
+            <p className="mt-0.5 text-sm text-pierre">
               {`${t("lot.weight")} : ${item.weightKg} kg`}
               {item.targetAudience ? ` · ${t(AUDIENCE_LABEL_KEY[item.targetAudience])}` : null}
             </p>
           ) : (
-            <p className="mt-0.5 text-sm text-muted">
+            <p className="mt-0.5 text-sm text-pierre">
               {/* Total across every size and colour. A lot shows its weight
                   instead: it is sold by the kilo and has no stock to count. */}
               {`${t("card.stock")} : ${item.totalStock ?? 0}`}
@@ -100,7 +100,7 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
       <div className="mt-3 flex flex-col gap-2">
         <Link
           href={`/admin/produits/${item.id}`}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-4 py-2 text-sm font-semibold text-cream transition-colors hover:bg-accent-deep"
+          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-4 py-2 text-sm font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {t("card.edit")}
         </Link>

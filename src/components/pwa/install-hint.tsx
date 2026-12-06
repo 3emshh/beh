@@ -138,7 +138,7 @@ export function InstallHint(): React.JSX.Element | null {
   if (mode === "installed") {
     return (
       <section className="mx-auto w-full max-w-screen-sm px-4 pt-4">
-        <p className="rounded-card border border-sand bg-cream-deep/60 px-4 py-3 text-sm text-charcoal-soft">
+        <p className="rounded-card border border-filet bg-chaux-ombree/60 px-4 py-3 text-sm text-pierre">
           {t("install.installed")}
         </p>
       </section>
@@ -150,14 +150,14 @@ export function InstallHint(): React.JSX.Element | null {
       aria-labelledby="pwa-install-title"
       className="mx-auto w-full max-w-screen-sm px-4 pt-4"
     >
-      <div className="rounded-card border border-sand bg-cream-deep/60 px-4 py-4">
+      <div className="rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4">
         <h2
           id="pwa-install-title"
-          className="text-base font-semibold leading-snug text-charcoal"
+          className="text-base font-semibold leading-snug text-encre"
         >
           {t("install.title")}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-charcoal-soft">
+        <p className="mt-2 text-sm leading-relaxed text-pierre">
           {t("install.body")}
         </p>
 
@@ -165,19 +165,19 @@ export function InstallHint(): React.JSX.Element | null {
           <button
             type="button"
             onClick={install}
-            className="tap mt-4 inline-flex items-center justify-center rounded-full bg-accent px-5 py-2 text-sm font-semibold text-cream"
+            className="tap mt-4 inline-flex items-center justify-center rounded-full bg-feuille px-5 py-2 text-sm font-semibold text-chaux"
           >
             {t("install.button")}
           </button>
         ) : (
-          <div className="mt-4 border-t border-sand pt-4">
-            <h3 className="text-sm font-semibold text-charcoal">{t("ios.title")}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-charcoal-soft">
+          <div className="mt-4 border-t border-filet pt-4">
+            <h3 className="text-sm font-semibold text-encre">{t("ios.title")}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-pierre">
               {t("ios.body")}
             </p>
             {/* The client asked for this to be unmissable, so it is a block of
-                its own in the accent colour, not a footnote. */}
-            <p className="mt-3 rounded-card border border-accent bg-accent-soft px-4 py-3 text-sm font-medium leading-relaxed text-charcoal">
+                its own with a dark border, not a footnote. */}
+            <p className="mt-3 rounded-card border border-encre bg-chaux px-4 py-3 text-sm font-medium leading-relaxed text-encre">
               {t("ios.note")}
             </p>
           </div>
@@ -186,7 +186,7 @@ export function InstallHint(): React.JSX.Element | null {
         <button
           type="button"
           onClick={dismiss}
-          className="tap mt-3 inline-flex items-center text-sm font-medium text-muted underline underline-offset-4"
+          className="tap mt-3 inline-flex items-center text-sm font-medium text-pierre underline underline-offset-4"
         >
           {t("install.dismiss")}
         </button>

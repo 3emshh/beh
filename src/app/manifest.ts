@@ -32,8 +32,8 @@ import type { MetadataRoute } from "next";
  * start_url updates the installed app instead of registering a second one and
  * leaving a dead icon on her home screen.
  *
- * Colours are the design tokens from src/app/globals.css: --color-cream
- * (#faf6f0) is the ground of every page, so both the splash background and the
+ * Colours are the design tokens from src/app/globals.css: --color-chaux
+ * (#f3f8f8) is the ground of every page, so both the splash background and the
  * system chrome use it. It matches the `themeColor` already declared in the
  * viewport of both root layouts — a mismatch between the two is what makes the
  * status bar flash a different colour on launch.
@@ -51,8 +51,8 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/admin",
     start_url: "/admin",
     scope: "/",
-    background_color: "#faf6f0",
-    theme_color: "#faf6f0",
+    background_color: "#f3f8f8",
+    theme_color: "#f3f8f8",
     icons: [
       {
         src: "/icons/icon-192.png",

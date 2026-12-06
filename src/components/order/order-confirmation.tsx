@@ -45,7 +45,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {/* ---------- The card that has to survive one screenshot ---------- */}
       <section
         aria-labelledby="order-heading"
-        className="rounded-card border border-sand bg-cream-deep p-5 sm:p-6"
+        className="rounded-card border border-filet bg-chaux-ombree p-5 sm:p-6"
       >
         <h1
           id="order-heading"
@@ -53,12 +53,12 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
         >
           {t("title")}
         </h1>
-        <p className="mt-2 text-charcoal-soft">{t("thanks")}</p>
+        <p className="mt-2 text-pierre">{t("thanks")}</p>
 
         {/* The number is the most useful string on the page: biggest type,
             selectable in one tap, and isolated as LTR so the Latin
             "BEH-2026-0001" keeps its order inside an Arabic paragraph. */}
-        <p className="mt-5 text-sm font-medium text-muted">{tOrder("number")}</p>
+        <p className="mt-5 text-sm font-medium text-pierre">{tOrder("number")}</p>
         <p className="mt-1">
           <bdi
             dir="ltr"
@@ -67,19 +67,19 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             {order.orderNumber}
           </bdi>
         </p>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 text-sm text-pierre">
           {tOrder("placedOn", { date: dateTime(order.createdAt) })}
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-sm font-medium text-muted">
+          <span className="text-sm font-medium text-pierre">
             {tOrder("statusLabel")}
           </span>
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold ${
               order.status === "cancelled"
-                ? "bg-charcoal text-cream"
-                : "bg-accent-soft text-accent-deep"
+                ? "bg-encre text-chaux"
+                : "bg-chaux text-encre"
             }`}
           >
             {tOrder(`status.${order.status}`)}
@@ -88,15 +88,15 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
         {/* Never a word that could read as "confirmed" or "paid": a pending
             order is confirmed by the owner on the phone and by nothing else,
             and `statusHelp.pending` says exactly that. */}
-        <p className="mt-3 leading-relaxed text-charcoal-soft">
+        <p className="mt-3 leading-relaxed text-pierre">
           {tOrder(`statusHelp.${order.status}`)}
         </p>
 
         {/* The two facts she looks for months later, right under the number:
             when (or where) to collect, and how much to pay. */}
-        <dl className="mt-5 grid gap-3 border-t border-sand pt-5 sm:grid-cols-2">
+        <dl className="mt-5 grid gap-3 border-t border-filet pt-5 sm:grid-cols-2">
           <div>
-            <dt className="text-sm font-medium text-muted">
+            <dt className="text-sm font-medium text-pierre">
               {isPickup ? t("pickupHeading") : t("deliveryAddressHeading")}
             </dt>
             <dd className="mt-1 font-medium">
@@ -108,7 +108,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             </dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-muted">
+            <dt className="text-sm font-medium text-pierre">
               {t("totals.total")}
             </dt>
             <dd className="mt-1 text-xl font-semibold">
@@ -122,7 +122,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {isPickup ? (
         <section
           aria-labelledby="order-pickup"
-          className="mt-6 rounded-card border border-sand p-5 sm:p-6"
+          className="mt-6 rounded-card border border-filet p-5 sm:p-6"
         >
           <h2
             id="order-pickup"
@@ -132,8 +132,8 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
           </h2>
           {/* The floor is what a customer standing in the mall needs first,
               exactly as on /boutique, and the same keys say it. */}
-          <address className="mt-3 not-italic leading-relaxed text-charcoal-soft">
-            <span className="block text-lg font-semibold text-charcoal">
+          <address className="mt-3 not-italic leading-relaxed text-pierre">
+            <span className="block text-lg font-semibold text-encre">
               {tBoutique("floor")}
             </span>
             <span className="block">{tBoutique("mall")}</span>
@@ -148,18 +148,18 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             value={SHOP.storeNumber}
           />
           {order.pickupDeadline !== null ? (
-            <p className="mt-4 rounded-card bg-cream-deep p-4 font-medium">
+            <p className="mt-4 rounded-card bg-chaux-ombree p-4 font-medium">
               {t("pickupDeadline", { date: dateTime(order.pickupDeadline) })}
             </p>
           ) : null}
-          <p className="mt-3 text-sm leading-relaxed text-muted">
+          <p className="mt-3 text-sm leading-relaxed text-pierre">
             {t("pickupDeadlineNote")}
           </p>
         </section>
       ) : (
         <section
           aria-labelledby="order-delivery"
-          className="mt-6 rounded-card border border-sand p-5 sm:p-6"
+          className="mt-6 rounded-card border border-filet p-5 sm:p-6"
         >
           <h2
             id="order-delivery"
@@ -169,19 +169,19 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
           </h2>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             <div>
-              <dt className="text-sm font-medium text-muted">
+              <dt className="text-sm font-medium text-pierre">
                 {tCheckout("wilayaLabel")}
               </dt>
               <dd className="mt-1">{wilayaName}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-muted">
+              <dt className="text-sm font-medium text-pierre">
                 {tCheckout("communeLabel")}
               </dt>
               <dd className="mt-1">{order.commune}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-muted">
+              <dt className="text-sm font-medium text-pierre">
                 {t("deliveryAddressHeading")}
               </dt>
               {/* The address is free text the customer typed: her line breaks
@@ -191,7 +191,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
               </dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-muted">
+              <dt className="text-sm font-medium text-pierre">
                 {t("totals.shipping")}
               </dt>
               <dd className="mt-1 font-medium">
@@ -205,7 +205,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {/* ---------- What was ordered ---------- */}
       <section
         aria-labelledby="order-items"
-        className="mt-6 rounded-card border border-sand p-5 sm:p-6"
+        className="mt-6 rounded-card border border-filet p-5 sm:p-6"
       >
         <h2
           id="order-items"
@@ -219,7 +219,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             frozen the same way — never joined back to product.name_ar at render
             time, which would defeat the whole point of a snapshot — and falls
             back to the French one when a row has none. */}
-        <ul className="mt-3 divide-y divide-sand">
+        <ul className="mt-3 divide-y divide-filet">
           {order.items.map((item, index) => {
             const label =
               locale === "ar" && item.nameSnapshotAr !== null && item.nameSnapshotAr.length > 0
@@ -232,7 +232,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
             >
               <div className="min-w-0">
                 <p className="font-medium">{label}</p>
-                <p className="text-sm text-muted">
+                <p className="text-sm text-pierre">
                   {t("itemQuantity", { count: item.qty })}
                   {" · "}
                   <Price centimes={item.unitPriceDzd} locale={locale} />
@@ -250,7 +250,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {/* ---------- What she pays ---------- */}
       <section
         aria-labelledby="order-totals"
-        className="mt-6 rounded-card border border-sand bg-cream-deep p-5 sm:p-6"
+        className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5 sm:p-6"
       >
         <h2
           id="order-totals"
@@ -260,16 +260,16 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
         </h2>
         <dl className="mt-3 space-y-2">
           <div className="flex items-baseline justify-between gap-4">
-            <dt className="text-charcoal-soft">{t("totals.subtotal")}</dt>
+            <dt className="text-pierre">{t("totals.subtotal")}</dt>
             <dd>
               <Price centimes={order.subtotalDzd} locale={locale} />
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-4">
-            <dt className="text-charcoal-soft">{t("totals.shipping")}</dt>
+            <dt className="text-pierre">{t("totals.shipping")}</dt>
             <dd>
               {isPickup ? (
-                <span className="text-charcoal-soft">
+                <span className="text-pierre">
                   {t("totals.pickupFree")}
                 </span>
               ) : (
@@ -277,14 +277,14 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
               )}
             </dd>
           </div>
-          <div className="flex items-baseline justify-between gap-4 border-t border-sand pt-3 text-lg font-semibold">
+          <div className="flex items-baseline justify-between gap-4 border-t border-filet pt-3 text-lg font-semibold">
             <dt>{t("totals.total")}</dt>
             <dd>
               <Price centimes={order.totalDzd} locale={locale} />
             </dd>
           </div>
         </dl>
-        <p className="mt-4 text-sm leading-relaxed text-muted">
+        <p className="mt-4 text-sm leading-relaxed text-pierre">
           {t("paymentNote")}
         </p>
       </section>
@@ -292,7 +292,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {/* ---------- Who we call, and on which number ---------- */}
       <section
         aria-labelledby="order-customer"
-        className="mt-6 rounded-card border border-sand p-5 sm:p-6"
+        className="mt-6 rounded-card border border-filet p-5 sm:p-6"
       >
         <h2
           id="order-customer"
@@ -301,19 +301,19 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
           {tCheckout("review.contactHeading")}
         </h2>
         {order.status === "pending" ? (
-          <p className="mt-3 leading-relaxed text-charcoal-soft">
+          <p className="mt-3 leading-relaxed text-pierre">
             {t("nextStep")}
           </p>
         ) : null}
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
           <div>
-            <dt className="text-sm font-medium text-muted">
+            <dt className="text-sm font-medium text-pierre">
               {tCheckout("firstName")}
             </dt>
             <dd className="mt-1">{order.customerFirstName}</dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-muted">
+            <dt className="text-sm font-medium text-pierre">
               {tCheckout("phone")}
             </dt>
             {/* A phone number always reads left to right, /ar included. */}
@@ -329,7 +329,7 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
       {/* ---------- Keep this page ---------- */}
       <section
         aria-labelledby="order-contact"
-        className="mt-6 rounded-card border border-sand p-5 sm:p-6"
+        className="mt-6 rounded-card border border-filet p-5 sm:p-6"
       >
         <h2
           id="order-contact"
@@ -346,12 +346,12 @@ export function OrderConfirmation({ order }: { order: OrderView }) {
           kind="tel"
         />
         <p className="mt-4 leading-relaxed">{t("screenshotHint")}</p>
-        <p className="mt-2 leading-relaxed text-charcoal-soft">
+        <p className="mt-2 leading-relaxed text-pierre">
           {t("lookupHint")}
         </p>
         <Link
           href="/"
-          className="tap mt-5 inline-flex items-center rounded-full border border-sand bg-cream px-5 font-medium transition-colors hover:bg-cream-deep"
+          className="tap mt-5 inline-flex items-center rounded-full border border-ligne bg-chaux px-5 font-medium transition-colors hover:bg-chaux-ombree"
         >
           {t("backToShop")}
         </Link>

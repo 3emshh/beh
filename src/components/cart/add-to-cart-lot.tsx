@@ -62,7 +62,7 @@ export function AddToCartLot({ item }: { item: CartLotInput }) {
         <button
           type="button"
           onClick={handleAdd}
-          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-accent px-6 py-2 text-base font-medium text-cream transition-colors hover:bg-accent-deep sm:flex-none"
+          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-6 py-2 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce sm:flex-none"
         >
           {t("addToCart")}
         </button>
@@ -72,7 +72,7 @@ export function AddToCartLot({ item }: { item: CartLotInput }) {
       <p
         role="status"
         aria-live="polite"
-        className="mt-2 min-h-6 text-sm font-medium text-accent-deep"
+        className="mt-2 min-h-6 text-sm font-medium text-encre"
       >
         {added ? t("added") : ""}
       </p>

@@ -316,9 +316,9 @@ export function PhotoUpload({
           {urls.map((url, index) => (
             <li
               key={url}
-              className="flex items-center gap-3 rounded-card border border-sand bg-cream px-3 py-2"
+              className="flex items-center gap-3 rounded-card border border-filet bg-chaux px-3 py-2"
             >
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-cream-deep">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-2xl bg-chaux-ombree">
                 {/* `unoptimized`: the admin is one phone, and the optimizer would
                     have to re-fetch /media/products/... from the app itself for a
                     thumbnail nobody but her will ever see. */}
@@ -334,9 +334,9 @@ export function PhotoUpload({
 
               <div className="min-w-0 flex-1">
                 {index === 0 ? (
-                  <p className="text-sm font-semibold text-charcoal">{t("cover")}</p>
+                  <p className="text-sm font-semibold text-encre">{t("cover")}</p>
                 ) : (
-                  <p className="text-sm text-muted">{index + 1}</p>
+                  <p className="text-sm text-pierre">{index + 1}</p>
                 )}
               </div>
 
@@ -346,7 +346,7 @@ export function PhotoUpload({
                   disabled={disabled || busy || index === 0}
                   onClick={() => move(index, -1)}
                   aria-label={t("moveUp")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream text-lg text-charcoal-soft disabled:text-muted/50"
+                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-pierre disabled:text-pierre/50"
                 >
                   <span aria-hidden="true">&#8593;</span>
                 </button>
@@ -355,7 +355,7 @@ export function PhotoUpload({
                   disabled={disabled || busy || index === urls.length - 1}
                   onClick={() => move(index, 1)}
                   aria-label={t("moveDown")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream text-lg text-charcoal-soft disabled:text-muted/50"
+                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-pierre disabled:text-pierre/50"
                 >
                   <span aria-hidden="true">&#8595;</span>
                 </button>
@@ -364,7 +364,7 @@ export function PhotoUpload({
                   disabled={disabled || busy}
                   onClick={() => remove(index)}
                   aria-label={t("removeImage")}
-                  className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream text-lg text-accent-deep disabled:text-muted/50"
+                  className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux text-lg text-feuille disabled:text-pierre/50"
                 >
                   <span aria-hidden="true">&#215;</span>
                 </button>
@@ -405,7 +405,7 @@ export function PhotoUpload({
           type="button"
           disabled={disabled || busy || full}
           onClick={() => cameraRef.current?.click()}
-          className="tap inline-flex w-full items-center justify-center rounded-full bg-accent px-5 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:bg-muted"
+          className="tap inline-flex w-full items-center justify-center rounded-full bg-feuille px-5 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre"
         >
           {t("take")}
         </button>
@@ -413,14 +413,14 @@ export function PhotoUpload({
           type="button"
           disabled={disabled || busy || full}
           onClick={() => chooseRef.current?.click()}
-          className="tap inline-flex w-full items-center justify-center rounded-full border border-sand bg-cream px-5 py-3 text-base font-medium text-charcoal-soft transition-colors hover:bg-cream-deep disabled:cursor-not-allowed disabled:text-muted"
+          className="tap inline-flex w-full items-center justify-center rounded-full border border-ligne bg-chaux px-5 py-3 text-base font-medium text-pierre transition-colors hover:bg-chaux-ombree disabled:cursor-not-allowed disabled:text-pierre"
         >
           {t("choose")}
         </button>
       </div>
 
       {/* Always in the DOM so a change is announced rather than swapped in. */}
-      <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-charcoal-soft">
+      <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-pierre">
         {phase === "processing" ? t("processing") : null}
         {phase === "uploading"
           ? percent > 0
@@ -438,16 +438,16 @@ export function PhotoUpload({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={percent}
-          className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-sand"
+          className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-filet"
         >
           <div
-            className="h-full rounded-full bg-accent transition-[width]"
+            className="h-full rounded-full bg-feuille transition-[width]"
             style={{ width: `${percent}%` }}
           />
         </div>
       ) : null}
 
-      <p role="alert" aria-live="assertive" className="mt-1 min-h-5 text-sm font-medium text-accent-deep">
+      <p role="alert" aria-live="assertive" className="mt-1 min-h-5 text-sm font-medium text-rouge">
         {error ?? ""}
       </p>
     </div>

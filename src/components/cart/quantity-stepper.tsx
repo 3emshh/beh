@@ -25,13 +25,13 @@ export function QuantityStepper(props: {
   const canIncrease = !disabled && value < max;
 
   const buttonBase =
-    "tap inline-flex items-center justify-center rounded-full text-xl leading-none transition-colors hover:bg-cream-deep aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
+    "tap inline-flex items-center justify-center rounded-full text-xl leading-none transition-colors hover:bg-chaux-ombree aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:hover:bg-transparent";
 
   return (
     <div
       role="group"
       aria-label={props.quantityLabel}
-      className="inline-flex items-center rounded-full border border-sand bg-cream"
+      className="inline-flex items-center rounded-full border border-ligne bg-chaux"
     >
       <button
         type="button"

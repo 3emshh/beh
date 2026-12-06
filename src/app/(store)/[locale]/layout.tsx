@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,32 +7,14 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 import { getDirection, routing } from "@/i18n/routing";
+import { arabicFont, latinFont } from "@/fonts";
 import "@/app/globals.css";
 
-// Fonts are fetched at build time and self-hosted: no runtime third-party request.
-// Both classes go on <html>; globals.css picks the face per lang through
-// --font-active (fr: Inter; ar: Noto Sans Arabic, then Inter for Latin bits).
-// Every root layout (store now, admin in phase 4) must apply these two classes,
-// otherwise globals.css falls back to the system sans stack.
-// Inter is preloaded (used on both locales); Noto Sans Arabic is not, see below.
-const latinSans = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-latin",
-});
-
-const arabicSans = Noto_Sans_Arabic({
-  // "latin" too, so "BEH", digits and phone numbers share the Arabic face.
-  subsets: ["arabic", "latin"],
-  display: "swap",
-  // Not preloaded: next/font would otherwise emit <link rel="preload"> for
-  // every font file in this layout on every page, and only html[lang="ar"]
-  // references --font-arabic, so French pages must not download ~214 KB of
-  // Arabic font files. The @font-face rules are still emitted and the browser
-  // fetches the files lazily on Arabic pages.
-  preload: false,
-  variable: "--font-arabic",
-});
+// Own font subsets in the repo (src/fonts/index.ts): no runtime third-party
+// request. Both classes go on <html>; globals.css picks the face per lang
+// through --font-active (fr: the Latin file only; ar: Arabic, then Latin for
+// digits and Latin bits). The Latin file is preloaded, the Arabic one is not,
+// so /fr never downloads Arabic.
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -47,7 +28,7 @@ export function generateStaticParams() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#faf6f0",
+  themeColor: "#f3f8f8", // --color-chaux
   width: "device-width",
   initialScale: 1,
 };
@@ -118,7 +99,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={dir}
-      className={`${latinSans.variable} ${arabicSans.variable}`}
+      className={`${latinFont.variable} ${arabicFont.variable}`}
     >
       <body className="flex min-h-dvh flex-col font-sans">
         {/* Registers /sw.js on the storefront too: the shop is read on
@@ -128,7 +109,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <ServiceWorkerRegistration />
         <a
           href="#main"
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-cream focus-visible:px-4 focus-visible:py-2 focus-visible:text-charcoal focus-visible:shadow"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:start-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-chaux focus-visible:px-4 focus-visible:py-2 focus-visible:text-encre focus-visible:shadow"
         >
           {t("actions.skipToContent")}
         </a>

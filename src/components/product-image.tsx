@@ -31,7 +31,7 @@ function PlaceholderGlyph() {
     <svg
       aria-hidden="true"
       viewBox="0 0 24 24"
-      className="size-10 text-muted opacity-60"
+      className="size-10 text-pierre opacity-60"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -60,11 +60,11 @@ export function ProductImage({
   priority = false,
   className = "",
 }: ProductImageProps): React.JSX.Element {
-  const box = `relative overflow-hidden rounded-card bg-cream-deep ${RATIO_CLASS[ratio]} ${className}`;
+  const box = `relative overflow-hidden rounded-card bg-chaux-ombree ${RATIO_CLASS[ratio]} ${className}`;
 
   if (!src) {
     return (
-      <div role="img" aria-label={alt} className={`${box} flex items-center justify-center bg-sand`}>
+      <div role="img" aria-label={alt} className={`${box} flex items-center justify-center bg-filet`}>
         <PlaceholderGlyph />
       </div>
     );

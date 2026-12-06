@@ -106,7 +106,7 @@ export default async function AdminOrdersPage({
           <p
             role="status"
             aria-live="polite"
-            className="rounded-2xl bg-accent-soft px-3 py-2 text-sm font-medium text-charcoal-soft"
+            className="rounded-2xl bg-chaux-ombree px-3 py-2 text-sm font-medium text-pierre"
           >
             {t("transition.success", { number: doneOrderNumber })}
             {doneStatus ? (
@@ -116,7 +116,7 @@ export default async function AdminOrdersPage({
                     automatic: the filter is hers, and bookmarkable. */}
                 <Link
                   href={`/admin?statut=${doneStatus}&ouvert=${doneOrderNumber}`}
-                  className="underline decoration-accent-deep underline-offset-4"
+                  className="underline decoration-feuille underline-offset-4"
                 >
                   {t("transition.follow")}
                 </Link>
@@ -131,13 +131,13 @@ export default async function AdminOrdersPage({
             cards the page renders. Hidden at zero: the empty state below already
             says "Aucune commande" and saying it twice reads like a bug. */}
         {counts[filter] > 0 ? (
-          <p className="mt-3 text-sm text-muted">{t("count", { count: counts[filter] })}</p>
+          <p className="mt-3 text-sm text-pierre">{t("count", { count: counts[filter] })}</p>
         ) : null}
 
         {orders.length === 0 ? (
-          <div className="mt-4 rounded-card bg-cream-deep/60 p-4">
+          <div className="mt-4 rounded-card bg-chaux-ombree/60 p-4">
             <h2 className="text-base font-semibold">{t("empty.title")}</h2>
-            <p className="mt-1 text-sm text-charcoal-soft">{t("empty.description")}</p>
+            <p className="mt-1 text-sm text-pierre">{t("empty.description")}</p>
           </div>
         ) : (
           <ul className="mt-4 flex flex-col gap-4">

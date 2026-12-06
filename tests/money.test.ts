@@ -3,6 +3,9 @@
  *
  * - Every amount is whole dinars, "4 500 DA": U+202F between the thousands,
  *   U+00A0 before the currency sign, Western digits, in fr and in ar.
+ * - The currency sign is CURRENCY_SYMBOL and nothing else: every expected
+ *   amount below is built from it, so switching /ar to "دج" is one line in
+ *   src/lib/money.ts and these tests stay green.
  * - Every date is written out with no-break spaces, in Africa/Algiers.
  * - No amount and no date contains a plain space (U+0020).
  * - Nothing in src/ formats an amount or a date another way.
@@ -33,6 +36,8 @@ const MINUS = String.fromCharCode(0x2212);
 const FSI = String.fromCharCode(0x2068);
 const PDI = String.fromCharCode(0x2069);
 const LOCALES = ["fr", "ar"] as const;
+const FR = CURRENCY_SYMBOL.fr;
+const AR = CURRENCY_SYMBOL.ar;
 
 /** The amounts plan.md asks for, in whole dinars. */
 const AMOUNTS: [number, string][] = [
@@ -51,7 +56,7 @@ function assertClean(text: string): void {
 describe("bedragen", () => {
   for (const locale of LOCALES) {
     for (const [dinars, number] of AMOUNTS) {
-      it(`${dinars} DA in ${locale}`, () => {
+      it(`${dinars} dinars in ${locale}`, () => {
         const text = formatDzd(dinars * 100, locale);
         assert.equal(text, `${number}${NB}${CURRENCY_SYMBOL[locale]}`);
         assertClean(text);
@@ -59,21 +64,29 @@ describe("bedragen", () => {
     }
   }
 
-  it("het muntteken komt uit één constante per taal, voorlopig DA in beide", () => {
-    assert.deepEqual(CURRENCY_SYMBOL, { fr: "DA", ar: "DA" });
+  it("het muntteken komt uit één constante per taal", () => {
+    assert.deepEqual(Object.keys(CURRENCY_SYMBOL).sort(), [...LOCALES].sort());
+    for (const locale of LOCALES) {
+      const symbol = CURRENCY_SYMBOL[locale];
+      assert.ok(symbol.length > 0, `leeg muntteken voor ${locale}`);
+      assert.ok(!/[\s\d]/.test(symbol), `spatie of cijfer in het muntteken voor ${locale}`);
+      assert.ok(formatDzd(450_000, locale).endsWith(`${NB}${symbol}`));
+    }
   });
 
   it("rondt af op hele dinars, zonder ,00", () => {
-    assert.equal(formatDzd(450_049, "fr"), `4${NN}500${NB}DA`);
-    assert.equal(formatDzd(450_050, "fr"), `4${NN}501${NB}DA`);
-    assert.equal(formatDzd(-250_000, "fr"), `${MINUS}2${NN}500${NB}DA`);
-    assert.equal(formatDzd(-40, "fr"), `0${NB}DA`);
+    assert.equal(formatDzd(450_049, "fr"), `4${NN}500${NB}${FR}`);
+    assert.equal(formatDzd(450_050, "fr"), `4${NN}501${NB}${FR}`);
+    assert.equal(formatDzd(-250_000, "fr"), `${MINUS}2${NN}500${NB}${FR}`);
+    assert.equal(formatDzd(-40, "fr"), `0${NB}${FR}`);
+    assert.equal(formatDzd(-250_000, "ar"), `${MINUS}2${NN}500${NB}${AR}`);
   });
 
   it("geeft de delen terug, en een label voor schermlezers", () => {
     const parts = formatDzdParts(450_000, "fr");
     assert.equal(parts.number, `4${NN}500`);
-    assert.equal(parts.currency, "DA");
+    assert.equal(parts.currency, FR);
+    assert.equal(formatDzdParts(450_000, "ar").currency, AR);
     assert.equal(parts.text, `${parts.sign}${parts.number}${NB}${parts.currency}`);
     assert.equal(parts.label, `4${NN}500${NB}dinars`);
     assert.equal(formatDzdParts(100, "fr").label, `1${NB}dinar`);
@@ -81,7 +94,8 @@ describe("bedragen", () => {
   });
 
   it("isoleert een bedrag in een zin", () => {
-    assert.equal(formatDzdInText(40_000, "ar"), `${FSI}400${NB}DA${PDI}`);
+    assert.equal(formatDzdInText(40_000, "ar"), `${FSI}400${NB}${AR}${PDI}`);
+    assert.equal(formatDzdInText(40_000, "fr"), `${FSI}400${NB}${FR}${PDI}`);
   });
 
   it("telt en rekent procenten met dezelfde groepering", () => {

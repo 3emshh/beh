@@ -23,7 +23,7 @@ export function LoginForm() {
         <p
           id={errorId}
           role="alert"
-          className="mb-4 rounded-card border border-accent bg-accent-soft px-4 py-3 text-sm leading-relaxed text-charcoal"
+          className="mb-4 rounded-card border border-rouge bg-rouge-pale px-4 py-3 text-sm leading-relaxed text-encre"
         >
           {state.error === "notConfigured"
             ? t("notConfigured")
@@ -33,7 +33,7 @@ export function LoginForm() {
         </p>
       ) : null}
 
-      <label htmlFor={usernameId} className="block text-sm font-medium text-charcoal">
+      <label htmlFor={usernameId} className="block text-sm font-medium text-encre">
         {t("username")}
       </label>
       <input
@@ -46,12 +46,12 @@ export function LoginForm() {
         autoCorrect="off"
         spellCheck={false}
         aria-describedby={state ? errorId : undefined}
-        className="tap mt-1 w-full rounded-card border border-sand bg-cream px-4 py-2.5 text-base text-charcoal"
+        className="tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
       />
 
       <label
         htmlFor={passwordId}
-        className="mt-4 block text-sm font-medium text-charcoal"
+        className="mt-4 block text-sm font-medium text-encre"
       >
         {t("password")}
       </label>
@@ -62,13 +62,13 @@ export function LoginForm() {
         required
         autoComplete="current-password"
         aria-describedby={state ? errorId : undefined}
-        className="tap mt-1 w-full rounded-card border border-sand bg-cream px-4 py-2.5 text-base text-charcoal"
+        className="tap mt-1 w-full rounded-card border border-ligne bg-chaux px-4 py-2.5 text-base text-encre"
       />
 
       <button
         type="submit"
         disabled={pending}
-        className="tap mt-6 w-full rounded-card bg-accent px-4 py-3 text-base font-semibold text-cream disabled:opacity-70"
+        className="tap mt-6 w-full rounded-card bg-feuille px-4 py-3 text-base font-semibold text-chaux disabled:opacity-70"
       >
         {pending ? t("submitting") : t("submit")}
       </button>

@@ -111,7 +111,7 @@ export default async function EditProductPage({
 
   return (
     <AdminPage title={row.nameFr}>
-      <p className="text-sm text-muted">
+      <p className="text-sm text-pierre">
         {t(row.kind === "lot" ? "lot.heading" : "piece.heading")}
         {" · "}
         <span className="font-mono text-xs">/p/{row.slug}</span>

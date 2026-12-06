@@ -76,13 +76,13 @@ export function ActiveToggle({
         aria-label={`${label} : ${productName}`}
         className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
           shown
-            ? "border-sand bg-cream text-charcoal-soft hover:bg-cream-deep"
-            : "border-accent bg-accent text-cream hover:bg-accent-deep"
+            ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"
+            : "border-feuille bg-feuille text-chaux hover:bg-feuille-fonce"
         }`}
       >
         {label}
       </button>
-      <p role="alert" className="min-h-5 text-xs font-medium text-accent-deep">
+      <p role="alert" className="min-h-5 text-xs font-medium text-rouge">
         {error ?? ""}
       </p>
     </div>

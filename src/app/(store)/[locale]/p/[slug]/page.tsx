@@ -89,7 +89,7 @@ function BackArrow() {
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <dt className="text-muted">{label}</dt>
+      <dt className="text-pierre">{label}</dt>
       <dd className="font-medium">{children}</dd>
     </div>
   );
@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: Props) {
     <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
       <Link
         href={isLot ? "/friperie" : "/pret-a-porter"}
-        className="tap inline-flex items-center gap-2 text-base font-medium text-charcoal-soft hover:text-charcoal"
+        className="tap inline-flex items-center gap-2 text-base font-medium text-pierre hover:text-encre"
       >
         <BackArrow />
         {t(isLot ? "backTo.friperie" : "backTo.pretAPorter")}
@@ -164,7 +164,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         <div>
-          <p className="text-sm font-medium uppercase tracking-wide text-muted rtl:tracking-normal">
+          <p className="text-sm font-medium uppercase tracking-wide text-pierre rtl:tracking-normal">
             {t(isLot ? "kind.lot" : "kind.piece")}
           </p>
           <h1 className="mt-1 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl rtl:tracking-normal">
@@ -174,7 +174,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-3 text-2xl font-semibold">
             <Price centimes={product.priceDzd} locale={locale} />
             {isLot && (
-              <span className="ms-2 text-base font-normal text-muted">
+              <span className="ms-2 text-base font-normal text-pierre">
                 {tFriperie("perLot")}
               </span>
             )}
@@ -203,7 +203,7 @@ export default async function ProductPage({ params }: Props) {
           </dl>
 
           {description && (
-            <p className="mt-5 max-w-prose text-base leading-relaxed text-charcoal-soft">
+            <p className="mt-5 max-w-prose text-base leading-relaxed text-pierre">
               {description}
             </p>
           )}
@@ -211,7 +211,7 @@ export default async function ProductPage({ params }: Props) {
           {isLot && (
             // Said again on the product itself: a lot is bought whole, there
             // is no size to pick and nothing further to choose.
-            <p className="mt-5 rounded-card border border-sand bg-cream-deep p-4 text-base text-charcoal-soft">
+            <p className="mt-5 rounded-card border border-filet bg-chaux-ombree p-4 text-base text-pierre">
               {tFriperie("noSizes")}
             </p>
           )}
@@ -222,7 +222,7 @@ export default async function ProductPage({ params }: Props) {
             ) : product.variants.length > 0 ? (
               <AddToCartPiece product={cartProduct} variants={product.variants} />
             ) : (
-              <p className="rounded-card border border-sand bg-cream-deep p-4 text-base text-charcoal-soft">
+              <p className="rounded-card border border-filet bg-chaux-ombree p-4 text-base text-pierre">
                 {t("notAvailable")}
               </p>
             )}

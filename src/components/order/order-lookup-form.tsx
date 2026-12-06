@@ -49,7 +49,7 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
       <label htmlFor={phoneId} className="block font-medium">
         {t("phoneLabel")}
       </label>
-      <p id={hintId} className="mt-1 text-sm text-muted">
+      <p id={hintId} className="mt-1 text-sm text-pierre">
         {t("phoneHint")}
       </p>
       {/* dir="ltr" because a phone number is typed and read left to right on
@@ -72,7 +72,7 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
         // Only "invalid" means the input is wrong. A throttle or an outage is
         // about us, not about what she typed.
         aria-invalid={state?.error === "invalid"}
-        className="tap mt-2 block w-full rounded-card border border-sand bg-cream px-4 py-2 text-base"
+        className="tap mt-2 block w-full rounded-card border border-ligne bg-chaux px-4 py-2 text-base"
       />
 
       {/* The region exists before the error does, so a screen reader announces
@@ -81,7 +81,7 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
         id={errorId}
         role="status"
         aria-live="polite"
-        className="mt-2 min-h-6 text-sm font-medium text-accent-deep"
+        className="mt-2 min-h-6 text-sm font-medium text-rouge"
       >
         {state === null
           ? ""
@@ -95,7 +95,7 @@ export function OrderLookupForm({ orderNumber }: { orderNumber: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="tap mt-2 inline-flex items-center justify-center rounded-full bg-accent px-6 text-base font-semibold text-cream transition-colors hover:bg-accent-deep disabled:opacity-60"
+        className="tap mt-2 inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce disabled:opacity-60"
       >
         {pending ? t("submitting") : t("submit")}
       </button>

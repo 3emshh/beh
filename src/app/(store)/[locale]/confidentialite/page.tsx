@@ -58,9 +58,9 @@ function ConfidentialiteContent() {
 
       {/* The consent promise, highlighted: it is the same commitment the
           checkbox at checkout makes, and the two must not drift apart. */}
-      <div className="rounded-card border border-accent-soft bg-accent-soft/40 p-5 sm:p-6">
+      <div className="rounded-card border border-filet bg-chaux-ombree p-5 sm:p-6">
         <LegalSection heading={t("consent.heading")}>
-          <p className="font-medium text-charcoal">{t("consent.p1")}</p>
+          <p className="font-medium text-encre">{t("consent.p1")}</p>
           <p>{t("consent.p2")}</p>
           <p>{t("consent.p3")}</p>
         </LegalSection>

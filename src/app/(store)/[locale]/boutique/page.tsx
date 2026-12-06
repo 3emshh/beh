@@ -72,7 +72,7 @@ function Card({ id, heading, children }: CardProps) {
   return (
     <section
       aria-labelledby={id}
-      className="rounded-card border border-sand bg-cream-deep p-5 text-start sm:p-6"
+      className="rounded-card border border-filet bg-chaux-ombree p-5 text-start sm:p-6"
     >
       <h2
         id={id}
@@ -99,7 +99,7 @@ export default async function BoutiquePage({ params }: Props) {
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl rtl:tracking-normal">
           {t("title")}
         </h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-charcoal-soft">
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-pierre">
           {t("intro")}
         </p>
       </header>
@@ -108,8 +108,8 @@ export default async function BoutiquePage({ params }: Props) {
         <Card id="boutique-address" heading={t("addressHeading")}>
           {/* The floor is the one thing a visitor standing in the mall needs
               first, so it leads the block and stays visually strongest. */}
-          <address className="not-italic text-charcoal-soft">
-            <span className="block text-lg font-semibold text-charcoal">
+          <address className="not-italic text-pierre">
+            <span className="block text-lg font-semibold text-encre">
               {t("floor")}
             </span>
             <span className="block">{t("mall")}</span>
@@ -138,12 +138,12 @@ export default async function BoutiquePage({ params }: Props) {
             value={SHOP.whatsapp}
             kind="whatsapp"
           />
-          <p className="mt-3 text-muted">{t("phoneNote")}</p>
-          <p className="mt-2 text-muted">{t("whatsappNote")}</p>
+          <p className="mt-3 text-pierre">{t("phoneNote")}</p>
+          <p className="mt-2 text-pierre">{t("whatsappNote")}</p>
         </Card>
 
         <Card id="boutique-pickup" heading={t("pickupHeading")}>
-          <p className="text-charcoal-soft">{t("pickupNote")}</p>
+          <p className="text-pierre">{t("pickupNote")}</p>
         </Card>
       </div>
 
@@ -165,14 +165,14 @@ export default async function BoutiquePage({ params }: Props) {
             <li key={step} className="flex items-start gap-3">
               <span
                 aria-hidden="true"
-                className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft font-semibold text-accent-deep"
+                className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-chaux-ombree font-semibold text-encre"
               >
                 {index + 1}
               </span>
               {/* The Latin brand inside an Arabic sentence must be isolated,
                   otherwise the sentence-final full stop is reordered to the
                   wrong end of the line. Same <brand> tag as footer.copyright. */}
-              <span className="text-base leading-relaxed text-charcoal-soft">
+              <span className="text-base leading-relaxed text-pierre">
                 {tSteps.rich(step, {
                   brand: (chunks) => <BrandName>{chunks}</BrandName>,
                 })}
@@ -184,7 +184,7 @@ export default async function BoutiquePage({ params }: Props) {
 
       <section
         aria-labelledby="boutique-map"
-        className="mt-8 rounded-card border border-sand p-5 text-start sm:mt-10 sm:p-6"
+        className="mt-8 rounded-card border border-filet p-5 text-start sm:mt-10 sm:p-6"
       >
         <h2
           id="boutique-map"
@@ -192,14 +192,14 @@ export default async function BoutiquePage({ params }: Props) {
         >
           {t("mapHeading")}
         </h2>
-        <p className="mt-3 leading-relaxed text-charcoal-soft">
+        <p className="mt-3 leading-relaxed text-pierre">
           {t("mapNote")}
         </p>
         <a
           href={MAP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="tap mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-charcoal px-5 py-2 font-semibold text-cream transition-colors hover:bg-charcoal-soft"
+          className="tap mt-4 inline-flex max-w-full items-center gap-2 rounded-full bg-encre px-5 py-2 font-semibold text-chaux transition-colors hover:bg-pierre"
         >
           {t("mapLink")}
           <ExternalLinkIcon />

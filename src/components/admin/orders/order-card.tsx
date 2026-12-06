@@ -69,13 +69,13 @@ export function OrderCard({
   return (
     <article
       id={`commande-${order.orderNumber}`}
-      className="rounded-card bg-cream-deep/60 p-4 shadow-sm"
+      className="rounded-card bg-chaux-ombree/60 p-4 shadow-sm"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-sm font-semibold text-muted">
+        <h3 className="text-sm font-semibold text-pierre">
           {t("card.number", { number: order.orderNumber })}
         </h3>
-        <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-charcoal-soft">
+        <span className="rounded-full bg-chaux px-3 py-1 text-xs font-semibold text-pierre">
           {t(STATUS_LABEL_KEY[order.status])}
         </span>
       </div>
@@ -86,15 +86,15 @@ export function OrderCard({
         {order.customerFirstName} {order.customerLastName}
       </p>
 
-      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-        <span className="rounded-full bg-cream px-2 py-0.5 font-medium text-charcoal-soft">
+      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-pierre">
+        <span className="rounded-full bg-chaux px-2 py-0.5 font-medium text-pierre">
           {isPickup ? t("card.pickup") : t("card.delivery")}
         </span>
         <span>{t("card.ago", { ago: format.relativeTime(order.createdAt, now) })}</span>
       </p>
 
       <p className="mt-2 text-2xl font-bold tabular-nums">
-        <span className="me-2 align-middle text-xs font-medium uppercase tracking-wide text-muted">
+        <span className="me-2 align-middle text-xs font-medium uppercase tracking-wide text-pierre">
           {t("card.total")}
         </span>
         {formatDzd(order.totalDzd, "fr")}
@@ -106,7 +106,7 @@ export function OrderCard({
           <>
             <a
               href={`tel:+${international}`}
-              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-charcoal px-4 py-3 text-base font-semibold text-cream transition-colors hover:bg-charcoal-soft"
+              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-encre px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre"
               aria-label={t("actions.callAria", { number: order.orderNumber })}
             >
               {t("actions.call")}
@@ -115,7 +115,7 @@ export function OrderCard({
               href={`https://wa.me/${international}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-accent px-4 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+              className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
               aria-label={t("actions.whatsappAria", { number: order.orderNumber })}
             >
               {t("actions.whatsapp")}
@@ -128,17 +128,17 @@ export function OrderCard({
         )}
       </div>
       {international ? (
-        <p className="mt-1 text-sm text-muted tabular-nums">{formatDzPhone(order.customerPhone)}</p>
+        <p className="mt-1 text-sm text-pierre tabular-nums">{formatDzPhone(order.customerPhone)}</p>
       ) : null}
 
       <details open={open} className="group mt-3">
-        <summary className="tap flex cursor-pointer items-center text-sm font-semibold text-charcoal-soft">
+        <summary className="tap flex cursor-pointer items-center text-sm font-semibold text-pierre">
           <span className="group-open:hidden">{t("card.openDetails")}</span>
           <span className="hidden group-open:inline">{t("card.closeDetails")}</span>
         </summary>
 
         <section className="mt-3">
-          <h4 className="text-sm font-semibold uppercase tracking-wide text-muted">
+          <h4 className="text-sm font-semibold uppercase tracking-wide text-pierre">
             {t("items.heading")}
           </h4>
           <ul className="mt-1">
@@ -146,19 +146,19 @@ export function OrderCard({
               const conflict =
                 item.variantId === null ? undefined : conflicts?.get(item.variantId);
               return (
-                <li key={item.id} className="border-t border-sand py-2 first:border-t-0">
+                <li key={item.id} className="border-t border-filet py-2 first:border-t-0">
                   <p className="font-medium break-words">{item.nameSnapshot}</p>
                   {item.size !== null && item.color !== null ? (
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-pierre">
                       {sizeLabel(tCatalog, item.size)} · {colorLabel(tCatalog, item.color)}
                     </p>
                   ) : null}
-                  <p className="text-sm text-charcoal-soft tabular-nums">
+                  <p className="text-sm text-pierre tabular-nums">
                     {t("items.quantity")} : {item.qty} · {t("items.unitPrice")} :{" "}
                     {formatDzd(item.unitPriceDzd, "fr")}
                   </p>
                   {item.variantId === null ? (
-                    <p className="text-sm text-muted">{tStock("noStockTracking")}</p>
+                    <p className="text-sm text-pierre">{tStock("noStockTracking")}</p>
                   ) : null}
                   {conflict ? <StockConflictNotice conflict={conflict} /> : null}
                 </li>
@@ -168,7 +168,7 @@ export function OrderCard({
         </section>
 
         <section className="mt-4">
-          <h4 className="text-sm font-semibold uppercase tracking-wide text-muted">
+          <h4 className="text-sm font-semibold uppercase tracking-wide text-pierre">
             {isPickup ? t("address.pickupHeading") : t("address.heading")}
           </h4>
           {isPickup ? (
@@ -182,33 +182,33 @@ export function OrderCard({
           ) : (
             <div className="mt-1 text-base">
               {order.address ? <p className="break-words">{order.address}</p> : null}
-              <p className="text-charcoal-soft">
+              <p className="text-pierre">
                 {t("address.commune")} : {order.commune ?? "—"}
               </p>
-              <p className="text-charcoal-soft">
+              <p className="text-pierre">
                 {t("address.wilaya")} : {order.wilayaName ?? "—"}
               </p>
             </div>
           )}
         </section>
 
-        <section className="mt-4 border-t border-sand pt-3 text-base tabular-nums">
+        <section className="mt-4 border-t border-filet pt-3 text-base tabular-nums">
           <p className="flex justify-between">
-            <span className="text-charcoal-soft">{t("totals.subtotal")}</span>
+            <span className="text-pierre">{t("totals.subtotal")}</span>
             <span>{formatDzd(order.subtotalDzd, "fr")}</span>
           </p>
           <p className="flex justify-between">
-            <span className="text-charcoal-soft">{t("totals.shipping")}</span>
+            <span className="text-pierre">{t("totals.shipping")}</span>
             <span>{formatDzd(order.shippingDzd, "fr")}</span>
           </p>
-          <p className="mt-1 flex justify-between border-t border-sand pt-1 font-bold">
+          <p className="mt-1 flex justify-between border-t border-filet pt-1 font-bold">
             <span>{t("totals.total")}</span>
             <span>{formatDzd(order.totalDzd, "fr")}</span>
           </p>
         </section>
 
         {order.status === "cancelled" && order.cancelReason ? (
-          <p className="mt-4 text-sm text-charcoal-soft">
+          <p className="mt-4 text-sm text-pierre">
             <span className="font-semibold">{tCancel("reasonLabel")} : </span>
             {order.cancelReason}
           </p>

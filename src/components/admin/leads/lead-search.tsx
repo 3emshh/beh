@@ -33,7 +33,7 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
         <input type="hidden" name={CONSENT_PARAM} value={query.consent} />
       )}
 
-      <label htmlFor="leads-search" className="block text-sm font-medium text-charcoal-soft">
+      <label htmlFor="leads-search" className="block text-sm font-medium text-pierre">
         {t("search.label")}
       </label>
 
@@ -47,14 +47,14 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
           defaultValue={query.search}
           placeholder={t("search.placeholder")}
           aria-describedby="leads-search-hint"
-          className="tap min-w-0 flex-1 rounded-full border border-sand bg-cream px-4 text-base text-charcoal placeholder:text-muted"
+          className="tap min-w-0 flex-1 rounded-full border border-ligne bg-chaux px-4 text-base text-encre placeholder:text-pierre"
         />
         {/* Icon-only, with the label read out by a screen reader: at 320 px a
             button spelling "Rechercher une cliente" would leave the input
             barely wider than the placeholder. Still 44 px square. */}
         <button
           type="submit"
-          className="tap flex shrink-0 items-center justify-center rounded-full bg-charcoal px-4 text-cream transition-colors hover:bg-charcoal-soft"
+          className="tap flex shrink-0 items-center justify-center rounded-full bg-encre px-4 text-chaux transition-colors hover:bg-pierre"
         >
           <svg
             width="20"
@@ -73,7 +73,7 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
         </button>
       </div>
 
-      <p id="leads-search-hint" className="mt-1.5 text-xs leading-relaxed text-muted">
+      <p id="leads-search-hint" className="mt-1.5 text-xs leading-relaxed text-pierre">
         {t("search.hint")}
       </p>
 
@@ -83,7 +83,7 @@ export function LeadSearch({ query }: { query: LeadsQuery }): React.JSX.Element 
               A link and not a reset button, so it works without JavaScript. */}
           <Link
             href={leadsHref({ search: "", consent: query.consent })}
-            className="tap inline-flex items-center text-sm font-medium text-accent-deep underline decoration-accent-soft underline-offset-4"
+            className="tap inline-flex items-center text-sm font-medium text-feuille underline decoration-ligne underline-offset-4"
           >
             {t("search.clear")}
           </Link>

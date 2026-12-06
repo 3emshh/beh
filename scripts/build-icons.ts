@@ -14,14 +14,16 @@
  * letterforms are therefore drawn as explicit outlines, so the output is
  * byte-stable everywhere.
  *
- * Colours come from the design tokens in src/app/globals.css:
- *   cream  #faf6f0   (the ground of the whole shop)
- *   accent #b5533b   (the single terracotta accent)
+ * Colours come from the design tokens in src/app/globals.css (DESIGN.md):
+ *   chaux   #f3f8f8   (the ground of the whole shop)
+ *   feuille #19604e   (the one action colour, Vert sapin)
+ * The floor tile (mimosa) is NOT in the icon: DESIGN.md keeps the signature
+ * next to words about the shop, never in the header, the sidebar or the icon.
  *
  * Two shapes are produced from the same mark:
  * - "rounded": a rounded square with transparent corners, for the manifest's
  *   `purpose: "any"` slot and anywhere the platform draws the icon as-is;
- * - "maskable": full-bleed accent with the mark kept inside the central ~55%,
+ * - "maskable": full-bleed green with the mark kept inside the central ~55%,
  *   so that Android's mask (a circle of 80% of the width, at worst) can never
  *   clip a letter. It is a SEPARATE file, not the same PNG declared twice:
  *   the rounded one has nowhere near that much padding.
@@ -35,8 +37,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const CREAM = "#faf6f0";
-const ACCENT = "#b5533b";
+const CHAUX = "#f3f8f8";
+const FEUILLE = "#19604e";
 
 const OUT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public", "icons");
 
@@ -60,7 +62,7 @@ const MARK_PATHS = [
   "M133,0 H153 V42 H173 V0 H193 V100 H173 V57 H153 V100 H133 Z",
 ];
 
-function mark(size: number, scale: number, fill: string = CREAM): string {
+function mark(size: number, scale: number, fill: string = CHAUX): string {
   const width = MARK_WIDTH * scale;
   const height = MARK_HEIGHT * scale;
   const x = (size - width) / 2;
@@ -78,14 +80,14 @@ function roundedSvg(size: number): string {
   const scale = (size * 0.62) / MARK_WIDTH;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
-    `<rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="${ACCENT}"/>` +
+    `<rect width="${size}" height="${size}" rx="${radius}" ry="${radius}" fill="${FEUILLE}"/>` +
     mark(size, scale) +
     `</svg>`
   );
 }
 
 /**
- * Full-bleed accent, mark at ~47% of the width. The maskable safe zone is the
+ * Full-bleed green, mark at ~47% of the width. The maskable safe zone is the
  * centred circle of diameter 0.8 * size; the largest square inside it is
  * 0.566 * size wide, and the mark plus its own margin stays inside that.
  */
@@ -93,7 +95,7 @@ function maskableSvg(size: number): string {
   const scale = (size * 0.47) / MARK_WIDTH;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">` +
-    `<rect width="${size}" height="${size}" fill="${ACCENT}"/>` +
+    `<rect width="${size}" height="${size}" fill="${FEUILLE}"/>` +
     mark(size, scale) +
     `</svg>`
   );
@@ -126,7 +128,7 @@ type Target = {
   size: number;
   svg: (size: number) => string;
   /**
-   * Drop the alpha channel and flatten onto the accent. Only for the
+   * Drop the alpha channel and flatten onto the green. Only for the
    * full-bleed drawings, and it is not cosmetic: iOS paints transparent pixels
    * of an apple-touch-icon black, and an Android mask over a half-transparent
    * icon shows the launcher wallpaper through the letters.
@@ -153,7 +155,7 @@ async function main(): Promise<void> {
     const pipeline = sharp(svg, { density: 384 }).resize(target.size, target.size, {
       fit: "fill",
     });
-    const png = await (target.opaque ? pipeline.flatten({ background: ACCENT }) : pipeline)
+    const png = await (target.opaque ? pipeline.flatten({ background: FEUILLE }) : pipeline)
       .png({ compressionLevel: 9 })
       .toBuffer();
 

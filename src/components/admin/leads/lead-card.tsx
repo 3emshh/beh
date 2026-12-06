@@ -41,17 +41,17 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
   const place = [lead.commune, lead.wilayaName].filter(Boolean).join(", ");
 
   return (
-    <article className="rounded-card bg-cream-deep/60 p-4 shadow-sm">
+    <article className="rounded-card bg-chaux-ombree/60 p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         {/* break-words: a long name typed at checkout must not push the card
             past 320 px. */}
-        <h3 className="min-w-0 text-lg font-semibold break-words text-charcoal">{fullName}</h3>
+        <h3 className="min-w-0 text-lg font-semibold break-words text-encre">{fullName}</h3>
         {lead.marketingConsent ? null : <NoProspectionBadge />}
       </div>
 
-      {place.length > 0 ? <p className="mt-0.5 text-sm text-muted break-words">{place}</p> : null}
+      {place.length > 0 ? <p className="mt-0.5 text-sm text-pierre break-words">{place}</p> : null}
 
-      <p className="mt-2 text-base font-medium tabular-nums text-charcoal-soft">
+      <p className="mt-2 text-base font-medium tabular-nums text-pierre">
         <span className="sr-only">{t("column.phone")} : </span>
         {formatDzPhone(lead.phone)}
       </p>
@@ -63,7 +63,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
         <div className="mt-3 flex gap-2">
           <a
             href={`tel:+${international}`}
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-charcoal px-4 py-3 text-base font-semibold text-cream transition-colors hover:bg-charcoal-soft"
+            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-encre px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-pierre"
           >
             {tOrders("actions.call")}
             <span className="sr-only"> {fullName}</span>
@@ -72,7 +72,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
             href={`https://wa.me/${international}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-accent px-4 py-3 text-base font-semibold text-cream transition-colors hover:bg-accent-deep"
+            className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-4 py-3 text-base font-semibold text-chaux transition-colors hover:bg-feuille-fonce"
           >
             {tOrders("actions.whatsapp")}
             <span className="sr-only"> {fullName}</span>
@@ -82,14 +82,14 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
 
       <dl className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
         <div>
-          <dt className="font-medium text-muted">{t("column.orders")}</dt>
-          <dd className="mt-0.5 text-base font-semibold tabular-nums text-charcoal">
+          <dt className="font-medium text-pierre">{t("column.orders")}</dt>
+          <dd className="mt-0.5 text-base font-semibold tabular-nums text-encre">
             {lead.ordersCount}
           </dd>
         </div>
         <div>
-          <dt className="font-medium text-muted">{t("column.spent")}</dt>
-          <dd className="mt-0.5 text-base font-semibold tabular-nums text-charcoal">
+          <dt className="font-medium text-pierre">{t("column.spent")}</dt>
+          <dd className="mt-0.5 text-base font-semibold tabular-nums text-encre">
             {formatDzd(lead.totalSpentDzd, "fr")}
           </dd>
         </div>
@@ -97,18 +97,18 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
             contact : —" says less than the "Aucune commande" line below it. */}
         {lead.lastOrderAt ? (
           <div>
-            <dt className="font-medium text-muted">{t("column.lastContact")}</dt>
-            <dd className="mt-0.5 text-base text-charcoal">
+            <dt className="font-medium text-pierre">{t("column.lastContact")}</dt>
+            <dd className="mt-0.5 text-base text-encre">
               {formatDate(lead.lastOrderAt, "fr")}
             </dd>
           </div>
         ) : null}
         <div>
-          <dt className="font-medium text-muted">{t("column.consent")}</dt>
-          <dd className="mt-0.5 text-base text-charcoal">
+          <dt className="font-medium text-pierre">{t("column.consent")}</dt>
+          <dd className="mt-0.5 text-base text-encre">
             {lead.marketingConsent ? t("consent.yes") : t("consent.no")}
             {lead.marketingConsent && lead.marketingConsentAt ? (
-              <span className="block text-xs text-muted">
+              <span className="block text-xs text-pierre">
                 {t("consent.since", {
                   date: formatDate(lead.marketingConsentAt, "fr"),
                 })}
@@ -129,7 +129,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
       />
 
       {lead.ordersCount === 0 ? (
-        <p className="mt-3 text-sm text-muted">{t("ordersCount", { count: 0 })}</p>
+        <p className="mt-3 text-sm text-pierre">{t("ordersCount", { count: 0 })}</p>
       ) : null}
     </article>
   );

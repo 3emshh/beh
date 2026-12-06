@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_Arabic } from "next/font/google";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -9,6 +8,7 @@ import { SignOutButton } from "@/components/admin/sign-out-button";
 import { ServiceWorkerRegistration } from "@/components/pwa/service-worker-registration";
 import { getAdminSession, isAdminConfigured } from "@/lib/admin/auth";
 import { routing } from "@/i18n/routing";
+import { latinFont } from "@/fonts";
 import "@/app/globals.css";
 
 /**
@@ -29,20 +29,8 @@ import "@/app/globals.css";
  * in the sibling (admin-login) group precisely so this redirect cannot loop.
  */
 
-// Same two next/font instances as the storefront root layout, so globals.css
-// can resolve --font-latin (French) here too. Without them the admin silently
-// falls back to the system sans stack and looks like a different product.
-const latinSans = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-latin",
-});
-
-const arabicSans = Noto_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  preload: false,
-  variable: "--font-arabic",
-});
+// The Latin font file from src/fonts, like the storefront, so globals.css can
+// resolve --font-latin here too. French only: the Arabic file is not needed.
 
 // Every admin route reads the database or the session cookie. Declared on the
 // layout so it covers the whole subtree: `next build` must succeed with no
@@ -50,7 +38,7 @@ const arabicSans = Noto_Sans_Arabic({
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
-  themeColor: "#faf6f0",
+  themeColor: "#f3f8f8", // --color-chaux
   width: "device-width",
   initialScale: 1,
 };
@@ -94,7 +82,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <html
       lang="fr"
       dir="ltr"
-      className={`${latinSans.variable} ${arabicSans.variable}`}
+      className={latinFont.variable}
     >
       <body className="min-h-dvh font-sans">
         {/* Registers /sw.js. Renders nothing; public/sw.js says exactly what is
@@ -103,15 +91,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <NextIntlClientProvider locale="fr">
           {configured ? (
             <>
-              <header className="border-b border-sand bg-cream-deep/50">
+              <header className="border-b border-filet bg-chaux-ombree/50">
                 <div className="mx-auto flex max-w-screen-sm items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-charcoal">
+                    <p className="truncate text-sm font-semibold text-encre">
                       {t("nav.appName")}
                     </p>
                     <Link
                       href="/fr"
-                      className="text-xs font-medium text-accent-deep underline decoration-accent-soft underline-offset-4"
+                      className="text-xs font-medium text-feuille underline decoration-ligne underline-offset-4"
                     >
                       {t("nav.backToShop")}
                     </Link>
@@ -130,8 +118,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
                French instead of throwing. A storefront-only deployment is a
                legitimate state, and the fix is one command. */
             <main className="mx-auto max-w-screen-sm px-4 py-10">
-              <h1 className="text-xl font-semibold text-charcoal">{t("login.title")}</h1>
-              <p className="mt-4 rounded-card border border-sand bg-cream-deep/60 px-4 py-4 text-sm leading-relaxed text-charcoal-soft">
+              <h1 className="text-xl font-semibold text-encre">{t("login.title")}</h1>
+              <p className="mt-4 rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4 text-sm leading-relaxed text-pierre">
                 {t("login.notConfigured")}
               </p>
             </main>

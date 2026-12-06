@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 2. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1 en de formatter van ronde 2 (ronde 2 nog niet gecommit).
+Stand: 6 december 2026, na ronde 3. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2 en de huisstijl in tokens van ronde 3 (ronde 3 nog niet gecommit).
 
 ## Uitgangspunten
 
@@ -76,6 +76,7 @@ Doel: de gekozen richting zit in één bron en de hele site schuift mee, zonder 
 - Tokens naar `@theme` in `src/app/globals.css`; letters wisselen in de drie root layouts (`(store)`, `(admin)`, `(admin-login)`); `themeColor` en `src/app/manifest.ts`; de PWA-iconen opnieuw uit de SVG (vandaag terracotta).
 - Versies: drie afstemmingen van de gekozen richting (bijvoorbeeld de temperatuur van de neutralen en de sterkte van de merkkleur), elk getoond op drie echte schermen: accueil, friperie en de bestellingenlijst.
 - Meten: `contrast`, `lint:design`, gewicht van de letters per taal (vandaag 48 KB letters op `/fr` en 193 KB op `/ar`, gemeten in ronde 0), CLS op `/ar` (vandaag 0,03).
+- Stand (6 december 2026): afstemming 2, Sapin, gekozen en doorgevoerd; `/ontwerp/richtingen` en `/ontwerp/huisstijl` zijn weg met een permanente doorverwijzing naar `/`. Uitkomst in `design/ronde-3/rapport.md`. Afwijkingen van dit plan: afstemming 1 staat al in `DESIGN.md` en `globals.css` (anders kon `contrast` niet groen worden); de drie afstemmingen verschillen in de temperatuur van de neutralen en het groen; de tegel staat nog niet op de echte schermen.
 
 ## Ronde 4: knoppen, velden, keuzes en tikdoelen (ontwerp)
 

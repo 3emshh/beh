@@ -1,9 +1,10 @@
 /**
  * `npm run contrast`: reads the colour tokens from src/app/globals.css and
- * measures a fixed list of pairs that the site really uses (counted with grep
- * over src/**\/*.tsx in ronde 1). Text needs 4.5:1, borders, icons and the
- * focus ring 3:1 (CLAUDE.md, Kleur). When the tokens change in ronde 3, this
- * list changes with them: a pair is only here if the code uses it.
+ * measures a fixed list of pairs that the site really uses. Text needs 4.5:1,
+ * borders, icons and the focus ring 3:1 (CLAUDE.md, Kleur). The list follows
+ * the tokens of DESIGN.md (ronde 3): a pair is here because the code uses it,
+ * or because DESIGN.md defines the component it belongs to (the floor tile,
+ * the done status).
  */
 import { readFileSync } from "node:fs";
 import { contrastRatio, formatRatio, parseThemeColors } from "./lib/contrast";
@@ -22,24 +23,32 @@ type Pair = { fg: string; bg: string; need: 4.5 | 3; use: string };
 
 const PAIRS: Pair[] = [
   // Text, 4.5:1
-  { fg: "charcoal", bg: "cream", need: 4.5, use: "lopende tekst" },
-  { fg: "charcoal", bg: "cream-deep", need: 4.5, use: "tekst op kaarten en vlakken" },
-  { fg: "charcoal-soft", bg: "cream", need: 4.5, use: "tweede tekst" },
-  { fg: "charcoal-soft", bg: "cream-deep", need: 4.5, use: "tweede tekst op vlakken" },
-  { fg: "muted", bg: "cream", need: 4.5, use: "gedempte tekst, hints" },
-  { fg: "muted", bg: "cream-deep", need: 4.5, use: "gedempte tekst op vlakken" },
-  { fg: "accent-deep", bg: "cream", need: 4.5, use: "links, foutmelding onder een veld" },
-  { fg: "accent-deep", bg: "accent-soft", need: 4.5, use: "foutsamenvatting, gekozen optie, status" },
-  { fg: "accent", bg: "cream", need: 4.5, use: "text-accent (1 plaats)" },
-  { fg: "cream", bg: "accent", need: 4.5, use: "tekst op de hoofdknop" },
-  { fg: "cream", bg: "accent-deep", need: 4.5, use: "tekst op de ingedrukte hoofdknop" },
-  { fg: "cream", bg: "charcoal", need: 4.5, use: "tekst op donkere knop en kaart" },
-  { fg: "cream", bg: "muted", need: 4.5, use: "tekst op de uitgeschakelde knop" },
+  { fg: "encre", bg: "chaux", need: 4.5, use: "lopende tekst, prijzen" },
+  { fg: "encre", bg: "chaux-ombree", need: 4.5, use: "tekst op een vlak (kaders, gekozen tab)" },
+  { fg: "encre", bg: "feuille-pale", need: 4.5, use: "tekst in een gekozen optie (manier van levering)" },
+  { fg: "encre", bg: "rouge-pale", need: 4.5, use: "tekst in de foutsamenvatting" },
+  { fg: "pierre", bg: "chaux", need: 4.5, use: "tweede tekst, hints" },
+  { fg: "pierre", bg: "chaux-ombree", need: 4.5, use: "tweede tekst op een vlak" },
+  { fg: "pierre", bg: "filet", need: 4.5, use: "label 'Hors vente' in de productlijst" },
+  { fg: "feuille", bg: "chaux", need: 4.5, use: "link, gekozen tab in het dashboard" },
+  { fg: "feuille", bg: "chaux-ombree", need: 4.5, use: "link op een vlak" },
+  { fg: "chaux", bg: "feuille", need: 4.5, use: "tekst op de hoofdknop, gekozen chip" },
+  { fg: "chaux", bg: "feuille-fonce", need: 4.5, use: "tekst op de ingedrukte hoofdknop" },
+  { fg: "chaux", bg: "encre", need: 4.5, use: "tekst op een donkere knop of label" },
+  { fg: "chaux", bg: "pierre", need: 4.5, use: "tekst op een uitgeschakelde of aangeraakte donkere knop" },
+  { fg: "rouge", bg: "chaux", need: 4.5, use: "fout onder een veld" },
+  { fg: "rouge", bg: "chaux-ombree", need: 4.5, use: "fout in een kader" },
+  { fg: "rouge", bg: "rouge-pale", need: 4.5, use: "lijst van fouten in de foutsamenvatting" },
+  { fg: "encre", bg: "mimosa", need: 4.5, use: "cijfer 2 op de verdiepingstegel" },
+  { fg: "bleu-fait", bg: "bleu-pale", need: 4.5, use: "status klaar (Retirée, Livrée)" },
   // Non-text, 3:1
-  { fg: "sand", bg: "cream", need: 3, use: "rand van een veld (CONTROL_OK in src/components/checkout/fields.tsx) en van keuzes" },
-  { fg: "accent", bg: "cream", need: 3, use: "focusring" },
-  { fg: "accent", bg: "cream-deep", need: 3, use: "focusring op een vlak" },
-  { fg: "accent-deep", bg: "cream", need: 3, use: "rand van een veld met een fout" },
+  { fg: "ligne", bg: "chaux", need: 3, use: "rand van een veld, een keuze of een tweede knop" },
+  { fg: "ligne", bg: "chaux-ombree", need: 3, use: "rand van een veld in een kader" },
+  { fg: "feuille", bg: "chaux", need: 3, use: "focusring, rand van een gekozen optie" },
+  { fg: "feuille", bg: "chaux-ombree", need: 3, use: "focusring op een vlak" },
+  { fg: "rouge", bg: "chaux", need: 3, use: "rand van een veld met een fout" },
+  { fg: "rouge", bg: "chaux-ombree", need: 3, use: "rand van een veld met een fout in een kader" },
+  { fg: "mimosa-rand", bg: "chaux", need: 3, use: "rand van de verdiepingstegel" },
 ];
 
 const errors: Finding[] = [];

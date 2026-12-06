@@ -25,12 +25,12 @@ function CartSkeleton({ label }: { label: string }) {
       <span className="sr-only">{label}</span>
       <ul aria-hidden="true" className="animate-pulse">
         {[0, 1].map((row) => (
-          <li key={row} className="flex gap-3 border-b border-sand py-4">
-            <div className="size-20 shrink-0 rounded-card bg-cream-deep sm:size-24" />
+          <li key={row} className="flex gap-3 border-b border-filet py-4">
+            <div className="size-20 shrink-0 rounded-card bg-chaux-ombree sm:size-24" />
             <div className="flex-1 space-y-2 py-1">
-              <div className="h-4 w-2/3 rounded-full bg-cream-deep" />
-              <div className="h-4 w-1/3 rounded-full bg-cream-deep" />
-              <div className="h-11 w-32 rounded-full bg-cream-deep" />
+              <div className="h-4 w-2/3 rounded-full bg-chaux-ombree" />
+              <div className="h-4 w-1/3 rounded-full bg-chaux-ombree" />
+              <div className="h-11 w-32 rounded-full bg-chaux-ombree" />
             </div>
           </li>
         ))}
@@ -42,21 +42,21 @@ function CartSkeleton({ label }: { label: string }) {
 function EmptyCart() {
   const t = useTranslations("cart");
   return (
-    <div className="rounded-card border border-sand bg-cream-deep p-6">
+    <div className="rounded-card border border-filet bg-chaux-ombree p-6">
       <h2 className="text-xl font-semibold tracking-tight rtl:tracking-normal">
         {t("empty.title")}
       </h2>
-      <p className="mt-2 text-charcoal-soft">{t("empty.description")}</p>
+      <p className="mt-2 text-pierre">{t("empty.description")}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
           href="/friperie"
-          className="tap inline-flex items-center justify-center rounded-full bg-accent px-5 text-base font-medium text-cream transition-colors hover:bg-accent-deep"
+          className="tap inline-flex items-center justify-center rounded-full bg-feuille px-5 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
         >
           {t("empty.friperie")}
         </Link>
         <Link
           href="/pret-a-porter"
-          className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream px-5 text-base font-medium transition-colors hover:bg-cream-deep"
+          className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-5 text-base font-medium transition-colors hover:bg-chaux-ombree"
         >
           {t("empty.pretAPorter")}
         </Link>
@@ -101,7 +101,7 @@ function CartLine({
   const atStockLimit = item.maxStock !== undefined && item.qty >= max;
 
   return (
-    <li className="flex gap-3 border-b border-sand py-4">
+    <li className="flex gap-3 border-b border-filet py-4">
       {/* Not a link: the product name right next to it already is one, and a
           second link to the same page only adds noise for screen readers. */}
       <div className="w-20 shrink-0 sm:w-24">
@@ -123,7 +123,7 @@ function CartLine({
               {name}
             </Link>
             {item.kind === "piece" ? (
-              <p className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">
+              <p className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-pierre">
                 {item.size === undefined ? null : (
                   <span>{labels.size(item.size)}</span>
                 )}
@@ -139,7 +139,7 @@ function CartLine({
           </p>
         </div>
 
-        <p className="flex flex-wrap gap-x-2 text-sm text-muted">
+        <p className="flex flex-wrap gap-x-2 text-sm text-pierre">
           <span>{t("unitPrice")}</span>
           <span className="tabular-nums">
             <Price centimes={item.unitPriceDzd} locale={locale} />
@@ -164,14 +164,14 @@ function CartLine({
               onRemoved();
             }}
             aria-label={t("removeItem", { name })}
-            className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-muted underline-offset-4 transition-colors hover:bg-cream-deep hover:text-charcoal"
+            className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-pierre underline-offset-4 transition-colors hover:bg-chaux-ombree hover:text-encre"
           >
             {t("remove")}
           </button>
         </div>
 
         {atStockLimit ? (
-          <p className="text-sm text-accent-deep">
+          <p className="text-sm text-encre">
             {t("stockLimit", { count: max })}
           </p>
         ) : null}
@@ -208,11 +208,11 @@ export function CartContents() {
         <>
           {/* Live: the same line announces the new total after a removal or a
               quantity change, so no second live region is needed. */}
-          <p aria-live="polite" className="text-sm text-muted">
+          <p aria-live="polite" className="text-sm text-pierre">
             {t("items", { count })}
           </p>
 
-          <ul className="mt-2 border-t border-sand">
+          <ul className="mt-2 border-t border-filet">
             {items.map((item) => (
               <CartLine
                 key={item.key}
@@ -222,25 +222,25 @@ export function CartContents() {
             ))}
           </ul>
 
-          <div className="mt-6 rounded-card border border-sand bg-cream-deep p-5">
+          <div className="mt-6 rounded-card border border-filet bg-chaux-ombree p-5">
             <div className="flex items-baseline justify-between gap-3">
               <span className="text-base font-medium">{t("subtotal")}</span>
               <span className="text-xl font-semibold tabular-nums">
                 <Price centimes={subtotal} locale={locale} />
               </span>
             </div>
-            <p className="mt-2 text-sm text-muted">{t("shippingNote")}</p>
+            <p className="mt-2 text-sm text-pierre">{t("shippingNote")}</p>
 
             <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/commander"
-                className="tap inline-flex items-center justify-center rounded-full bg-accent px-6 text-base font-medium text-cream transition-colors hover:bg-accent-deep"
+                className="tap inline-flex items-center justify-center rounded-full bg-feuille px-6 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce"
               >
                 {t("checkout")}
               </Link>
               <Link
                 href="/pret-a-porter"
-                className="tap inline-flex items-center justify-center rounded-full border border-sand bg-cream px-6 text-base font-medium transition-colors hover:bg-cream-deep"
+                className="tap inline-flex items-center justify-center rounded-full border border-ligne bg-chaux px-6 text-base font-medium transition-colors hover:bg-chaux-ombree"
               >
                 {t("continueShopping")}
               </Link>
@@ -251,7 +251,7 @@ export function CartContents() {
             <button
               type="button"
               onClick={clear}
-              className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-muted underline-offset-4 transition-colors hover:bg-cream-deep hover:text-charcoal"
+              className="tap inline-flex items-center rounded-full px-3 text-sm font-medium text-pierre underline-offset-4 transition-colors hover:bg-chaux-ombree hover:text-encre"
             >
               {t("clear")}
             </button>
@@ -284,7 +284,7 @@ export function CartOrderSummary() {
   return (
     <section
       aria-labelledby="order-summary"
-      className="mt-8 rounded-card border border-sand bg-cream-deep p-5"
+      className="mt-8 rounded-card border border-filet bg-chaux-ombree p-5"
     >
       <h2
         id="order-summary"
@@ -292,7 +292,7 @@ export function CartOrderSummary() {
       >
         {tCheckout("summaryHeading")}
       </h2>
-      <p className="mt-1 text-sm text-muted">{t("items", { count })}</p>
+      <p className="mt-1 text-sm text-pierre">{t("items", { count })}</p>
 
       <ul className="mt-4 space-y-3">
         {items.map((item) => (
@@ -312,13 +312,13 @@ export function CartOrderSummary() {
         ))}
       </ul>
 
-      <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-sand pt-4">
+      <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-filet pt-4">
         <span className="font-medium">{t("subtotal")}</span>
         <span className="text-lg font-semibold tabular-nums">
           <Price centimes={subtotal} locale={locale} />
         </span>
       </div>
-      <p className="mt-2 text-sm text-muted">{t("shippingNote")}</p>
+      <p className="mt-2 text-sm text-pierre">{t("shippingNote")}</p>
     </section>
   );
 }

@@ -26,7 +26,7 @@ Deze regels gelden voor elke sessie in deze repo. Ze volgen sjabloon 1 uit secti
 
 ## Design
 
-- Alle kleuren, letters, maten, rondingen en schaduwen komen uit `DESIGN.md` en de tokens in `src/app/globals.css`. Een nieuwe waarde eerst in `DESIGN.md`. Tot ronde 0 beslist is, bestaat `DESIGN.md` nog niet en gelden de huidige tokens.
+- Alle kleuren, letters, maten, rondingen en schaduwen komen uit `DESIGN.md` en de tokens in `src/app/globals.css`. Een nieuwe waarde eerst in `DESIGN.md`. Sinds ronde 3 staat daar richting 3, Deuxième étage, afstemming Sapin; de letters zijn de eigen subsets in `src/fonts/` (`scripts/fonts/subset.py`).
 - Beslis vóór je laat genereren: 4 à 6 kleuren met een naam, twee letterrollen (Latijn en Arabisch), een layoutidee en één signatuur. Eén signatuur, de rest stil.
 - Anti-AI (sectie 9): geen crème met terracotta, geen paars-blauw verloop, geen tekst in verloop, geen gloed, geen glas op de inhoud, geen puur #000 of #FFF, geen accentwoord in een kop, geen labels in hoofdletters boven elke kop, geen monoletters voor labels, geen kaarten in kaarten, geen gekleurde zijrand, geen icoon in een gekleurd rondje, geen pijl achter elke link, geen metaregels met middenpunten, geen nummers zonder echte volgorde, geen emoji als icoon, geen vonkje als AI-teken zonder woord.
 - Een rondingenschaal, geen ronding voor alles. Binnenste ronding = buitenste ronding min de rand.
@@ -119,7 +119,7 @@ Bestaan sinds ronde 1 (code in `scripts/gates/`, uitleg en meetbasis in `design/
 - Met een productiebuild op poort 3210 (`npm run build`, dan `npm run start`): `npm run shots`, `npm run measure`, `npm run lighthouse`. Uitvoer in `.artifacts/` (niet in git). Het dashboard alleen met `SHOTS_ADMIN_USERNAME` en `SHOTS_ADMIN_PASSWORD_FILE` (het wachtwoord in een bestand, nooit op de opdrachtregel).
 - Nog te bouwen: `test:spelling` (ronde 16).
 
-Alles groen voor een commit. Tot de rondes die ze oplossen, zijn `test:copy`, `contrast`, `measure` en `lighthouse` rood op de bekende fouten uit de audit: een ronde mag het aantal fouten niet laten stijgen.
+Alles groen voor een commit. Tot de rondes die ze oplossen, zijn `test:copy`, `measure` en `lighthouse` rood op de bekende fouten uit de audit: een ronde mag het aantal fouten niet laten stijgen. `contrast` is groen sinds ronde 3 en moet groen blijven.
 
 ## Git en geheimen
 

@@ -155,12 +155,12 @@ export function AddToCartPiece({
     "tap inline-flex items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors";
   // Out-of-stock options stay in the list but are truly unusable, not just pale.
   const optionDisabled =
-    "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-cream-deep disabled:text-muted disabled:line-through";
+    "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-chaux-ombree disabled:text-pierre disabled:line-through";
 
   return (
     <div className="mt-6">
       <fieldset className="min-w-0">
-        <legend className="text-sm font-medium text-charcoal-soft">
+        <legend className="text-sm font-medium text-pierre">
           {t("chooseSize")}
         </legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -175,8 +175,8 @@ export function AddToCartPiece({
                 onClick={() => chooseSize(value)}
                 className={`${optionBase} ${optionDisabled} ${
                   active
-                    ? "border-accent bg-accent text-cream"
-                    : "border-sand bg-cream hover:bg-cream-deep"
+                    ? "border-feuille bg-feuille text-chaux"
+                    : "border-ligne bg-chaux hover:bg-chaux-ombree"
                 }`}
               >
                 {sizeLabel(tCatalog, value)}
@@ -187,7 +187,7 @@ export function AddToCartPiece({
       </fieldset>
 
       <fieldset className="mt-5 min-w-0">
-        <legend className="text-sm font-medium text-charcoal-soft">
+        <legend className="text-sm font-medium text-pierre">
           {t("chooseColor")}
         </legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -202,8 +202,8 @@ export function AddToCartPiece({
                 onClick={() => chooseColor(value)}
                 className={`${optionBase} ${optionDisabled} ${
                   active
-                    ? "border-accent bg-accent text-cream"
-                    : "border-sand bg-cream hover:bg-cream-deep"
+                    ? "border-feuille bg-feuille text-chaux"
+                    : "border-ligne bg-chaux hover:bg-chaux-ombree"
                 }`}
               >
                 {colorLabel(tCatalog, value)}
@@ -215,7 +215,7 @@ export function AddToCartPiece({
 
       <p
         id="variant-state"
-        className="mt-5 text-sm font-medium text-charcoal-soft"
+        className="mt-5 text-sm font-medium text-pierre"
       >
         {!anyStock
           ? t("stock.out")
@@ -243,7 +243,7 @@ export function AddToCartPiece({
           aria-describedby={
             !available ? "variant-state" : full ? "variant-limit" : undefined
           }
-          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-accent px-6 py-2 text-base font-medium text-cream transition-colors hover:bg-accent-deep disabled:cursor-not-allowed disabled:bg-muted sm:flex-none"
+          className="tap inline-flex flex-1 items-center justify-center rounded-full bg-feuille px-6 py-2 text-base font-medium text-chaux transition-colors hover:bg-feuille-fonce disabled:cursor-not-allowed disabled:bg-pierre sm:flex-none"
         >
           {t("addToCart")}
         </button>
@@ -252,7 +252,7 @@ export function AddToCartPiece({
       {/* Same wording as the cart page: the whole stock of this combination is
           already in the basket, which is why the button above is disabled. */}
       {full ? (
-        <p id="variant-limit" className="mt-2 text-sm text-accent-deep">
+        <p id="variant-limit" className="mt-2 text-sm text-encre">
           {tCart("stockLimit", { count: maxQty })}
         </p>
       ) : null}
@@ -261,7 +261,7 @@ export function AddToCartPiece({
       <p
         role="status"
         aria-live="polite"
-        className="mt-2 min-h-6 text-sm font-medium text-accent-deep"
+        className="mt-2 min-h-6 text-sm font-medium text-encre"
       >
         {added ? t("added") : ""}
       </p>

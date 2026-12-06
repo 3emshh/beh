@@ -20,7 +20,7 @@ export function CartLink() {
     <Link
       href="/panier"
       aria-label={showCount ? t("cartCount", { count }) : t("cart")}
-      className="tap inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-cream-deep"
+      className="tap inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-medium transition-colors hover:bg-chaux-ombree"
     >
       {/* Decorative: the accessible name comes from aria-label above. */}
       <svg
@@ -42,7 +42,7 @@ export function CartLink() {
       {showCount ? (
         <span
           aria-hidden="true"
-          className="inline-flex min-w-6 items-center justify-center rounded-full bg-accent px-1.5 py-0.5 text-xs font-semibold text-cream tabular-nums"
+          className="inline-flex min-w-6 items-center justify-center rounded-full bg-feuille px-1.5 py-0.5 text-xs font-semibold text-chaux tabular-nums"
         >
           {count}
         </span>
