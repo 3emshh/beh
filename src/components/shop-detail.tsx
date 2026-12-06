@@ -16,7 +16,8 @@
  * works on both sides, so the same component serves the shop page, the footer
  * and the confirmation without a second client-only copy.
  */
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { labelled } from "@/lib/punctuation";
 import { isPending, telHref, whatsappHref } from "@/lib/shop-info";
 
 /** A bare number always reads left-to-right, Arabic pages included. */
@@ -39,9 +40,10 @@ export function ShopDetail({
   className?: string;
 }) {
   const t = useTranslations("common");
+  const locale = useLocale();
   return (
     <p className={className}>
-      {label ? <span className="text-pierre">{label} : </span> : null}
+      {label ? <span className="text-pierre">{labelled(label, locale)}</span> : null}
       {isPending(value) ? (
         <span className="italic text-pierre">{t("pending")}</span>
       ) : (
@@ -67,12 +69,13 @@ export function ShopPhoneLine({
   className?: string;
 }) {
   const t = useTranslations("common");
+  const locale = useLocale();
   const href = kind === "tel" ? telHref(value) : whatsappHref(value);
 
   if (!href) {
     return (
       <p className={className}>
-        <span className="text-pierre">{label} : </span>
+        <span className="text-pierre">{labelled(label, locale)}</span>
         <span className="italic text-pierre">{t("pending")}</span>
       </p>
     );
@@ -80,7 +83,7 @@ export function ShopPhoneLine({
 
   return (
     <p className={className}>
-      <span className="text-pierre">{label} : </span>
+      <span className="text-pierre">{labelled(label, locale)}</span>
       <a
         href={href}
         {...(kind === "whatsapp" ? { target: "_blank", rel: "noopener noreferrer" } : {})}

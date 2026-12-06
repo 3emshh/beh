@@ -127,7 +127,7 @@ export async function sendTestNotification(): Promise<PushActionResult> {
   const outcome = await sendToOwnerDevices({
     v: 1,
     title: "Boutique d'Élégance Hollandaise",
-    body: "Notification de test : tout fonctionne sur cet appareil.",
+    body: "Notification de test\u00A0: tout fonctionne sur cet appareil.",
     // The board, not an order: there is no order behind a test.
     url: "/admin",
     tag: "beh-test",

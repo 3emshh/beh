@@ -66,7 +66,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot femme 3 kg",
     nameAr: "دفعة نسائية 3 كغ",
     descriptionFr:
-      "Environ 12 à 15 pièces femme de seconde main triées à la main : hauts, robes, jeans et vestes de saison. Marques européennes, état très bon à excellent.",
+      "Environ 12 à 15 pièces femme de seconde main triées à la main\u00A0: hauts, robes, jeans et vestes de saison. Marques européennes, état très bon à excellent.",
     descriptionAr:
       "حوالي 12 إلى 15 قطعة نسائية مستعملة مختارة يدويًا: قمصان، فساتين، جينز وسترات موسمية. ماركات أوروبية في حالة جيدة جدًا إلى ممتازة.",
     weightKg: 3,
@@ -79,7 +79,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot femme 5 kg",
     nameAr: "دفعة نسائية 5 كغ",
     descriptionFr:
-      "Environ 20 à 25 pièces femme : un mélange équilibré de hauts, bas et pièces d'extérieur. Idéal pour renouveler sa garde-robe ou pour la revente.",
+      "Environ 20 à 25 pièces femme\u00A0: un mélange équilibré de hauts, bas et pièces d'extérieur. Idéal pour renouveler sa garde-robe ou pour la revente.",
     descriptionAr:
       "حوالي 20 إلى 25 قطعة نسائية: مزيج متوازن من القطع العلوية والسفلية والملابس الخارجية. مثالية لتجديد خزانة الملابس أو لإعادة البيع.",
     weightKg: 5,
@@ -92,7 +92,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot homme 5 kg",
     nameAr: "دفعة رجالية 5 كغ",
     descriptionFr:
-      "Environ 18 à 22 pièces homme : chemises, t-shirts, pantalons, pulls et vestes légères. Sélection propre, lavée et prête à porter.",
+      "Environ 18 à 22 pièces homme\u00A0: chemises, t-shirts, pantalons, pulls et vestes légères. Sélection propre, lavée et prête à porter.",
     descriptionAr:
       "حوالي 18 إلى 22 قطعة رجالية: قمصان، تيشيرتات، سراويل، كنزات وسترات خفيفة. مجموعة نظيفة ومغسولة وجاهزة للارتداء.",
     weightKg: 5,
@@ -105,7 +105,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot mixte 10 kg",
     nameAr: "دفعة مختلطة 10 كغ",
     descriptionFr:
-      "Le grand lot : environ 40 à 50 pièces femme et homme mélangées, toutes saisons. Le meilleur prix au kilo, parfait pour les revendeurs.",
+      "Le grand lot\u00A0: environ 40 à 50 pièces femme et homme mélangées, toutes saisons. Le meilleur prix au kilo, parfait pour les revendeurs.",
     descriptionAr:
       "الدفعة الكبيرة: حوالي 40 إلى 50 قطعة نسائية ورجالية مختلطة لجميع الفصول. أفضل سعر للكيلو، مثالية للباعة.",
     weightKg: 10,
@@ -118,7 +118,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot enfant 3 kg",
     nameAr: "دفعة أطفال 3 كغ",
     descriptionFr:
-      "Environ 15 à 20 pièces enfant de 2 à 10 ans : t-shirts, pantalons, robes, sweats. Vêtements doux et solides, contrôlés un par un.",
+      "Environ 15 à 20 pièces enfant de 2 à 10 ans\u00A0: t-shirts, pantalons, robes, sweats. Vêtements doux et solides, contrôlés un par un.",
     descriptionAr:
       "حوالي 15 إلى 20 قطعة للأطفال من 2 إلى 10 سنوات: تيشيرتات، سراويل، فساتين وكنزات. ملابس ناعمة ومتينة تم فحصها قطعة قطعة.",
     weightKg: 3,
@@ -131,7 +131,7 @@ const LOTS: LotSeed[] = [
     nameFr: "Lot découverte mixte 3 kg",
     nameAr: "دفعة اكتشاف مختلطة 3 كغ",
     descriptionFr:
-      "Pour essayer la friperie au kilo : environ 12 pièces femme et homme, pièces basiques et quelques coups de cœur. Retrait en boutique conseillé.",
+      "Pour essayer la friperie au kilo\u00A0: environ 12 pièces femme et homme, pièces basiques et quelques coups de cœur. Retrait en boutique conseillé.",
     descriptionAr:
       "لتجربة الملابس المستعملة بالكيلو: حوالي 12 قطعة نسائية ورجالية، قطع أساسية وبعض القطع المميزة. يُنصح بالاستلام من المتجر.",
     weightKg: 3,

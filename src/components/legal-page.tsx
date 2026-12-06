@@ -12,6 +12,7 @@
 import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import { formatDate } from "@/lib/dates";
+import { labelled } from "@/lib/punctuation";
 
 /**
  * Fixed on purpose. A "last updated" line that follows the clock says nothing;
@@ -39,7 +40,7 @@ export function LegalPage({
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-pierre">{intro}</p>
       <p className="mt-3 text-sm text-pierre">
-        {lastUpdatedLabel} :{" "}
+        {labelled(lastUpdatedLabel, locale)}
         {formatDate(LEGAL_LAST_UPDATED, locale)}
       </p>
 

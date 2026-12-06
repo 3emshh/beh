@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { setMarketingConsent, type ConsentActionResult } from "@/lib/admin/lead-actions";
+import { labelled } from "@/lib/punctuation";
 
 /**
  * « Retirer le consentement » / « Noter son consentement », one tap, on the card.
@@ -77,7 +78,7 @@ export function ConsentToggle({
       <button
         type="submit"
         disabled={isPending}
-        aria-label={`${label} : ${customerName}`}
+        aria-label={`${labelled(label, "fr")}${customerName}`}
         className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
           next
             ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"

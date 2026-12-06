@@ -7,6 +7,7 @@ import { colorLabel, sizeLabel } from "@/lib/display";
 import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone";
 import type { AdminOrder, ConflictMap } from "@/lib/admin/orders";
 import { formatDzd } from "@/lib/money";
+import { labelled } from "@/lib/punctuation";
 
 /**
  * Status label per status. Explicit map rather than `status.${value}`: the keys
@@ -154,7 +155,8 @@ export function OrderCard({
                     </p>
                   ) : null}
                   <p className="text-sm text-pierre tabular-nums">
-                    {t("items.quantity")} : {item.qty} · {t("items.unitPrice")} :{" "}
+                    {labelled(t("items.quantity"), "fr")}
+                    {item.qty} · {labelled(t("items.unitPrice"), "fr")}
                     {formatDzd(item.unitPriceDzd, "fr")}
                   </p>
                   {item.variantId === null ? (
@@ -183,10 +185,12 @@ export function OrderCard({
             <div className="mt-1 text-base">
               {order.address ? <p className="break-words">{order.address}</p> : null}
               <p className="text-pierre">
-                {t("address.commune")} : {order.commune ?? "—"}
+                {labelled(t("address.commune"), "fr")}
+                {order.commune ?? "—"}
               </p>
               <p className="text-pierre">
-                {t("address.wilaya")} : {order.wilayaName ?? "—"}
+                {labelled(t("address.wilaya"), "fr")}
+                {order.wilayaName ?? "—"}
               </p>
             </div>
           )}
@@ -209,7 +213,7 @@ export function OrderCard({
 
         {order.status === "cancelled" && order.cancelReason ? (
           <p className="mt-4 text-sm text-pierre">
-            <span className="font-semibold">{tCancel("reasonLabel")} : </span>
+            <span className="font-semibold">{labelled(tCancel("reasonLabel"), "fr")}</span>
             {order.cancelReason}
           </p>
         ) : null}

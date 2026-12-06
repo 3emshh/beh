@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { setProductActive, type ToggleActionResult } from "@/lib/admin/product-actions";
+import { labelled } from "@/lib/punctuation";
 import { useProductActionErrorText } from "./error-text";
 
 /**
@@ -73,7 +74,7 @@ export function ActiveToggle({
         type="button"
         disabled={isPending}
         onClick={toggle}
-        aria-label={`${label} : ${productName}`}
+        aria-label={`${labelled(label, "fr")}${productName}`}
         className={`tap inline-flex w-full items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-70 ${
           shown
             ? "border-ligne bg-chaux text-pierre hover:bg-chaux-ombree"

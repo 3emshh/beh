@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { AdminProductListItem } from "@/lib/admin/products";
 import { formatDzd } from "@/lib/money";
+import { labelled } from "@/lib/punctuation";
 import { routing } from "@/i18n/routing";
 import { ActiveToggle } from "./active-toggle";
 
@@ -83,14 +84,14 @@ export async function ProductRow({ item }: { item: AdminProductListItem }) {
 
           {item.kind === "lot" ? (
             <p className="mt-0.5 text-sm text-pierre">
-              {`${t("lot.weight")} : ${item.weightKg} kg`}
+              {`${labelled(t("lot.weight"), "fr")}${item.weightKg} kg`}
               {item.targetAudience ? ` · ${t(AUDIENCE_LABEL_KEY[item.targetAudience])}` : null}
             </p>
           ) : (
             <p className="mt-0.5 text-sm text-pierre">
               {/* Total across every size and colour. A lot shows its weight
                   instead: it is sold by the kilo and has no stock to count. */}
-              {`${t("card.stock")} : ${item.totalStock ?? 0}`}
+              {`${labelled(t("card.stock"), "fr")}${item.totalStock ?? 0}`}
               {item.brand ? ` · ${item.brand}` : null}
             </p>
           )}

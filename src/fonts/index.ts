@@ -7,10 +7,17 @@ import localFont from "next/font/local";
  * no-break space in "4 500 DA". Licence: SIL OFL 1.1 (OFL.txt in this folder),
  * no Reserved Font Name.
  *
- * - latin (17 KB): used on every page, so it is preloaded. It also brings the
- *   digits and U+202F to /ar, so prices look the same in both languages.
- * - arabic (30 KB): never preloaded and only in the /ar font stack
- *   (globals.css), so /fr does not download it.
+ * - latin (17 KB): used on every page. It also brings the digits and U+202F
+ *   to /ar, so prices look the same in both languages.
+ * - arabic (30 KB): only in the /ar font stack (globals.css), so /fr does not
+ *   download it.
+ *
+ * preload false on both (DESIGN.md, Typography). A Windows build never
+ * preloaded them anyway (next 15.5.29 matches the font loader with a
+ * forward-slash path, vercel/next.js#102771), a Linux build would. With false
+ * both behave the same. Measured on 6 December 2026 with a Windows build fixed
+ * to preload (design/ronde-3/vervolg.md): FCP 56 to 184 ms later on all eight
+ * measured pages, for a font that only shows on the first visit.
  *
  * display "optional": the browser waits at most about 100 ms for the font and
  * otherwise keeps the system font for that page view, so text never jumps
@@ -27,6 +34,7 @@ export const latinFont = localFont({
   variable: "--font-latin",
   display: "optional",
   adjustFontFallback: false,
+  preload: false,
 });
 
 export const arabicFont = localFont({

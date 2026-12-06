@@ -15,6 +15,7 @@ import { routing } from "@/i18n/routing";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getAdminStats } from "@/lib/admin/stats";
 import { formatCount, formatDzd, formatPercent } from "@/lib/money";
+import { labelled } from "@/lib/punctuation";
 
 /** Reads the database on every request: never prerendered, never cached. */
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ export default async function ChiffresPage() {
   // the week's count rides along in the caption, so the card count stays at
   // five. `caption.orders` covers both and states the week's start (Monday,
   // Africa/Algiers) — the other three weekly figures are read against it.
-  const ordersCaption = `${t("ordersWeek")} : ${count(stats.ordersWeek)}. ${t("caption.orders")}`;
+  const ordersCaption = `${labelled(t("ordersWeek"), LOCALE)}${count(stats.ordersWeek)}. ${t("caption.orders")}`;
 
   const averageBasket =
     stats.averageBasketDzd === null ? t("noData") : formatDzd(stats.averageBasketDzd, LOCALE);
@@ -62,7 +63,7 @@ export default async function ChiffresPage() {
     ? t("caption.pickupDeliveryRatio")
     : `${t("caption.pickupDeliveryRatio")} ${t("noDataHint")}`;
 
-  // null (nothing ever shipped) shows a dash, never "0 %" and never a division
+  // null (nothing ever shipped) shows "Aucune donnée", never "0 %" and never a division
   // by zero.
   const cancellation =
     stats.cancellationRate === null

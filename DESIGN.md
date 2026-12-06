@@ -208,10 +208,12 @@ Regels:
 Eén familie voor beide schriften: Noto Kufi Arabic (SIL OFL 1.1, geen Reserved Font Name). Het Latijn lijkt op Noto Sans met ruimere spatiëring; het Arabisch is een geometrische Kufi met een vlakke basislijn. Zo hebben `4 500 DA` en `10 kg` op `/fr` en `/ar` dezelfde cijfers.
 
 - Bestanden: eigen subsets uit de TTF van github.com/google/fonts, gemaakt met `scripts/fonts/subset.py`, in `src/fonts/`. De bestanden van Google zelf hebben geen U+202F.
-- Latijn: 17 344 bytes, met U+202F, U+00A0 en U+2212. Op elke pagina, vooraf geladen.
-- Arabisch: 29 824 bytes, het Arabische blok en de verbindingstekens. Alleen op `/ar`, nooit vooraf geladen. De cijfers komen uit het Latijnse bestand.
+- Latijn: 17 344 bytes, met U+202F, U+00A0 en U+2212. Op elke pagina.
+- Arabisch: 29 824 bytes, het Arabische blok en de verbindingstekens. Alleen op `/ar`. De cijfers komen uit het Latijnse bestand.
 - Gewichten: één variabel bestand van 400 tot 700. In gebruik: 400 tekst, 500 labels, 600 kleine koppen, 700 koppen en prijzen.
 - `display: optional` en geen automatische fallback-maten: de tekst springt nooit (CLS 0). Bij een eerste bezoek op een trage lijn kan de systeemletter blijven staan; vanaf de volgende pagina staat het bestand in de cache.
+- Geen van beide bestanden wordt vooraf geladen (`preload: false` in `src/fonts/index.ts`). Op een trage lijn staat bij het eerste bezoek dus de systeemletter, en vanaf de tweede pagina Noto Kufi Arabic uit de cache. Met `display: optional` verspringt er niets.
+- Waarom: een build op Windows laadt de letters nooit vooraf door een fout in Next (vercel/next.js#102771), een build op Linux wel. Met `preload: false` gedragen beide zich gelijk. Gemeten op 6 december 2026 met een build die wel vooraf laadde: het eerste beeld kwam op alle acht gemeten pagina's 56 tot 184 ms later (`design/ronde-3/vervolg.md`).
 - Arabisch krijgt regelhoogte 1,75.
 - De cijfers zijn standaard even breed (572 eenheden), dus bedragen en datums onder elkaar staan recht zonder extra instelling.
 - Tekst is nooit kleiner dan 13 px (`label-sm`, Tailwind `text-xs`).

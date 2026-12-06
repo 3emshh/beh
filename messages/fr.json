@@ -7,7 +7,7 @@
   "common": {
     "brand": "Boutique d'Élégance Hollandaise",
     "brandShort": "BEH",
-    "brandSubtitle": "Friperie au kilo et prêt-à-porter · Bab Ezzouar",
+    "brandSubtitle": "Friperie au kilo et prêt-à-porter à Bab Ezzouar",
     "tagline": "Le vestiaire d'Alger, au kilo ou à la pièce",
     "nav": {
       "home": "Accueil",
@@ -26,7 +26,7 @@
     "pending": "à confirmer"
   },
   "home": {
-    "eyebrow": "Bab Ezzouar · Alger",
+    "eyebrow": "Bab Ezzouar, Alger",
     "heading": "Boutique d'Élégance Hollandaise",
     "headingSubtitle": "Le vestiaire d'Alger, au kilo ou à la pièce",
     "pitch": "Des vêtements de seconde main vendus au kilo et du prêt-à-porter neuf, à retirer en boutique ou à recevoir chez vous.",
@@ -35,7 +35,7 @@
       "friperie": {
         "title": "Friperie",
         "subtitle": "Vêtements de seconde main au kilo",
-        "description": "Des lots de 3, 5 ou 10 kg sélectionnés avec soin. Sans taille, sans tri : un lot, un prix.",
+        "description": "Des lots de 3, 5 ou 10 kg. Sans taille, sans tri : un lot, un prix.",
         "cta": "Voir les lots"
       },
       "pretAPorter": {
@@ -54,20 +54,20 @@
       "floor": "2e étage",
       "mall": "Centre commercial Mohammed Yamoul",
       "city": "Bab Ezzouar, Alger",
-      "note": "Venez essayer, toucher, choisir : la boutique vous attend."
+      "note": "Venez essayer, toucher, choisir : la boutique vous attend."
     }
   },
   "friperie": {
     "title": "Friperie",
     "intro": "Vêtements de seconde main vendus au kilo, en lots de 3, 5 ou 10 kg.",
-    "noSizes": "Sans taille, sans tri : un lot, un prix.",
+    "noSizes": "Sans taille, sans tri : un lot, un prix.",
     "listHeading": "Nos lots",
     "results": "{count, plural, =0 {Aucun lot} one {# lot} other {# lots}}",
     "lotBadge": "{weight} kg",
     "perLot": "le lot",
     "audienceLabel": "Pour qui",
     "emptyTitle": "Aucun lot pour le moment",
-    "emptyDescription": "Aucun lot n'est disponible pour le moment. Revenez bientôt : les arrivages changent souvent."
+    "emptyDescription": "Aucun lot n'est disponible pour le moment. Revenez bientôt : les arrivages changent souvent."
   },
   "pretAPorter": {
     "title": "Prêt-à-porter",
@@ -92,7 +92,7 @@
       "description": "Aucun article ne correspond à cette sélection. Retirez un filtre pour élargir la recherche.",
       "clearCta": "Effacer les filtres",
       "noneYetTitle": "Rien à afficher pour le moment",
-      "noneYet": "Aucun article n'est disponible pour le moment. Revenez bientôt : le stock change souvent."
+      "noneYet": "Aucun article n'est disponible pour le moment. Revenez bientôt : le stock change souvent."
     },
     "sortNote": "Les nouveautés apparaissent en premier.",
     "categories": {
@@ -147,7 +147,7 @@
     "colorLabel": "Couleur",
     "stock": {
       "available": "{count, plural, =0 {Épuisé} one {# pièce disponible} other {# pièces disponibles}}",
-      "last": "{count, plural, =0 {Épuisé} one {Dernière pièce !} other {Plus que # pièces !}}",
+      "last": "{count, plural, =0 {Épuisé} one {Dernière pièce !} other {Plus que # pièces !}}",
       "out": "Épuisé"
     },
     "selectVariantFirst": "Choisissez une taille et une couleur pour continuer.",
@@ -180,7 +180,7 @@
     "removeItem": "Retirer {name} du panier",
     "increase": "Augmenter la quantité de {name}",
     "decrease": "Diminuer la quantité de {name}",
-    "quantity": "Quantité — {name}",
+    "quantity": "Quantité : {name}",
     "stockLimit": "{count, plural, =0 {Cet article n'est plus en stock} one {Il ne reste qu'une pièce en stock} other {Il ne reste que # pièces en stock}}",
     "subtotal": "Sous-total",
     "shippingNote": "Retrait en boutique gratuit. Les frais de livraison sont calculés au moment de la commande.",
@@ -191,7 +191,7 @@
   },
   "checkout": {
     "title": "Commander",
-    "intro": "Quelques informations suffisent : pas de compte, pas de paiement en ligne. Vous réglez en espèces à la réception ou en boutique.",
+    "intro": "Quelques informations suffisent : pas de compte, pas de paiement en ligne. Vous réglez en espèces à la réception ou en boutique.",
     "backToCart": "Retour au panier",
     "summaryHeading": "Récapitulatif de votre panier",
     "stepLabel": "Étape {current} sur {total}",
@@ -205,7 +205,7 @@
       "review": "Vérification et confirmation"
     },
     "fulfillment": {
-      "legend": "Comment souhaitez-vous recevoir votre commande ?",
+      "legend": "Comment souhaitez-vous recevoir votre commande ?",
       "pickup": {
         "label": "Retrait en boutique",
         "description": "Gratuit. Au 2e étage du centre commercial Mohammed Yamoul, à Bab Ezzouar. Nous gardons votre commande 48 heures.",
@@ -224,9 +224,9 @@
     "communeLoading": "Chargement des communes…",
     "communeEmpty": "Aucune commune disponible pour cette wilaya.",
     "communeSelectWilayaFirst": "Choisissez d'abord une wilaya.",
-    "shippingPrice": "Frais de livraison : {price}",
-    "shippingPriceForWilaya": "Livraison vers {wilaya} : {price}",
-    "shippingFree": "Retrait en boutique : aucun frais de livraison.",
+    "shippingPrice": "Frais de livraison : {price}",
+    "shippingPriceForWilaya": "Livraison vers {wilaya} : {price}",
+    "shippingFree": "Retrait en boutique : aucun frais de livraison.",
     "shippingUnknown": "Frais de livraison à confirmer par téléphone pour cette wilaya.",
     "shippingNote": "Les frais de livraison s'ajoutent à votre total, et vous payez l'ensemble à la réception.",
     "firstName": "Prénom",
@@ -235,7 +235,7 @@
     "phoneHint": "Un numéro algérien commençant par 05, 06 ou 07, suivi de 8 chiffres.",
     "phoneNote": "C'est à ce numéro que nous vous appellerons pour confirmer votre commande.",
     "address": "Adresse de livraison",
-    "addressHint": "Rue, immeuble, étage, point de repère : tout ce qui aidera le livreur à vous trouver.",
+    "addressHint": "Rue, immeuble, étage, point de repère : tout ce qui aidera le livreur à vous trouver.",
     "consent": {
       "label": "Je souhaite recevoir les nouveautés et les offres de la boutique par téléphone ou par WhatsApp.",
       "note": "Facultatif. Votre commande est enregistrée même si vous ne cochez pas cette case, et vous pouvez nous demander de vous retirer de la liste à tout moment."
@@ -243,7 +243,7 @@
     "review": {
       "heading": "Vérifiez votre commande",
       "items": "Articles",
-      "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
+      "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
       "subtotal": "Sous-total",
       "shipping": "Livraison",
       "total": "Total à payer",
@@ -256,12 +256,12 @@
     },
     "submit": "Confirmer ma commande",
     "submitting": "Envoi en cours…",
-    "emptyCart": "Votre panier est vide : ajoutez un lot ou une pièce avant de commander.",
+    "emptyCart": "Votre panier est vide : ajoutez un lot ou une pièce avant de commander.",
     "emptyCartCta": "Voir les lots et les pièces",
     "errors": {
       "heading": "Votre commande n'a pas pu être enregistrée",
       "required": "Ce champ est obligatoire.",
-      "invalidPhone": "Entrez un numéro algérien valide : 05, 06 ou 07 suivi de 8 chiffres.",
+      "invalidPhone": "Entrez un numéro algérien valide : 05, 06 ou 07 suivi de 8 chiffres.",
       "invalidWilaya": "Choisissez une wilaya desservie dans la liste.",
       "invalidCommune": "Choisissez une commune de cette wilaya.",
       "missingAddress": "Indiquez l'adresse de livraison.",
@@ -270,10 +270,10 @@
       "invalidQuantity": "La quantité doit être un nombre entier compris entre 1 et 99.",
       "lineUnavailable": "{name} n'est plus disponible. Retirez cette ligne pour continuer.",
       "lineVariantUnavailable": "{name} n'est plus disponible dans cette taille.",
-      "lineStock": "{name} : il ne reste que {available, plural, =0 {aucune pièce} one {# pièce} other {# pièces}} en stock. Réduisez la quantité.",
+      "lineStock": "{name} : il ne reste que {available, plural, =0 {aucune pièce} one {# pièce} other {# pièces}} en stock. Réduisez la quantité.",
       "linePriceChanged": "Le prix de {name} a changé depuis que vous l'avez ajouté au panier. Vérifiez le nouveau montant avant de confirmer.",
-      "priceChanged": "Un prix a changé depuis que vous avez rempli votre panier. Le montant à jour est affiché ci-dessus : vérifiez-le avant de confirmer.",
-      "generic": "Nous n'avons pas pu enregistrer votre commande. Réessayez dans un instant ou appelez-nous : nous prenons aussi les commandes par téléphone."
+      "priceChanged": "Un prix a changé depuis que vous avez rempli votre panier. Le montant à jour est affiché ci-dessus : vérifiez-le avant de confirmer.",
+      "generic": "Nous n'avons pas pu enregistrer votre commande. Réessayez dans un instant ou appelez-nous : nous prenons aussi les commandes par téléphone."
     }
   },
   "order": {
@@ -293,11 +293,11 @@
     },
     "statusHelp": {
       "pending": "Nous vous appelons au numéro indiqué pour confirmer votre commande avant de la préparer.",
-      "confirmed": "Votre commande est confirmée par téléphone : nous la préparons.",
+      "confirmed": "Votre commande est confirmée par téléphone : nous la préparons.",
       "ready_for_pickup": "Votre commande vous attend en boutique, au 2e étage.",
-      "picked_up": "Vous avez retiré votre commande en boutique. Merci de votre visite !",
-      "shipped": "Votre commande est partie : le livreur vous appellera avant de passer.",
-      "delivered": "Votre commande vous a été livrée. Merci de votre confiance !",
+      "picked_up": "Vous avez retiré votre commande en boutique. Merci de votre visite !",
+      "shipped": "Votre commande est partie : le livreur vous appellera avant de passer.",
+      "delivered": "Votre commande vous a été livrée. Merci de votre confiance !",
       "cancelled": "Cette commande a été annulée. Appelez-nous s'il s'agit d'une erreur."
     }
   },
@@ -312,17 +312,17 @@
     "deliveryHeading": "Votre livraison",
     "deliveryAddressHeading": "Adresse de livraison",
     "itemsHeading": "Votre commande",
-    "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
+    "itemQuantity": "{count, plural, one {Quantité : # article} other {Quantité : # articles}}",
     "totalsHeading": "Montant à payer",
     "totals": {
       "subtotal": "Sous-total",
       "shipping": "Livraison",
-      "pickupFree": "Retrait en boutique — gratuit",
+      "pickupFree": "Retrait en boutique, gratuit",
       "total": "Total à payer"
     },
     "paymentNote": "Paiement en espèces à la réception ou en boutique. Aucun paiement en ligne.",
     "contactHeading": "Nous contacter",
-    "screenshotHint": "Gardez cette page ouverte ou faites-en une capture d'écran : tout ce dont vous avez besoin s'y trouve.",
+    "screenshotHint": "Gardez cette page ouverte ou faites-en une capture d'écran : tout ce dont vous avez besoin s'y trouve.",
     "lookupHint": "Vous pourrez la retrouver plus tard avec votre numéro de commande et votre numéro de téléphone.",
     "backToShop": "Continuer mes achats"
   },
@@ -341,7 +341,7 @@
     "throttled": "Trop de tentatives. Patientez une minute avant de réessayer, ou appelez la boutique.",
     "unavailable": "Nous n'arrivons pas à vérifier votre commande pour le moment. Réessayez dans un instant ou appelez la boutique.",
     "notFoundTitle": "Commande introuvable",
-    "privacyNote": "Nous n'affichons aucun détail sans ce numéro de téléphone : les numéros de commande se devinent trop facilement.",
+    "privacyNote": "Nous n'affichons aucun détail sans ce numéro de téléphone : les numéros de commande se devinent trop facilement.",
     "callShop": "Appelez-nous si vous ne retrouvez pas votre commande."
   },
   "boutique": {
@@ -355,13 +355,13 @@
     "directions": {
       "step1": "Entrez dans le centre commercial Mohammed Yamoul, à Bab Ezzouar.",
       "step2": "Montez au 2e étage par l'escalator ou l'ascenseur.",
-      "step3": "Suivez la galerie : notre vitrine porte le nom <brand>Boutique d'Élégance Hollandaise</brand>."
+      "step3": "Suivez la galerie : notre vitrine porte le nom <brand>Boutique d'Élégance Hollandaise</brand>."
     },
     "hoursHeading": "Horaires",
     "contactHeading": "Contact",
     "phoneNote": "Appelez-nous pour réserver une pièce ou vérifier une taille avant de passer.",
     "mapHeading": "Plan d'accès",
-    "mapNote": "Nous n'intégrons pas de carte interactive : aucune donnée de navigation n'est transmise à un service tiers.",
+    "mapNote": "Nous n'intégrons pas de carte interactive : aucune donnée de navigation n'est transmise à un service tiers.",
     "mapLink": "Ouvrir l'itinéraire dans votre application de cartes",
     "pickupHeading": "Retrait en boutique",
     "pickupNote": "Commandez en ligne et récupérez votre commande sur place, sans frais de livraison. Vous payez à la réception.",
@@ -377,7 +377,7 @@
   },
   "offline": {
     "title": "Vous êtes hors connexion",
-    "body": "La connexion internet est perdue. Pour pouvoir afficher cette page, le site ne conserve hors ligne que ses fichiers d'affichage : le logo, les styles, les scripts et cette page d'attente. Cette réserve hors ligne ne contient aucune commande, aucun nom de cliente, aucun numéro de téléphone et aucune adresse. Reconnectez-vous à internet, puis réessayez.",
+    "body": "La connexion internet est perdue. Pour pouvoir afficher cette page, le site ne conserve hors ligne que ses fichiers d'affichage : le logo, les styles, les scripts et cette page d'attente. Cette réserve hors ligne ne contient aucune commande, aucun nom de cliente, aucun numéro de téléphone et aucune adresse. Reconnectez-vous à internet, puis réessayez.",
     "retry": "Réessayer"
   },
   "footer": {
@@ -419,8 +419,8 @@
       "submit": "Se connecter",
       "submitting": "Connexion…",
       "error": "Identifiant ou mot de passe incorrect.",
-      "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
-      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
+      "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
+      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
     },
     "orders": {
       "title": "Commandes",
@@ -438,7 +438,7 @@
       "count": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
       "empty": {
         "title": "Aucune commande",
-        "description": "Aucune commande ne correspond à ce filtre. Choisissez « Toutes » pour voir toute la liste."
+        "description": "Aucune commande ne correspond à ce filtre. Choisissez « Toutes » pour voir toute la liste."
       },
       "card": {
         "number": "Commande {number}",
@@ -490,9 +490,9 @@
         "cancel": "Annuler"
       },
       "transition": {
-        "success": "Commande {number} : statut mis à jour.",
+        "success": "Commande {number} : statut mis à jour.",
         "failed": "Le statut n'a pas pu être modifié. Réessayez.",
-        "notAllowed": "Changement impossible : la commande est déjà « {status} ». Rechargez la page.",
+        "notAllowed": "Changement impossible : la commande est déjà « {status} ». Rechargez la page.",
         "expired": "Session expirée. Reconnectez-vous, puis réessayez.",
         "follow": "Voir la commande"
       }
@@ -515,10 +515,10 @@
     "stock": {
       "movedOut": "Stock retiré à la confirmation.",
       "movedBack": "Stock remis en rayon après l'annulation.",
-      "insufficient": "{name} : {available, plural, =0 {plus aucune pièce en stock} one {# seule pièce en stock} other {# pièces en stock seulement}}. Vérifiez le portant avant de confirmer.",
+      "insufficient": "{name} : {available, plural, =0 {plus aucune pièce en stock} one {# seule pièce en stock} other {# pièces en stock seulement}}. Vérifiez le portant avant de confirmer.",
       "conflictHeading": "Aussi demandé ailleurs",
-      "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
-      "noStockTracking": "Lot au kilo : pas de suivi de stock."
+      "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
+      "noStockTracking": "Lot au kilo : pas de suivi de stock."
     },
     "leads": {
       "title": "Clientes",
@@ -526,7 +526,7 @@
       "search": {
         "label": "Rechercher une cliente",
         "placeholder": "Nom ou numéro de téléphone",
-        "hint": "Cherchez par nom ou par numéro, dans n'importe quel format : 05 51 23 45 67, +213551234567 ou 0551234567.",
+        "hint": "Cherchez par nom ou par numéro, dans n'importe quel format : 05 51 23 45 67, +213551234567 ou 0551234567.",
         "clear": "Effacer la recherche"
       },
       "filter": {
@@ -539,8 +539,8 @@
       "truncated": "{count, plural, one {Seule la première cliente est affichée.} other {Seules les # premières clientes sont affichées.}} L’export CSV contient toute la liste.",
       "empty": {
         "title": "Aucune cliente",
-        "description": "Aucune cliente ne correspond à cette recherche. Effacez la recherche ou choisissez « Toutes ».",
-        "noneForFilter": "Aucune cliente dans ce filtre. Choisissez « Toutes » pour voir toute la liste.",
+        "description": "Aucune cliente ne correspond à cette recherche. Effacez la recherche ou choisissez « Toutes ».",
+        "noneForFilter": "Aucune cliente dans ce filtre. Choisissez « Toutes » pour voir toute la liste.",
         "noneYetTitle": "Pas encore de cliente",
         "noneYet": "Vos clientes apparaîtront ici dès la première commande."
       },
@@ -552,26 +552,26 @@
         "consent": "Consentement"
       },
       "ordersCount": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
-      "spentCaption": "Total dépensé : commandes hors « en attente » et hors annulées, exactement la même base que le chiffre d'affaires de la page Chiffres.",
+      "spentCaption": "Total dépensé : commandes hors « en attente » et hors annulées, exactement la même base que le chiffre d'affaires de la page Chiffres.",
       "consent": {
         "yes": "Oui",
         "no": "Non",
         "since": "Donné le {date}",
         "revoke": "Retirer le consentement",
         "grant": "Noter son consentement",
-        "revokeHint": "Dès qu'une cliente demande à ne plus recevoir de messages : la loi 18-07 lui donne ce droit, et elle sort aussitôt du fichier d'export.",
+        "revokeHint": "Dès qu'une cliente demande à ne plus recevoir de messages : la loi 18-07 lui donne ce droit, et elle sort aussitôt du fichier d'export.",
         "grantHint": "Uniquement si elle vous a donné son accord explicite. La date du jour est enregistrée avec.",
         "saving": "Enregistrement…",
         "failed": "Le consentement n'a pas été modifié. Réessayez."
       },
       "noProspection": "Pas de messages commerciaux",
-      "noProspectionHelp": "La loi 18-05 impose un consentement préalable et exprès avant tout message commercial : sans ce consentement, cette cliente ne doit recevoir aucune prospection. C'est une limite légale, pas un réglage technique.",
+      "noProspectionHelp": "La loi 18-05 impose un consentement préalable et exprès avant tout message commercial : sans ce consentement, cette cliente ne doit recevoir aucune prospection. C'est une limite légale, pas un réglage technique.",
       "export": {
         "button": "Exporter en CSV",
         "hint": "Le fichier reprend exactement le filtre actif.",
-        "filtered": "Filtre « Consentement donné » : ce fichier est celui que vous pouvez utiliser pour vos messages commerciaux.",
-        "all": "Filtre « Toutes » : ce fichier sert à votre suivi interne, pas à la prospection.",
-        "noConsent": "Filtre « Sans consentement » : ce fichier ne doit jamais servir à de la prospection."
+        "filtered": "Filtre « Consentement donné » : ce fichier est celui que vous pouvez utiliser pour vos messages commerciaux.",
+        "all": "Filtre « Toutes » : ce fichier sert à votre suivi interne, pas à la prospection.",
+        "noConsent": "Filtre « Sans consentement » : ce fichier ne doit jamais servir à de la prospection."
       }
     },
     "products": {
@@ -611,7 +611,7 @@
         "activated": "Produit mis en vente.",
         "deactivated": "Produit retiré de la vente."
       },
-      "deleteNotice": "Un produit ne se supprime pas : retirez-le de la vente. Il disparaît de la boutique et garde tout son historique de commandes.",
+      "deleteNotice": "Un produit ne se supprime pas : retirez-le de la vente. Il disparaît de la boutique et garde tout son historique de commandes.",
       "form": {
         "nameFr": "Nom en français",
         "nameAr": "Nom en arabe",
@@ -626,18 +626,18 @@
         "saved": "Produit enregistré.",
         "cancel": "Annuler",
         "required": "Champ obligatoire",
-        "slugNotice": "L'adresse du produit est créée à partir du nom en français, puis reste fixe : les liens déjà partagés continuent de fonctionner."
+        "slugNotice": "L'adresse du produit est créée à partir du nom en français, puis reste fixe : les liens déjà partagés continuent de fonctionner."
       },
       "lot": {
         "heading": "Lot au kilo",
         "weight": "Poids du lot",
-        "weightHint": "En kilos : 3, 5, 10, ou une autre valeur entière.",
+        "weightHint": "En kilos : 3, 5, 10, ou une autre valeur entière.",
         "audience": "Pour qui",
         "audienceFemme": "Femme",
         "audienceHomme": "Homme",
         "audienceMixte": "Mixte",
         "audienceEnfant": "Enfant",
-        "noSizes": "Un lot se vend au poids : ni taille, ni couleur, ni stock."
+        "noSizes": "Un lot se vend au poids : ni taille, ni couleur, ni stock."
       },
       "piece": {
         "heading": "Pièce à l'unité",
@@ -650,7 +650,7 @@
         "addVariant": "Ajouter une ligne",
         "removeVariant": "Retirer la ligne",
         "duplicateVariant": "Cette taille et cette couleur figurent déjà dans la liste.",
-        "noVariants": "Ajoutez au moins une ligne : une taille, une couleur et son stock.",
+        "noVariants": "Ajoutez au moins une ligne : une taille, une couleur et son stock.",
         "stockChanged": "Le stock de cette taille/couleur a changé depuis l'ouverture de la page (une commande a été confirmée ou annulée). Rechargez la page et saisissez à nouveau le stock."
       },
       "upload": {
@@ -681,7 +681,7 @@
     },
     "sync": {
       "title": "Wilayas et communes",
-      "missingCredentials": "YALIDINE_API_ID et YALIDINE_API_TOKEN sont absents. Ajoutez ces deux variables dans .env.local, puis relancez « npm run sync:dz ». Le script lit uniquement la géographie du transporteur : wilayas et communes.",
+      "missingCredentials": "YALIDINE_API_ID et YALIDINE_API_TOKEN sont absents. Ajoutez ces deux variables dans .env.local, puis relancez « npm run sync:dz ». Le script lit uniquement la géographie du transporteur : wilayas et communes.",
       "notRun": "Jamais lancée.",
       "description": "Met à jour les wilayas et les communes depuis le transporteur. Ne crée aucun colis et n'envoie aucune donnée de cliente."
     },
@@ -699,38 +699,38 @@
         "revenueWeek": "Commandes de la semaine, hors commandes en attente et annulées.",
         "averageBasket": "Chiffre d'affaires de la semaine divisé par le nombre de ces mêmes commandes.",
         "pickupDeliveryRatio": "Commandes de la semaine, hors annulées.",
-        "cancellationRate": "Part des commandes annulées parmi toutes celles déjà passées par « expédiée », depuis l'ouverture."
+        "cancellationRate": "Part des commandes annulées parmi toutes celles déjà passées par « expédiée », depuis l'ouverture."
       },
       "ratioValue": "{pickup} retrait / {delivery} livraison",
-      "noData": "—",
+      "noData": "Aucune donnée",
       "noDataHint": "Pas encore de donnée sur cette période.",
       "noShippedHint": "Aucune commande n'a encore été expédiée."
     },
     "pwa": {
       "install": {
         "title": "Installer la boutique sur votre téléphone",
-        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur — et les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
+        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur. Les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
         "button": "Installer l'application",
         "dismiss": "Plus tard",
         "installed": "L'application est déjà installée sur cet appareil."
       },
       "ios": {
         "title": "Sur iPhone et iPad",
-        "body": "Touchez le bouton Partager, en bas de l'écran dans Safari, faites défiler la liste, puis choisissez « Sur l'écran d'accueil » et confirmez avec Ajouter.",
-        "note": "Important : sur iPhone et iPad, l'application et les notifications de nouvelle commande ne fonctionnent qu'une fois la boutique ajoutée à l'écran d'accueil. Tant que vous restez dans Safari, aucune notification ne vous parviendra."
+        "body": "Touchez le bouton Partager, en bas de l'écran dans Safari, faites défiler la liste, puis choisissez « Sur l'écran d'accueil » et confirmez avec Ajouter.",
+        "note": "Important : sur iPhone et iPad, l'application et les notifications de nouvelle commande ne fonctionnent qu'une fois la boutique ajoutée à l'écran d'accueil. Tant que vous restez dans Safari, aucune notification ne vous parviendra."
       }
     },
     "push": {
       "title": "Notifications de nouvelle commande",
-      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
+      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
       "enable": "Activer les notifications",
       "enabling": "Activation…",
       "enabled": "Notifications activées sur cet appareil.",
       "disable": "Désactiver les notifications",
       "disabled": "Notifications désactivées sur cet appareil.",
-      "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site — le cadenas ou les trois points à côté de l'adresse —, remettez les notifications sur « Autoriser », puis rechargez cette page.",
-      "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
-      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
+      "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site (le cadenas ou les trois points à côté de l'adresse), remettez les notifications sur « Autoriser », puis rechargez cette page.",
+      "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
+      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
       "error": "Les notifications n'ont pas pu être modifiées sur cet appareil. Réessayez.",
       "testSend": "Envoyer une notification de test",
       "testSending": "Envoi…",
@@ -738,12 +738,12 @@
       "testFailed": "La notification de test n'est pas partie. Réessayez.",
       "newOrder": {
         "title": "Nouvelle commande {number}",
-        "body": "{total} · {fulfillment, select, pickup {Retrait en boutique} delivery {Livraison à domicile} other {Retrait en boutique}}"
+        "body": "{total}, {fulfillment, select, pickup {retrait en boutique} delivery {livraison à domicile} other {retrait en boutique}}"
       }
     },
     "error": {
       "title": "Un problème est survenu",
-      "description": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, reconnectez-vous.",
+      "description": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, reconnectez-vous.",
       "signIn": "Se reconnecter"
     },
     "common": {
@@ -751,7 +751,6 @@
       "cancel": "Annuler",
       "close": "Fermer",
       "loading": "Chargement…",
-      "error": "Une erreur est survenue.",
       "retry": "Réessayer",
       "required": "Champ obligatoire",
       "yes": "Oui",
@@ -765,13 +764,13 @@
     "seller": {
       "heading": "Qui vend",
       "p1": "Le vendeur est la Boutique d'Élégance Hollandaise, magasin de vêtements situé au 2e étage du Centre commercial Mohammed Yamoul, à Bab Ezzouar, wilaya d'Alger, Algérie.",
-      "p2": "Numéro du registre du commerce : {register}.",
-      "p3": "Vous pouvez nous joindre par téléphone ou passer directement en boutique : l'adresse complète et les horaires figurent sur la page « La boutique »."
+      "p2": "Numéro du registre du commerce : {register}.",
+      "p3": "Vous pouvez nous joindre par téléphone ou passer directement en boutique : l'adresse complète et les horaires figurent sur la page « La boutique »."
     },
     "products": {
       "heading": "Ce que nous vendons",
-      "p1": "Deux gammes cohabitent sur ce site. La friperie est de la seconde main vendue au poids, en lots de 3, 5 ou 10 kilos : un lot se prend tel quel, il n'y a ni choix de taille ni sélection pièce par pièce à l'intérieur du lot. Le prêt-à-porter est vendu à l'unité, avec une taille et une couleur que vous choisissez.",
-      "p2": "Les photos et les descriptions donnent une idée fidèle des articles, sans engagement sur une nuance exacte : la seconde main est par nature composée de pièces uniques."
+      "p1": "Deux gammes cohabitent sur ce site. La friperie est de la seconde main vendue au poids, en lots de 3, 5 ou 10 kilos : un lot se prend tel quel, il n'y a ni choix de taille ni sélection pièce par pièce à l'intérieur du lot. Le prêt-à-porter est vendu à l'unité, avec une taille et une couleur que vous choisissez.",
+      "p2": "Les photos et les descriptions donnent une idée fidèle des articles, sans engagement sur une nuance exacte : la seconde main est par nature composée de pièces uniques."
     },
     "prices": {
       "heading": "Les prix",
@@ -782,31 +781,31 @@
     "order": {
       "heading": "Comment une commande se passe",
       "p1": "Vous composez votre panier, vous choisissez le retrait en boutique ou la livraison, puis vous laissez votre nom et votre numéro de téléphone. Aucun compte n'est nécessaire et aucune adresse e-mail ne vous est demandée.",
-      "p2": "Nous vous appelons ensuite au numéro que vous avez laissé pour confirmer la commande. C'est cet appel qui la valide : rien n'est préparé ni expédié avant. Tant que nous ne vous avons pas eue au téléphone, la commande reste en attente.",
+      "p2": "Nous vous appelons ensuite au numéro que vous avez laissé pour confirmer la commande. C'est cet appel qui la valide : rien n'est préparé ni expédié avant. Tant que nous ne vous avons pas eue au téléphone, la commande reste en attente.",
       "p3": "Si nous ne parvenons pas à vous joindre après plusieurs tentatives, la commande est annulée et les articles retournent à la vente. Vous pouvez bien sûr en passer une nouvelle."
     },
     "payment": {
       "heading": "Le paiement",
-      "p1": "Le paiement se fait en espèces : à la réception du colis pour une livraison, ou au comptoir lorsque vous venez retirer votre commande.",
+      "p1": "Le paiement se fait en espèces : à la réception du colis pour une livraison, ou au comptoir lorsque vous venez retirer votre commande.",
       "p2": "Il n'y a aucun paiement en ligne sur ce site. Nous ne demandons jamais de numéro de carte, ni sur le site, ni par téléphone, ni par message."
     },
     "delivery": {
       "heading": "Retrait et livraison",
-      "p1": "Le retrait en boutique est gratuit. Nous gardons votre commande de côté pendant 48 heures après notre appel de confirmation ; passé ce délai, les articles repartent à la vente.",
-      "p2": "La livraison est assurée dans les wilayas ouvertes à la livraison sur ce site, au tarif affiché au moment de la commande. Les délais annoncés sont des estimations qui dépendent du transporteur : ils ne constituent pas un engagement ferme de notre part.",
+      "p1": "Le retrait en boutique est gratuit. Nous gardons votre commande de côté pendant 48 heures après notre appel de confirmation ; passé ce délai, les articles repartent à la vente.",
+      "p2": "La livraison est assurée dans les wilayas ouvertes à la livraison sur ce site, au tarif affiché au moment de la commande. Les délais annoncés sont des estimations qui dépendent du transporteur : ils ne constituent pas un engagement ferme de notre part.",
       "p3": "L'adresse que vous nous donnez engage la livraison. Une adresse incomplète ou un numéro injoignable peuvent retarder le colis ou le faire revenir."
     },
     "availability": {
       "heading": "La disponibilité",
-      "p1": "Le stock du site est le même que celui du magasin. Un article peut donc être vendu en boutique entre le moment où vous commandez et notre appel de confirmation. Si cela arrive, nous vous le disons au téléphone et vous choisissez : remplacer l'article, attendre, ou annuler sans frais."
+      "p1": "Le stock du site est le même que celui du magasin. Un article peut donc être vendu en boutique entre le moment où vous commandez et notre appel de confirmation. Si cela arrive, nous vous le disons au téléphone et vous choisissez : remplacer l'article, attendre, ou annuler sans frais."
     },
     "withdrawal": {
       "heading": "Rétractation, retours et échanges",
-      "p1": "Vous disposez d'un droit de rétractation de 7 jours ouvrables. Les modalités, ainsi que notre politique d'échange en boutique, qui est distincte, sont détaillées sur la page « Retours et échanges »."
+      "p1": "Vous disposez d'un droit de rétractation de 7 jours ouvrables. Les modalités, ainsi que notre politique d'échange en boutique, qui est distincte, sont détaillées sur la page « Retours et échanges »."
     },
     "data": {
       "heading": "Vos données personnelles",
-      "p1": "Nous ne collectons que ce qu'il faut pour préparer, confirmer et livrer votre commande. Le détail figure sur la page « Confidentialité »."
+      "p1": "Nous ne collectons que ce qu'il faut pour préparer, confirmer et livrer votre commande. Le détail figure sur la page « Confidentialité »."
     },
     "contact": {
       "heading": "Nous contacter",
@@ -815,29 +814,29 @@
   },
   "retours": {
     "title": "Retours et échanges",
-    "intro": "Deux choses différentes coexistent sur cette page : un droit que la loi vous donne, et un geste commercial que nous proposons en plus. Elles ne fonctionnent pas de la même manière, et surtout elles ne vous remboursent pas de la même façon.",
+    "intro": "Deux choses différentes coexistent sur cette page : un droit que la loi vous donne, et un geste commercial que nous proposons en plus. Elles ne fonctionnent pas de la même manière, et surtout elles ne vous remboursent pas de la même façon.",
     "lastUpdatedLabel": "Dernière mise à jour",
     "legal": {
-      "heading": "Votre droit de rétractation : 7 jours ouvrables",
+      "heading": "Votre droit de rétractation : 7 jours ouvrables",
       "p1": "La loi n° 18-05 du 10 mai 2018 vous accorde un délai de rétractation de 7 jours ouvrables. Vous n'avez pas à vous justifier.",
-      "p2": "Le délai commence à la réception de votre commande : le jour où vous la retirez au comptoir si vous avez choisi le retrait, ou le jour où le colis vous est remis si vous avez choisi la livraison.",
+      "p2": "Le délai commence à la réception de votre commande : le jour où vous la retirez au comptoir si vous avez choisi le retrait, ou le jour où le colis vous est remis si vous avez choisi la livraison.",
       "p3": "Pour l'exercer, appelez-nous ou passez à la boutique avec votre numéro de commande, dans le délai. Les articles doivent nous revenir complets et dans l'état où vous les avez reçus.",
       "p4": "Le remboursement se fait en argent, du montant que vous avez payé pour les articles rendus. Comme vous avez payé en espèces, il vous est rendu en espèces à la boutique. Nous procédons dès que les articles sont de retour et vérifiés."
     },
     "exchange": {
-      "heading": "L'échange en boutique : un geste commercial, pas un droit",
+      "heading": "L'échange en boutique : un geste commercial, pas un droit",
       "p1": "En dehors du délai légal, ou lorsque vous préférez simplement changer d'article, nous acceptons souvent un échange. C'est un service que nous offrons, pas une obligation légale, et ses conditions sont les nôtres.",
-      "p2": "Dans ce cadre, nous pouvons vous proposer un avoir à dépenser en boutique plutôt qu'un remboursement en argent. C'est la différence essentielle avec la rétractation : la rétractation vous rend votre argent, l'échange commercial peut vous donner un avoir.",
+      "p2": "Dans ce cadre, nous pouvons vous proposer un avoir à dépenser en boutique plutôt qu'un remboursement en argent. C'est la différence essentielle avec la rétractation : la rétractation vous rend votre argent, l'échange commercial peut vous donner un avoir.",
       "p3": "Un échange se fait en boutique, avec le ticket ou le numéro de commande, sur des articles non portés et dans leur état d'origine."
     },
     "limits": {
       "heading": "Ce que nous ne pouvons pas reprendre en échange",
       "p1": "Pour des raisons d'hygiène, les sous-vêtements et les bijoux d'oreilles ne sont pas repris dans le cadre d'un échange commercial.",
-      "p2": "Un lot de friperie s'échange entier : comme il est vendu au poids et non pièce par pièce, nous ne pouvons pas en reprendre une partie."
+      "p2": "Un lot de friperie s'échange entier : comme il est vendu au poids et non pièce par pièce, nous ne pouvons pas en reprendre une partie."
     },
     "how": {
       "heading": "En pratique",
-      "p1": "Appelez-nous d'abord : nous vérifions ensemble ce qui s'applique à votre situation et nous vous évitons un déplacement inutile.",
+      "p1": "Appelez-nous d'abord : nous vérifions ensemble ce qui s'applique à votre situation et nous vous évitons un déplacement inutile.",
       "p2": "Venez ensuite au 2e étage du Centre commercial Mohammed Yamoul, avec les articles et votre numéro de commande. Il commence par BEH et figure en haut de votre confirmation."
     }
   },
@@ -849,7 +848,7 @@
       "heading": "Ce que nous recueillons",
       "p1": "Pour une commande, nous enregistrons votre prénom, votre nom et votre numéro de téléphone. Si vous choisissez la livraison, nous enregistrons également votre wilaya, votre commune et votre adresse.",
       "p2": "C'est tout. Nous ne demandons pas d'adresse e-mail, nous ne créons pas de compte, et nous ne recueillons aucune donnée bancaire puisque le paiement se fait en espèces.",
-      "p3": "Votre panier reste dans votre navigateur tant que vous n'avez pas commandé : il n'est envoyé nulle part avant que vous ne validiez la commande."
+      "p3": "Votre panier reste dans votre navigateur tant que vous n'avez pas commandé : il n'est envoyé nulle part avant que vous ne validiez la commande."
     },
     "why": {
       "heading": "Pourquoi nous en avons besoin",
@@ -860,20 +859,20 @@
       "heading": "Où vos données restent",
       "p1": "Vos données sont enregistrées sur les serveurs de la boutique, en Algérie. Elles ne sont pas transférées à l'étranger.",
       "p2": "Ce site n'utilise aucun service étranger de mesure d'audience, de publicité ou de pistage. Aucune régie, aucun réseau social et aucun outil d'analyse ne reçoit quoi que ce soit vous concernant lorsque vous naviguez ici.",
-      "p3": "Les seuls cookies déposés sont ceux qui font fonctionner le site : celui qui vous permet de retrouver votre commande après l'avoir passée, et celui de la session d'administration de la boutique. Aucun cookie publicitaire."
+      "p3": "Les seuls cookies déposés sont ceux qui font fonctionner le site : celui qui vous permet de retrouver votre commande après l'avoir passée, et celui de la session d'administration de la boutique. Aucun cookie publicitaire."
     },
     "consent": {
-      "heading": "Messages commerciaux : seulement si vous les acceptez",
-      "p1": "Nous ne vous envoyons de message commercial — par téléphone ou par WhatsApp, les seuls canaux que nous utilisons — que si vous nous en avez donné l'autorisation au préalable, en cochant la case prévue à cet effet au moment de la commande. Cette case n'est jamais cochée d'avance, et votre commande passe exactement de la même façon si vous la laissez vide.",
+      "heading": "Messages commerciaux : seulement si vous les acceptez",
+      "p1": "Nous ne vous envoyons de message commercial que si vous nous en avez donné l'autorisation au préalable, en cochant la case prévue à cet effet au moment de la commande. Ces messages passent par téléphone ou par WhatsApp, les seuls canaux que nous utilisons. Cette case n'est jamais cochée d'avance, et votre commande passe exactement de la même façon si vous la laissez vide.",
       "p2": "Cette exigence de consentement préalable est posée par l'article 20 de la loi n° 18-05 du 10 mai 2018.",
       "p3": "Vous pouvez retirer votre accord à tout moment, en nous appelant ou en passant à la boutique. Nous cessons alors de vous envoyer ce type de message."
     },
     "rights": {
       "heading": "Vos droits",
       "p1": "La loi n° 18-07 du 10 juin 2018 relative à la protection des personnes physiques dans le traitement des données à caractère personnel vous donne le droit d'être informée, d'accéder à vos données, de les faire corriger, de les faire effacer et de vous opposer à leur traitement.",
-      "p2": "Pour exercer l'un de ces droits, appelez-nous ou passez à la boutique avec votre numéro de commande : c'est ce qui nous permet de retrouver votre dossier sans vous demander d'autres informations.",
+      "p2": "Pour exercer l'un de ces droits, appelez-nous ou passez à la boutique avec votre numéro de commande : c'est ce qui nous permet de retrouver votre dossier sans vous demander d'autres informations.",
       "p3": "L'autorité nationale compétente en la matière est l'Autorité nationale de protection des données à caractère personnel (ANPDP).",
-      "p4": "La loi n° 25-11 vient renforcer ces mêmes principes, notamment en matière de localisation des données ; nous appliquons la règle la plus protectrice pour vous."
+      "p4": "La loi n° 25-11 vient renforcer ces mêmes principes, notamment en matière de localisation des données ; nous appliquons la règle la plus protectrice pour vous."
     },
     "retention": {
       "heading": "Combien de temps",

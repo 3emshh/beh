@@ -20,7 +20,7 @@
  * the counter. The payload therefore carries three things only:
  *
  *     "Nouvelle commande BEH-2026-0008"
- *     "4 500 DA · Retrait en boutique"
+ *     "4 500 DA, retrait en boutique"
  *
  * the order number, the total, and pickup-or-delivery. NO name, NO telephone
  * number, NO address — those live one tap away, behind the admin session, on

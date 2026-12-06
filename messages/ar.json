@@ -7,7 +7,7 @@
   "common": {
     "brand": "Boutique d'Élégance Hollandaise",
     "brandShort": "BEH",
-    "brandSubtitle": "ملابس بالكيلو وملابس جاهزة · باب الزوار",
+    "brandSubtitle": "ملابس بالكيلو وملابس جاهزة في باب الزوار",
     "tagline": "خزانة ملابس الجزائر، بالكيلو أو بالقطعة",
     "nav": {
       "home": "الرئيسية",
@@ -26,7 +26,7 @@
     "pending": "قيد التأكيد"
   },
   "home": {
-    "eyebrow": "باب الزوار · الجزائر العاصمة",
+    "eyebrow": "باب الزوار، الجزائر العاصمة",
     "heading": "Boutique d'Élégance Hollandaise",
     "headingSubtitle": "خزانة ملابس الجزائر، بالكيلو أو بالقطعة",
     "pitch": "ملابس مستعملة تُباع بالكيلو وملابس جاهزة جديدة، تستلمونها من المحل أو تصلكم إلى البيت.",
@@ -35,7 +35,7 @@
       "friperie": {
         "title": "فريبري",
         "subtitle": "ملابس مستعملة بالكيلو",
-        "description": "دفعات من 3 أو 5 أو 10 كيلوغرامات مختارة بعناية. بدون مقاسات وبدون فرز: دفعة واحدة بسعر واحد.",
+        "description": "دفعات من 3 أو 5 أو 10 كيلوغرامات. بدون مقاسات وبدون فرز: دفعة واحدة بسعر واحد.",
         "cta": "عرض الدفعات"
       },
       "pretAPorter": {
@@ -180,7 +180,7 @@
     "removeItem": "إزالة {name} من السلة",
     "increase": "زيادة كمية {name}",
     "decrease": "إنقاص كمية {name}",
-    "quantity": "الكمية — {name}",
+    "quantity": "الكمية: {name}",
     "stockLimit": "{count, plural, zero {لم تعد هذه القطعة متوفرة} one {لم تبق سوى قطعة واحدة في المخزون} two {لم تبق سوى قطعتين في المخزون} few {لم تبق سوى # قطع في المخزون} many {لم تبق سوى # قطعة في المخزون} other {لم تبق سوى # قطعة في المخزون}}",
     "subtotal": "المجموع الفرعي",
     "shippingNote": "الاستلام من المحل مجاني. تُحتسب مصاريف التوصيل عند إتمام الطلب.",
@@ -317,7 +317,7 @@
     "totals": {
       "subtotal": "المجموع الفرعي",
       "shipping": "التوصيل",
-      "pickupFree": "الاستلام من المحل — مجانًا",
+      "pickupFree": "الاستلام من المحل، مجانًا",
       "total": "المبلغ الإجمالي"
     },
     "paymentNote": "الدفع نقدًا عند الاستلام أو في المحل. لا يوجد دفع عبر الإنترنت.",
@@ -419,8 +419,8 @@
       "submit": "Se connecter",
       "submitting": "Connexion…",
       "error": "Identifiant ou mot de passe incorrect.",
-      "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
-      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
+      "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
+      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
     },
     "orders": {
       "title": "Commandes",
@@ -438,7 +438,7 @@
       "count": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
       "empty": {
         "title": "Aucune commande",
-        "description": "Aucune commande ne correspond à ce filtre. Choisissez « Toutes » pour voir toute la liste."
+        "description": "Aucune commande ne correspond à ce filtre. Choisissez « Toutes » pour voir toute la liste."
       },
       "card": {
         "number": "Commande {number}",
@@ -490,9 +490,9 @@
         "cancel": "Annuler"
       },
       "transition": {
-        "success": "Commande {number} : statut mis à jour.",
+        "success": "Commande {number} : statut mis à jour.",
         "failed": "Le statut n'a pas pu être modifié. Réessayez.",
-        "notAllowed": "Changement impossible : la commande est déjà « {status} ». Rechargez la page.",
+        "notAllowed": "Changement impossible : la commande est déjà « {status} ». Rechargez la page.",
         "expired": "Session expirée. Reconnectez-vous, puis réessayez.",
         "follow": "Voir la commande"
       }
@@ -515,10 +515,10 @@
     "stock": {
       "movedOut": "Stock retiré à la confirmation.",
       "movedBack": "Stock remis en rayon après l'annulation.",
-      "insufficient": "{name} : {available, plural, =0 {plus aucune pièce en stock} one {# seule pièce en stock} other {# pièces en stock seulement}}. Vérifiez le portant avant de confirmer.",
+      "insufficient": "{name} : {available, plural, =0 {plus aucune pièce en stock} one {# seule pièce en stock} other {# pièces en stock seulement}}. Vérifiez le portant avant de confirmer.",
       "conflictHeading": "Aussi demandé ailleurs",
-      "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
-      "noStockTracking": "Lot au kilo : pas de suivi de stock."
+      "conflict": "{orders, plural, one {Une autre commande en attente réclame} other {# autres commandes en attente réclament}} {units, plural, one {# pièce} other {# pièces}} de cette taille. Information seulement : rien n'est réservé.",
+      "noStockTracking": "Lot au kilo : pas de suivi de stock."
     },
     "leads": {
       "title": "Clientes",
@@ -526,7 +526,7 @@
       "search": {
         "label": "Rechercher une cliente",
         "placeholder": "Nom ou numéro de téléphone",
-        "hint": "Cherchez par nom ou par numéro, dans n'importe quel format : 05 51 23 45 67, +213551234567 ou 0551234567.",
+        "hint": "Cherchez par nom ou par numéro, dans n'importe quel format : 05 51 23 45 67, +213551234567 ou 0551234567.",
         "clear": "Effacer la recherche"
       },
       "filter": {
@@ -539,8 +539,8 @@
       "truncated": "{count, plural, one {Seule la première cliente est affichée.} other {Seules les # premières clientes sont affichées.}} L’export CSV contient toute la liste.",
       "empty": {
         "title": "Aucune cliente",
-        "description": "Aucune cliente ne correspond à cette recherche. Effacez la recherche ou choisissez « Toutes ».",
-        "noneForFilter": "Aucune cliente dans ce filtre. Choisissez « Toutes » pour voir toute la liste.",
+        "description": "Aucune cliente ne correspond à cette recherche. Effacez la recherche ou choisissez « Toutes ».",
+        "noneForFilter": "Aucune cliente dans ce filtre. Choisissez « Toutes » pour voir toute la liste.",
         "noneYetTitle": "Pas encore de cliente",
         "noneYet": "Vos clientes apparaîtront ici dès la première commande."
       },
@@ -552,26 +552,26 @@
         "consent": "Consentement"
       },
       "ordersCount": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
-      "spentCaption": "Total dépensé : commandes hors « en attente » et hors annulées, exactement la même base que le chiffre d'affaires de la page Chiffres.",
+      "spentCaption": "Total dépensé : commandes hors « en attente » et hors annulées, exactement la même base que le chiffre d'affaires de la page Chiffres.",
       "consent": {
         "yes": "Oui",
         "no": "Non",
         "since": "Donné le {date}",
         "revoke": "Retirer le consentement",
         "grant": "Noter son consentement",
-        "revokeHint": "Dès qu'une cliente demande à ne plus recevoir de messages : la loi 18-07 lui donne ce droit, et elle sort aussitôt du fichier d'export.",
+        "revokeHint": "Dès qu'une cliente demande à ne plus recevoir de messages : la loi 18-07 lui donne ce droit, et elle sort aussitôt du fichier d'export.",
         "grantHint": "Uniquement si elle vous a donné son accord explicite. La date du jour est enregistrée avec.",
         "saving": "Enregistrement…",
         "failed": "Le consentement n'a pas été modifié. Réessayez."
       },
       "noProspection": "Pas de messages commerciaux",
-      "noProspectionHelp": "La loi 18-05 impose un consentement préalable et exprès avant tout message commercial : sans ce consentement, cette cliente ne doit recevoir aucune prospection. C'est une limite légale, pas un réglage technique.",
+      "noProspectionHelp": "La loi 18-05 impose un consentement préalable et exprès avant tout message commercial : sans ce consentement, cette cliente ne doit recevoir aucune prospection. C'est une limite légale, pas un réglage technique.",
       "export": {
         "button": "Exporter en CSV",
         "hint": "Le fichier reprend exactement le filtre actif.",
-        "filtered": "Filtre « Consentement donné » : ce fichier est celui que vous pouvez utiliser pour vos messages commerciaux.",
-        "all": "Filtre « Toutes » : ce fichier sert à votre suivi interne, pas à la prospection.",
-        "noConsent": "Filtre « Sans consentement » : ce fichier ne doit jamais servir à de la prospection."
+        "filtered": "Filtre « Consentement donné » : ce fichier est celui que vous pouvez utiliser pour vos messages commerciaux.",
+        "all": "Filtre « Toutes » : ce fichier sert à votre suivi interne, pas à la prospection.",
+        "noConsent": "Filtre « Sans consentement » : ce fichier ne doit jamais servir à de la prospection."
       }
     },
     "products": {
@@ -611,7 +611,7 @@
         "activated": "Produit mis en vente.",
         "deactivated": "Produit retiré de la vente."
       },
-      "deleteNotice": "Un produit ne se supprime pas : retirez-le de la vente. Il disparaît de la boutique et garde tout son historique de commandes.",
+      "deleteNotice": "Un produit ne se supprime pas : retirez-le de la vente. Il disparaît de la boutique et garde tout son historique de commandes.",
       "form": {
         "nameFr": "Nom en français",
         "nameAr": "Nom en arabe",
@@ -626,18 +626,18 @@
         "saved": "Produit enregistré.",
         "cancel": "Annuler",
         "required": "Champ obligatoire",
-        "slugNotice": "L'adresse du produit est créée à partir du nom en français, puis reste fixe : les liens déjà partagés continuent de fonctionner."
+        "slugNotice": "L'adresse du produit est créée à partir du nom en français, puis reste fixe : les liens déjà partagés continuent de fonctionner."
       },
       "lot": {
         "heading": "Lot au kilo",
         "weight": "Poids du lot",
-        "weightHint": "En kilos : 3, 5, 10, ou une autre valeur entière.",
+        "weightHint": "En kilos : 3, 5, 10, ou une autre valeur entière.",
         "audience": "Pour qui",
         "audienceFemme": "Femme",
         "audienceHomme": "Homme",
         "audienceMixte": "Mixte",
         "audienceEnfant": "Enfant",
-        "noSizes": "Un lot se vend au poids : ni taille, ni couleur, ni stock."
+        "noSizes": "Un lot se vend au poids : ni taille, ni couleur, ni stock."
       },
       "piece": {
         "heading": "Pièce à l'unité",
@@ -650,7 +650,7 @@
         "addVariant": "Ajouter une ligne",
         "removeVariant": "Retirer la ligne",
         "duplicateVariant": "Cette taille et cette couleur figurent déjà dans la liste.",
-        "noVariants": "Ajoutez au moins une ligne : une taille, une couleur et son stock.",
+        "noVariants": "Ajoutez au moins une ligne : une taille, une couleur et son stock.",
         "stockChanged": "Le stock de cette taille/couleur a changé depuis l'ouverture de la page (une commande a été confirmée ou annulée). Rechargez la page et saisissez à nouveau le stock."
       },
       "upload": {
@@ -681,7 +681,7 @@
     },
     "sync": {
       "title": "Wilayas et communes",
-      "missingCredentials": "YALIDINE_API_ID et YALIDINE_API_TOKEN sont absents. Ajoutez ces deux variables dans .env.local, puis relancez « npm run sync:dz ». Le script lit uniquement la géographie du transporteur : wilayas et communes.",
+      "missingCredentials": "YALIDINE_API_ID et YALIDINE_API_TOKEN sont absents. Ajoutez ces deux variables dans .env.local, puis relancez « npm run sync:dz ». Le script lit uniquement la géographie du transporteur : wilayas et communes.",
       "notRun": "Jamais lancée.",
       "description": "Met à jour les wilayas et les communes depuis le transporteur. Ne crée aucun colis et n'envoie aucune donnée de cliente."
     },
@@ -699,38 +699,38 @@
         "revenueWeek": "Commandes de la semaine, hors commandes en attente et annulées.",
         "averageBasket": "Chiffre d'affaires de la semaine divisé par le nombre de ces mêmes commandes.",
         "pickupDeliveryRatio": "Commandes de la semaine, hors annulées.",
-        "cancellationRate": "Part des commandes annulées parmi toutes celles déjà passées par « expédiée », depuis l'ouverture."
+        "cancellationRate": "Part des commandes annulées parmi toutes celles déjà passées par « expédiée », depuis l'ouverture."
       },
       "ratioValue": "{pickup} retrait / {delivery} livraison",
-      "noData": "—",
+      "noData": "Aucune donnée",
       "noDataHint": "Pas encore de donnée sur cette période.",
       "noShippedHint": "Aucune commande n'a encore été expédiée."
     },
     "pwa": {
       "install": {
         "title": "Installer la boutique sur votre téléphone",
-        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur — et les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
+        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur. Les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
         "button": "Installer l'application",
         "dismiss": "Plus tard",
         "installed": "L'application est déjà installée sur cet appareil."
       },
       "ios": {
         "title": "Sur iPhone et iPad",
-        "body": "Touchez le bouton Partager, en bas de l'écran dans Safari, faites défiler la liste, puis choisissez « Sur l'écran d'accueil » et confirmez avec Ajouter.",
-        "note": "Important : sur iPhone et iPad, l'application et les notifications de nouvelle commande ne fonctionnent qu'une fois la boutique ajoutée à l'écran d'accueil. Tant que vous restez dans Safari, aucune notification ne vous parviendra."
+        "body": "Touchez le bouton Partager, en bas de l'écran dans Safari, faites défiler la liste, puis choisissez « Sur l'écran d'accueil » et confirmez avec Ajouter.",
+        "note": "Important : sur iPhone et iPad, l'application et les notifications de nouvelle commande ne fonctionnent qu'une fois la boutique ajoutée à l'écran d'accueil. Tant que vous restez dans Safari, aucune notification ne vous parviendra."
       }
     },
     "push": {
       "title": "Notifications de nouvelle commande",
-      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
+      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
       "enable": "Activer les notifications",
       "enabling": "Activation…",
       "enabled": "Notifications activées sur cet appareil.",
       "disable": "Désactiver les notifications",
       "disabled": "Notifications désactivées sur cet appareil.",
-      "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site — le cadenas ou les trois points à côté de l'adresse —, remettez les notifications sur « Autoriser », puis rechargez cette page.",
-      "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
-      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
+      "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site (le cadenas ou les trois points à côté de l'adresse), remettez les notifications sur « Autoriser », puis rechargez cette page.",
+      "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
+      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
       "error": "Les notifications n'ont pas pu être modifiées sur cet appareil. Réessayez.",
       "testSend": "Envoyer une notification de test",
       "testSending": "Envoi…",
@@ -738,12 +738,12 @@
       "testFailed": "La notification de test n'est pas partie. Réessayez.",
       "newOrder": {
         "title": "Nouvelle commande {number}",
-        "body": "{total} · {fulfillment, select, pickup {Retrait en boutique} delivery {Livraison à domicile} other {Retrait en boutique}}"
+        "body": "{total}, {fulfillment, select, pickup {retrait en boutique} delivery {livraison à domicile} other {retrait en boutique}}"
       }
     },
     "error": {
       "title": "Un problème est survenu",
-      "description": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, reconnectez-vous.",
+      "description": "Cette page n'a pas pu s'afficher. Réessayez ; si le problème persiste, reconnectez-vous.",
       "signIn": "Se reconnecter"
     },
     "common": {
@@ -751,7 +751,6 @@
       "cancel": "Annuler",
       "close": "Fermer",
       "loading": "Chargement…",
-      "error": "Une erreur est survenue.",
       "retry": "Réessayer",
       "required": "Champ obligatoire",
       "yes": "Oui",
@@ -864,7 +863,7 @@
     },
     "consent": {
       "heading": "الرسائل التجارية: فقط إن قبلتم بها",
-      "p1": "لا نرسل إليكم أي رسالة تجارية — عبر الهاتف أو واتساب، وهما القناتان الوحيدتان اللتان نستعملهما — إلا إذا أذنتم لنا بذلك مسبقًا، بتأشير الخانة المخصصة لهذا الغرض عند الطلب. هذه الخانة ليست مؤشَّرة سلفًا أبدًا، ويمرّ طلبكم بالطريقة نفسها تمامًا إن تركتموها فارغة.",
+      "p1": "لا نرسل إليكم أي رسالة تجارية إلا إذا أذنتم لنا بذلك مسبقًا، بتأشير الخانة المخصصة لهذا الغرض عند الطلب. تصلكم هذه الرسائل عبر الهاتف أو واتساب، وهما القناتان الوحيدتان اللتان نستعملهما. هذه الخانة ليست مؤشَّرة سلفًا أبدًا، ويمرّ طلبكم بالطريقة نفسها تمامًا إن تركتموها فارغة.",
       "p2": "شرط الموافقة المسبقة هذا منصوص عليه في المادة 20 من القانون رقم 18-05 المؤرخ في 10 ماي 2018.",
       "p3": "يمكنكم سحب موافقتكم في أي وقت، بالاتصال بنا أو بالمرور إلى المحل، فنتوقف عندها عن إرسال هذا النوع من الرسائل."
     },

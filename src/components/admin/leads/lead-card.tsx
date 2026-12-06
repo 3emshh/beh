@@ -5,6 +5,7 @@ import type { AdminLead } from "@/lib/admin/leads";
 import { formatDate } from "@/lib/dates";
 import { DZ_MOBILE_REGEX, formatDzPhone, toWhatsAppNumber } from "@/lib/dz/phone";
 import { formatDzd } from "@/lib/money";
+import { labelled } from "@/lib/punctuation";
 
 /**
  * `213XXXXXXXXX` for tel: / wa.me, or null when the stored number is not
@@ -52,7 +53,7 @@ export function LeadCard({ lead }: { lead: AdminLead }): React.JSX.Element {
       {place.length > 0 ? <p className="mt-0.5 text-sm text-pierre break-words">{place}</p> : null}
 
       <p className="mt-2 text-base font-medium tabular-nums text-pierre">
-        <span className="sr-only">{t("column.phone")} : </span>
+        <span className="sr-only">{labelled(t("column.phone"), "fr")}</span>
         {formatDzPhone(lead.phone)}
       </p>
 
