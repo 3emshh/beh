@@ -77,7 +77,7 @@ export default async function ChiffresPage() {
       : t("caption.cancellationRate");
 
   return (
-    <AdminPage title={t("title")}>
+    <AdminPage title={t("title")} main>
       <p className="mb-4 text-sm text-pierre">{t("intro")}</p>
 
       <div className="grid gap-3">

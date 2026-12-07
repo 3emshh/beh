@@ -1,6 +1,6 @@
 # Plan in rondes: winkel en dashboard naar het niveau van het draaiboek
 
-Stand: 6 december 2026, na ronde 5. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2, de huisstijl in tokens van ronde 3, de bouwstenen Registre van ronde 4 en de tabbalk Onglets van ronde 5.
+Stand: 7 december 2026, na ronde 6. Gebouwd: de ontwerppagina van ronde 0, de poorten van ronde 1, de formatter van ronde 2, de huisstijl in tokens van ronde 3, de bouwstenen Registre van ronde 4, de tabbalk Onglets van ronde 5 en het skelet Comptoir van het dashboard in ronde 6. Eerst gaat de site online, daarna ronde 7.
 
 ## Uitgangspunten
 
@@ -108,6 +108,7 @@ Doel: de gérante ziet bij het openen eerst wat er te doen is, niet een uitleg o
 - Pc vanaf 1024 px: een zijbalk in plaats van de tabbalk, en lijst en detail naast elkaar. Vandaag is de pc-weergave een gsm-kolom in het midden: zie `dashboard-3-pc.png`.
 - Ontwikkelaarstekst verdwijnt van haar scherm; ontbrekende sleutels worden een regel in de serverlog en een rustige zin in Réglages.
 - Referenties: Linear (zijbalk), Shopify-app (bestellingen op de gsm), NHS App (instellingen via je profiel).
+- Stand (7 december 2026): Comptoir gekozen en doorgevoerd: een tabbalk op de gsm, een zijbalk van 256 px vanaf 1024 px, Réglages als eigen scherm (`/admin/reglages`) achter haar initiaal, geen tekst voor een ontwikkelaar op haar scherm (ontbrekende sleutels zijn een regel in de serverlog); `/ontwerp/dashboard` is weg met een permanente doorverwijzing naar `/`. `domCheck` vergelijkt nu met de breedte van het toestel; `measure` blijft op 9 fouten, de nieuwe basis. `verify:header` op het dashboard: 0, was 21. Uitkomst in `design/ronde-6/rapport.md`. Afwijkingen van dit plan: Material 3 (list-detail) en de Apple HIG (zijbalken) als extra referenties; lijst en detail naast elkaar op de pc verschuiven naar ronde 8, met de bestellingen zelf.
 
 ## Ronde 7: catalogus (ontwerp)
 
@@ -125,7 +126,8 @@ Doel: de gérante ziet in één blik welke bestelling eerst moet en kan bellen m
 
 - Lijst in plaats van grote kaarten: nummer, naam, totaal, retrait of livraison, leeftijd, status in woorden.
 - Detail: een onderblad of eigen pagina op de gsm, een paneel naast de lijst op de pc. Eén hoofdknop per status (Confirmer, Marquer prête, ...), Appeler en WhatsApp als tweede knoppen, annuleren met een motief in een onderblad.
-- Filters als horizontale segmentknoppen met tellers in plaats van acht chips op drie rijen.
+- Filters als horizontale segmentknoppen met tellers in plaats van acht chips op drie rijen. De filters zijn de groepen van Journée uit ronde 6, in de volgorde van het werk: À confirmer, À préparer, À remettre en boutique, En livraison (keuze van Amine).
+- Uit ronde 6: lijst en detail naast elkaar vanaf 1024 px, met één `h1` per scherm (het detail krijgt een `h2`); en de afhaaltermijn in het detail, die bij 200 % tekst breder is dan het scherm omdat `formatDateTime` alleen vaste spaties gebruikt (een keuze over de formatter, ook voor de bevestiging in ronde 11).
 - Leeg: één zin en één volgende stap (bijvoorbeeld een product delen, zie ronde 12).
 - Referenties: Shopify-app, Stripe Dashboard (statuswoorden), Flighty (een statuszin boven de cijfers).
 

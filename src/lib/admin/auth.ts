@@ -17,9 +17,24 @@
 import { auth } from "@/auth";
 import { adminIsConfigured, readAdminEnv, usernameMatches } from "@/auth.config";
 
-/** True when AUTH_SECRET, ADMIN_USERNAME and ADMIN_PASSWORD_HASH are usable. */
+let missingLogged = false;
+
+/**
+ * True when AUTH_SECRET, ADMIN_USERNAME and ADMIN_PASSWORD_HASH are usable.
+ *
+ * When they are not, her screen says only that the dashboard is not ready yet
+ * (ronde 6: no developer text on her screen). The command that fixes it goes
+ * to the server log, once per process.
+ */
 export async function isAdminConfigured(): Promise<boolean> {
-  return adminIsConfigured();
+  const configured = adminIsConfigured();
+  if (!configured && !missingLogged) {
+    missingLogged = true;
+    console.error(
+      "[admin] AUTH_SECRET, ADMIN_USERNAME or ADMIN_PASSWORD_HASH missing: the dashboard shows itself as not ready. Run `npm run admin:password` and set the three variables in .env.local.",
+    );
+  }
+  return configured;
 }
 
 /**

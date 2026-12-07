@@ -11,12 +11,12 @@ import type { MetadataRoute } from "next";
  * French only, like the admin: the person who installs this is the owner. The
  * storefront stays a normal website for customers.
  *
- * `start_url: "/admin"` is deliberate. The install prompt is only ever offered
- * on /admin (see src/components/pwa/install-hint.tsx), and a push notification
- * about a new order opens /admin?ouvert=<numero>. Opening the installed icon
- * on the orders board is what she expects; `scope: "/"` is kept deliberately
- * so the "Voir la boutique" link in the admin header stays inside the
- * installed window instead of kicking her out into the browser.
+ * `start_url: "/admin"` is deliberate. The install button is only ever offered
+ * in the dashboard, in Réglages (see src/components/pwa/install-app.tsx), and a
+ * push notification about a new order opens /admin?ouvert=<numero>. Opening
+ * the installed icon on the orders board is what she expects; `scope: "/"` is
+ * kept deliberately so the "Voir la boutique" link in Réglages stays inside
+ * the installed window instead of kicking her out into the browser.
  *
  * Because start_url points at the admin, this manifest is linked ONLY from the
  * admin document. The storefront used to link it too, which meant Chrome

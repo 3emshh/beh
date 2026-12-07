@@ -72,7 +72,7 @@ export default async function AdminProductsPage({
   ]);
 
   return (
-    <AdminPage title={t("title")}>
+    <AdminPage title={t("title")} main>
       {saved ? (
         <p
           role="status"

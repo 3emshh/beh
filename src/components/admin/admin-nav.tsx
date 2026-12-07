@@ -3,106 +3,143 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { InitialMark, SETTINGS_PATH } from "@/components/admin/initial";
+import { ClientsIcon, NumbersIcon, OrdersIcon, ProductsIcon } from "@/components/admin/nav-icons";
 
 /**
- * The admin's only navigation: a fixed bottom bar, four sections, thumb-sized.
- *
- * Bottom and not top because the owner runs the whole shop from her phone with
- * one hand - the bottom edge is where her thumb already is, and the top of the
- * screen is where the browser chrome lives.
+ * The navigation of the dashboard (ronde 6, Comptoir): a tab bar at the bottom
+ * on a phone, a sidebar from 1024 px. Four sections, the same in both.
+ * Réglages is not a tab: it sits behind her initial, at the top of each main
+ * screen on a phone and at the foot of the sidebar on a computer.
  *
  * `next/link` and `usePathname` from `next/navigation`, NOT the locale-aware
  * ones from `@/i18n/navigation`: /admin is not locale-prefixed. It is French by
  * decision (one user, one language), so a locale-aware Link would rewrite
  * /admin into /fr/admin and 404.
- *
- * /admin/leads (Clientes) and /admin/produits (Produits) are built in phase 4B.
- * They are listed anyway: hiding them would make the admin look finished when
- * it is not, and the owner already knows those two screens are coming.
  */
 
 const ITEMS = [
-  { href: "/admin", key: "orders", exact: true },
-  { href: "/admin/leads", key: "leads", exact: false },
-  { href: "/admin/produits", key: "products", exact: false },
-  { href: "/admin/chiffres", key: "numbers", exact: false },
+  { href: "/admin", key: "orders", exact: true, Icon: OrdersIcon },
+  { href: "/admin/leads", key: "leads", exact: false, Icon: ClientsIcon },
+  { href: "/admin/produits", key: "products", exact: false, Icon: ProductsIcon },
+  { href: "/admin/chiffres", key: "numbers", exact: false, Icon: NumbersIcon },
 ] as const;
 
-function Icon({ name }: { name: (typeof ITEMS)[number]["key"] }) {
-  const common = {
-    width: 22,
-    height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    "aria-hidden": true,
-  };
-  switch (name) {
-    case "orders":
-      return (
-        <svg {...common}>
-          <path d="M4 7h16v13H4z" />
-          <path d="M9 7V4h6v3" />
-          <path d="M8 12h8" />
-        </svg>
-      );
-    case "leads":
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="8" r="3.5" />
-          <path d="M5 20c0-3.6 3.1-5.5 7-5.5s7 1.9 7 5.5" />
-        </svg>
-      );
-    case "products":
-      return (
-        <svg {...common}>
-          <path d="M9 4 5 6l1.5 4L9 9v11h6V9l2.5 1L19 6l-4-2" />
-        </svg>
-      );
-    case "numbers":
-      return (
-        <svg {...common}>
-          <path d="M5 19V11" />
-          <path d="M12 19V5" />
-          <path d="M19 19v-6" />
-        </svg>
-      );
-  }
-}
-
-export function AdminNav() {
+function useItems(pending: number) {
   const t = useTranslations("admin.nav");
   const pathname = usePathname();
+  return {
+    navLabel: t("menuLabel"),
+    settingsLabel: t("settings"),
+    settingsCurrent: pathname === SETTINGS_PATH,
+    items: ITEMS.map((item) => ({
+      ...item,
+      label: t(item.key),
+      current: item.exact
+        ? pathname === item.href
+        : pathname === item.href || pathname.startsWith(`${item.href}/`),
+      // Orders waiting for her call. The number is in the name of the link too.
+      count: item.key === "orders" && pending > 0 ? pending : null,
+      ariaLabel: item.key === "orders" && pending > 0 ? t("ordersPending", { count: pending }) : undefined,
+    })),
+  };
+}
 
+/** Count badge: Vert sapin, never red (as the cart in the shop, ronde 5). */
+function Badge({ count, className = "" }: { count: number; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex min-w-5 items-center justify-center rounded-full bg-feuille px-1 text-xs font-semibold leading-5 text-chaux tabular-nums ${className}`}
+    >
+      {count}
+    </span>
+  );
+}
+
+/**
+ * The tab bar on a phone, hidden from 1024 px. No tab is chosen on Réglages.
+ * Columns as wide as their word, not four equal ones: at 200 % text
+ * "Commandes" then keeps to two lines (equal columns gave three, ronde 6).
+ */
+export function AdminTabBar({ pending }: { pending: number }) {
+  const { items, navLabel } = useItems(pending);
   return (
     <nav
-      aria-label={t("menuLabel")}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-filet bg-chaux/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
+      aria-label={navLabel}
+      // ScrollInsets and `npm run verify:header` read this: the browser keeps
+      // a focused field clear of the bar.
+      data-bar="bottom"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-filet bg-chaux pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto flex max-w-screen-sm">
-        {ITEMS.map((item) => {
-          const active = item.exact
-            ? pathname === item.href
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
-          return (
-            <li key={item.href} className="flex-1">
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={`tap flex flex-col items-center justify-center gap-1 px-1 py-2 text-[0.7rem] font-medium leading-tight ${
-                  active ? "text-feuille" : "text-pierre"
-                }`}
-              >
-                <Icon name={item.key} />
-                <span>{t(item.key)}</span>
-              </Link>
-            </li>
-          );
-        })}
+      <ul className="mx-auto flex max-w-lg">
+        {items.map((item) => (
+          <li key={item.href} className="min-w-0 flex-auto">
+            <Link
+              href={item.href}
+              aria-current={item.current ? "page" : undefined}
+              aria-label={item.ariaLabel}
+              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 pb-1 pt-2 text-center text-xs leading-tight hover:bg-chaux-ombree ${
+                item.current ? "font-semibold text-encre" : "text-pierre"
+              }`}
+            >
+              <span className="relative">
+                <item.Icon filled={item.current} />
+                {item.count ? <Badge count={item.count} className="absolute -end-3 -top-1.5" /> : null}
+              </span>
+              <span className="tab-label">{item.label}</span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
+  );
+}
+
+/** Room at the end of each screen for the tab bar; its height follows the bar. */
+export function AdminTabBarRoom() {
+  return <div aria-hidden="true" className="tabbar-room box-content pt-4 lg:hidden" />;
+}
+
+/** From 1024 px: a sidebar of 256 px, as in Linear, with Réglages at the foot. */
+export function AdminSidebar({ pending, initial }: { pending: number; initial: string }) {
+  const t = useTranslations("admin.nav");
+  const { items, navLabel, settingsLabel, settingsCurrent } = useItems(pending);
+  const row = (current: boolean, pad = "px-3") =>
+    `flex min-h-12 w-full items-center gap-3 rounded-control ${pad} text-start hover:bg-chaux-ombree ${
+      current ? "bg-chaux-ombree font-semibold text-encre" : "font-medium text-encre"
+    }`;
+  return (
+    <aside className="hidden shrink-0 border-e border-filet bg-chaux lg:sticky lg:top-0 lg:flex lg:h-dvh lg:w-64 lg:flex-col">
+      <p className="px-6 pb-2 pt-6 font-semibold">{t("appName")}</p>
+      <nav aria-label={navLabel} className="flex-1 overflow-y-auto px-3">
+        <ul className="space-y-1">
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={item.current ? "page" : undefined}
+                aria-label={item.ariaLabel}
+                className={row(item.current)}
+              >
+                <item.Icon filled={item.current} />
+                {item.label}
+                {item.count ? <Badge count={item.count} className="ms-auto" /> : null}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="border-t border-filet p-3">
+        <Link
+          href={SETTINGS_PATH}
+          aria-current={settingsCurrent ? "page" : undefined}
+          className={row(settingsCurrent, "px-2")}
+        >
+          <InitialMark initial={initial} className="size-9" />
+          {settingsLabel}
+        </Link>
+      </div>
+    </aside>
   );
 }

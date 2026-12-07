@@ -220,6 +220,18 @@ export async function countByStatus(): Promise<StatusCounts> {
   return counts;
 }
 
+/**
+ * Orders "en attente": the number on Commandes in the navigation of every
+ * dashboard screen (ronde 6). One count, not the grouped query above.
+ */
+export async function countPending(): Promise<number> {
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(order)
+    .where(eq(order.status, "pending"));
+  return row?.count ?? 0;
+}
+
 /** How much of one variant OTHER pending orders are asking for. */
 export interface VariantConflict {
   /** Number of other `pending` orders containing this variant. */

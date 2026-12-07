@@ -12,8 +12,8 @@ import { BusyLabel, buttonClass } from "@/components/ui/controls";
 import { afterPaint } from "@/components/ui/use-busy-action";
 
 /**
- * "Notifications de nouvelle commande" — the panel on /admin that registers
- * THIS browser for Web Push.
+ * "Notifications de nouvelle commande", the first section of Réglages
+ * (/admin/reglages, ronde 6), that registers THIS browser for Web Push.
  *
  * ---------------------------------------------------------------------------
  * The state that matters is the SERVER's, not the browser's
@@ -33,7 +33,9 @@ import { afterPaint } from "@/components/ui/use-busy-action";
  * `NEXT_PUBLIC_*` is inlined into the bundle at build time. /admin is
  * force-dynamic, so the server reads the variable per request and passes it
  * down: adding the three lines from `npm run push:keys` to .env.local and
- * restarting is enough, with no rebuild. See src/lib/push/config.ts.
+ * restarting is enough, with no rebuild. See src/lib/push/config.ts. Without
+ * the keys she reads one calm sentence; the command is for the server log,
+ * never for her screen (CLAUDE.md, native skeleton).
  *
  * Nothing here writes to localStorage: the answer to "is this device
  * registered" is a database row, and a cached copy of it would go stale in
@@ -118,7 +120,9 @@ export function PushNotifications({
 }): React.JSX.Element | null {
   const t = useTranslations("admin.push");
 
-  const [status, setStatus] = useState<Status>("loading");
+  // Without the keys the server already knows the answer: render it at once,
+  // so the calm sentence is in the first HTML and does not arrive late.
+  const [status, setStatus] = useState<Status>(vapidPublicKey ? "loading" : "notConfigured");
   const [busy, setBusy] = useState<null | "enabling" | "disabling" | "testing">(null);
   const [message, setMessage] = useState<string | null>(null);
   /** Set once the component unmounts, so no setState lands after it. */
@@ -151,12 +155,11 @@ export function PushNotifications({
     let cancelled = false;
 
     (async () => {
+      // Keys first: without them the server state above stays, whatever the
+      // browser can do.
+      if (!vapidPublicKey) return;
       if (!pushSupported()) {
         if (!cancelled) setStatus("unsupported");
-        return;
-      }
-      if (!vapidPublicKey) {
-        if (!cancelled) setStatus("notConfigured");
         return;
       }
       if (Notification.permission === "denied") {
@@ -275,7 +278,7 @@ export function PushNotifications({
       // no page open, when the browser later rotates this subscription — see
       // the SUBSCRIPTION RENEWAL block in public/sw.js. Best effort: if it does
       // not land, the only thing lost is the background recovery, and this
-      // panel still repairs the state on her next visit to /admin.
+      // panel still repairs the state on her next visit to Réglages.
       (registration.active ?? navigator.serviceWorker.controller)?.postMessage({
         type: "vapid-key",
         key: vapidPublicKey,
@@ -339,102 +342,80 @@ export function PushNotifications({
   }, [errorText, t]);
 
   // ---- render -------------------------------------------------------------
-  // Nothing at all while the first read is in flight: a panel that flashes
-  // "désactivées" and then corrects itself teaches her to distrust it.
-  if (status === "loading") return null;
-
-  // ONCE IT WORKS, GET OUT OF THE WAY. This panel sits above the orders board,
-  // the one screen she lives on: in the steady state it is a single line with
-  // two text buttons, not a card competing with her orders. The explanatory
-  // card below is for the state where she still has a decision to make.
-  if (status === "on") {
-    return (
-      <section aria-labelledby="push-title" className="mx-auto w-full max-w-screen-sm px-4 pt-4">
-        <h2 id="push-title" className="sr-only">
-          {t("title")}
-        </h2>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-pierre">
-          <span className="font-medium">{t("enabled")}</span>
-          {/* aria-disabled, never disabled: a busy button keeps the focus. */}
-          <button
-            type="button"
-            onClick={() => {
-              if (busy === null) void test();
-            }}
-            aria-disabled={busy !== null ? true : undefined}
-            className={buttonClass("quiet")}
-          >
-            <BusyLabel busy={busy === "testing"} label={t("testSend")} busyLabel={t("testSending")} />
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (busy === null) void disable();
-            }}
-            aria-disabled={busy !== null ? true : undefined}
-            className={buttonClass("quiet")}
-          >
-            <BusyLabel busy={busy === "disabling"} label={t("disable")} />
-          </button>
-        </div>
-        <p role="status" aria-live="polite" className="min-h-5 text-sm text-encre">
-          {message ?? ""}
-        </p>
-      </section>
-    );
-  }
-
+  // One section of Réglages (ronde 6): the heading and the sentence are always
+  // there, the part below depends on the state. That part keeps its room
+  // while the first read is in flight, so nothing below it jumps.
   return (
-    <section
-      aria-labelledby="push-title"
-      className="mx-auto w-full max-w-screen-sm px-4 pt-4"
-    >
-      <div className="rounded-card border border-filet bg-chaux-ombree/60 px-4 py-4">
-        <h2 id="push-title" className="text-base font-semibold leading-snug text-encre">
-          {t("title")}
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-pierre">{t("intro")}</p>
+    <section aria-labelledby="push-title" className="border-t border-filet py-5">
+      <h2 id="push-title" className="text-lg font-semibold text-encre">
+        {t("title")}
+      </h2>
+      <p className="mt-1 text-pierre">
+        {status === "notConfigured" ? t("notConfigured") : t("intro")}
+      </p>
 
-        {status === "unsupported" ? (
-          <p className="mt-3 text-sm leading-relaxed text-pierre">{t("unsupported")}</p>
-        ) : null}
+      {status === "notConfigured" ? null : (
+        <div className="min-h-24">
+          {status === "unsupported" ? <p className="mt-3 text-pierre">{t("unsupported")}</p> : null}
 
-        {status === "notConfigured" ? (
-          <p className="mt-3 rounded-card border border-encre bg-chaux px-4 py-3 text-sm leading-relaxed text-encre">
-            {t("notConfigured")}
-          </p>
-        ) : null}
+          {status === "denied" ? <p className="mt-3 text-encre">{t("denied")}</p> : null}
 
-        {status === "denied" ? (
-          <p className="mt-3 rounded-card border border-encre bg-chaux px-4 py-3 text-sm leading-relaxed text-encre">
-            {t("denied")}
-          </p>
-        ) : null}
+          {status === "off" ? (
+            <>
+              <p className="mt-3 font-medium text-pierre">{t("disabled")}</p>
+              {/* No wait before the work here: the permission prompt of the
+                  browser must follow the tap directly. aria-disabled, never
+                  disabled: a busy button keeps the focus. */}
+              <button
+                type="button"
+                onClick={() => {
+                  if (busy === null) void enable();
+                }}
+                aria-disabled={busy !== null ? true : undefined}
+                className={`${buttonClass("primary")} mt-3`}
+              >
+                <BusyLabel busy={busy === "enabling"} label={t("enable")} busyLabel={t("enabling")} />
+              </button>
+            </>
+          ) : null}
 
-        {status === "off" ? (
-          <>
-            <p className="mt-3 text-sm font-medium text-pierre">{t("disabled")}</p>
-            {/* No wait before the work here: the permission prompt of the
-                browser must follow the tap directly. */}
-            <button
-              type="button"
-              onClick={() => {
-                if (busy === null) void enable();
-              }}
-              aria-disabled={busy !== null ? true : undefined}
-              className={`${buttonClass("primary")} mt-3`}
-            >
-              <BusyLabel busy={busy === "enabling"} label={t("enable")} busyLabel={t("enabling")} />
-            </button>
-          </>
-        ) : null}
+          {status === "on" ? (
+            <>
+              <p className="mt-3 font-medium text-encre">{t("enabled")}</p>
+              <div className="mt-1 flex flex-wrap items-center gap-x-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (busy === null) void test();
+                  }}
+                  aria-disabled={busy !== null ? true : undefined}
+                  className={buttonClass("quiet")}
+                >
+                  <BusyLabel busy={busy === "testing"} label={t("testSend")} busyLabel={t("testSending")} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (busy === null) void disable();
+                  }}
+                  aria-disabled={busy !== null ? true : undefined}
+                  className={buttonClass("quiet")}
+                >
+                  <BusyLabel busy={busy === "disabling"} label={t("disable")} />
+                </button>
+              </div>
+            </>
+          ) : null}
+        </div>
+      )}
 
-        {/* One live region for every outcome, so a screen reader announces the
-            result of the tap she just made. */}
+      {/* One live region for every outcome, so a screen reader announces the
+          result of the tap she just made. Without keys there is no tap. */}
+      {status === "notConfigured" ? null : (
         <p role="status" aria-live="polite" className="mt-2 min-h-5 text-sm text-encre">
           {message ?? ""}
         </p>
-      </div>
+      )}
     </section>
   );
 }

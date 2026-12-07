@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { source: "/ontwerp/huisstijl", destination: "/", permanent: true },
       { source: "/ontwerp/bouwstenen", destination: "/", permanent: true },
       { source: "/ontwerp/navigatie", destination: "/", permanent: true },
+      { source: "/ontwerp/dashboard", destination: "/", permanent: true },
     ];
   },
   images: {

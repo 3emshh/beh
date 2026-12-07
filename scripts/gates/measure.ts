@@ -137,7 +137,7 @@ async function main() {
     const check = async (pagePath: string, size: string, run: () => Promise<DomCheck>) => {
       const d = await run();
       layout.push({ page: pagePath, size, ...d });
-      if (d.overflowX) errors.push({ rule: "horizontale scroll", where: `${pagePath} @${size}`, detail: `scrollWidth ${d.scrollWidth}` });
+      if (d.overflowX) errors.push({ rule: "horizontale scroll", where: `${pagePath} @${size}`, detail: `scrollWidth ${d.scrollWidth} op een scherm van ${d.deviceWidth}` });
       if (d.smallTargets.length) {
         const sample = d.smallTargets.slice(0, 4).map((t) => `"${t.text}" ${t.w}x${t.h} (${t.zone})`).join(", ");
         errors.push({

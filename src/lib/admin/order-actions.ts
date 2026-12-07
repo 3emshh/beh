@@ -99,7 +99,9 @@ export async function changeStatus(
 
   // The board is force-dynamic, so this is about the client router cache: after
   // a status change she must not see the stale card when she navigates back.
-  revalidatePath("/admin");
+  // "layout": the count of orders en attente in the navigation (the admin
+  // layout) changes with it.
+  revalidatePath("/admin", "layout");
   return { ok: true };
 }
 
@@ -126,6 +128,6 @@ export async function cancelOrder(orderNumber: string, reason: string): Promise<
 
   if (!result.ok) return { ok: false, error: result.error, params: result.params };
 
-  revalidatePath("/admin");
+  revalidatePath("/admin", "layout");
   return { ok: true };
 }

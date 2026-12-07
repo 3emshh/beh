@@ -52,6 +52,7 @@ export const ADMIN_PAGES: { name: string; path: string }[] = [
   { name: "04-nouvelle-piece", path: "/admin/produits/nouveau/piece" },
   { name: "05-nouveau-lot", path: "/admin/produits/nouveau/lot" },
   { name: "06-chiffres", path: "/admin/chiffres" },
+  { name: "07-reglages", path: "/admin/reglages" },
 ];
 
 export async function assertServer(): Promise<void> {
@@ -103,6 +104,8 @@ export async function settle(page: Page): Promise<void> {
 export type DomCheck = {
   overflowX: boolean;
   scrollWidth: number;
+  /** The width of the device the page was opened on (the viewport of the context). */
+  deviceWidth: number;
   /**
    * Visible interactive elements smaller than 48 x 48 CSS px. `zone` says where
    * the element sits (header, nav, footer or main), so a round can tell its own
@@ -116,14 +119,21 @@ export type DomCheck = {
  * Tap targets under 48 x 48 px (CLAUDE.md, native skeleton) and horizontal
  * scroll. Inline links inside running text are exempt, as in WCAG 2.5.8:
  * they cannot be 48 px high without breaking the line.
+ *
+ * Horizontal scroll is measured against the width of the DEVICE, not against
+ * window.innerWidth (ronde 6). When a page is wider than the screen, Chrome on
+ * a phone widens the layout viewport to fit it (a 360 px phone then reports
+ * innerWidth 394 to 564), so the old comparison saw nothing exactly when the
+ * page did scroll sideways.
  */
 export function domCheck(page: Page): Promise<DomCheck> {
+  const deviceWidth = page.viewportSize()?.width ?? 0;
   // Passed as a string: tsx compiles named arrow functions with an esbuild
   // helper (__name) that does not exist inside the page.
-  return page.evaluate(DOM_CHECK_SOURCE) as Promise<DomCheck>;
+  return page.evaluate(`(${DOM_CHECK_SOURCE})(${deviceWidth})`) as Promise<DomCheck>;
 }
 
-const DOM_CHECK_SOURCE = `(() => {
+const DOM_CHECK_SOURCE = `(function (deviceWidth) {
   function visible(el) {
     const r = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
@@ -160,10 +170,12 @@ const DOM_CHECK_SOURCE = `(() => {
     })
     .filter(function (x) { return x.w < 48 || x.h < 48; });
   const se = document.scrollingElement || document.documentElement;
+  const width = deviceWidth > 0 ? Math.min(deviceWidth, window.innerWidth) : window.innerWidth;
   return {
-    overflowX: se.scrollWidth > window.innerWidth,
+    overflowX: se.scrollWidth > width,
     scrollWidth: se.scrollWidth,
+    deviceWidth: width,
     smallTargets: small,
     interactive: nodes.length,
   };
-})()`;
+})`;

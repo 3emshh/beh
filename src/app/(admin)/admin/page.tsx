@@ -5,8 +5,6 @@ import { getTranslations } from "next-intl/server";
 import { OrderCard } from "@/components/admin/orders/order-card";
 import { StatusFilters } from "@/components/admin/orders/status-filters";
 import { AdminPage } from "@/components/admin/ui";
-import { InstallHint } from "@/components/pwa/install-hint";
-import { PushNotifications } from "@/components/pwa/push-notifications";
 import { ORDER_STATUSES, type OrderStatus } from "@/db/enums";
 import { requireAdmin } from "@/lib/admin/auth";
 import {
@@ -15,10 +13,10 @@ import {
   parseStatusFilter,
   pendingVariantConflictsFor,
 } from "@/lib/admin/orders";
-import { readVapidPublicKey } from "@/lib/push/config";
 
 /**
- * The orders board — the screen the owner lives on.
+ * The orders board — the screen the owner lives on. Nothing sits above it:
+ * the notifications and the install help are in Réglages (ronde 6).
  *
  * Dynamic on every request: it reads the database, and a cached board would show
  * her a "pending" order she confirmed two minutes ago. `force-dynamic` is also
@@ -87,73 +85,58 @@ export default async function AdminOrdersPage({
   const now = new Date();
 
   return (
-    <>
-      {/* Both PWA cards live HERE, on the board, and not in the admin layout:
-          in the layout they pushed the form below the fold on "Nouvelle
-          pièce", a screen that is not about installing anything. Install
-          first, then push — on iPhone the notification permission does not
-          exist until the app is on the home screen, which is exactly what the
-          install card says.
+    <AdminPage title={t("title")} main>
+      {doneOrderNumber ? (
+        <p
+          role="status"
+          aria-live="polite"
+          className="rounded-2xl bg-chaux-ombree px-3 py-2 text-sm font-medium text-pierre"
+        >
+          {t("transition.success", { number: doneOrderNumber })}
+          {doneStatus ? (
+            <>
+              {" "}
+              {/* Follow the order into its new filter, if she wants to. Never
+                  automatic: the filter is hers, and bookmarkable. */}
+              <Link
+                href={`/admin?statut=${doneStatus}&ouvert=${doneOrderNumber}`}
+                className="underline decoration-feuille underline-offset-4"
+              >
+                {t("transition.follow")}
+              </Link>
+            </>
+          ) : null}
+        </p>
+      ) : null}
 
-          The VAPID public key is read HERE, at request time, and handed down:
-          a NEXT_PUBLIC_ variable read in the client would have been inlined by
-          `next build` and adding the keys later would need a rebuild. */}
-      <InstallHint />
-      <PushNotifications vapidPublicKey={readVapidPublicKey()} />
+      <StatusFilters active={filter} counts={counts} />
 
-      <AdminPage title={t("title")}>
-        {doneOrderNumber ? (
-          <p
-            role="status"
-            aria-live="polite"
-            className="rounded-2xl bg-chaux-ombree px-3 py-2 text-sm font-medium text-pierre"
-          >
-            {t("transition.success", { number: doneOrderNumber })}
-            {doneStatus ? (
-              <>
-                {" "}
-                {/* Follow the order into its new filter, if she wants to. Never
-                    automatic: the filter is hers, and bookmarkable. */}
-                <Link
-                  href={`/admin?statut=${doneStatus}&ouvert=${doneOrderNumber}`}
-                  className="underline decoration-feuille underline-offset-4"
-                >
-                  {t("transition.follow")}
-                </Link>
-              </>
-            ) : null}
-          </p>
-        ) : null}
+      {/* The count is the REAL total for this filter, which can exceed the 200
+          cards the page renders. Hidden at zero: the empty state below already
+          says "Aucune commande" and saying it twice reads like a bug. */}
+      {counts[filter] > 0 ? (
+        <p className="mt-3 text-sm text-pierre">{t("count", { count: counts[filter] })}</p>
+      ) : null}
 
-        <StatusFilters active={filter} counts={counts} />
-
-        {/* The count is the REAL total for this filter, which can exceed the 200
-            cards the page renders. Hidden at zero: the empty state below already
-            says "Aucune commande" and saying it twice reads like a bug. */}
-        {counts[filter] > 0 ? (
-          <p className="mt-3 text-sm text-pierre">{t("count", { count: counts[filter] })}</p>
-        ) : null}
-
-        {orders.length === 0 ? (
-          <div className="mt-4 rounded-card bg-chaux-ombree/60 p-4">
-            <h2 className="text-base font-semibold">{t("empty.title")}</h2>
-            <p className="mt-1 text-sm text-pierre">{t("empty.description")}</p>
-          </div>
-        ) : (
-          <ul className="mt-4 flex flex-col gap-4">
-            {orders.map((order) => (
-              <li key={order.id}>
-                <OrderCard
-                  order={order}
-                  conflicts={conflicts.get(order.id)}
-                  open={order.orderNumber === openOrderNumber}
-                  now={now}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
-      </AdminPage>
-    </>
+      {orders.length === 0 ? (
+        <div className="mt-4 rounded-card bg-chaux-ombree/60 p-4">
+          <h2 className="text-base font-semibold">{t("empty.title")}</h2>
+          <p className="mt-1 text-sm text-pierre">{t("empty.description")}</p>
+        </div>
+      ) : (
+        <ul className="mt-4 flex flex-col gap-4">
+          {orders.map((order) => (
+            <li key={order.id}>
+              <OrderCard
+                order={order}
+                conflicts={conflicts.get(order.id)}
+                open={order.orderNumber === openOrderNumber}
+                now={now}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+    </AdminPage>
   );
 }

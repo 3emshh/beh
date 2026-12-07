@@ -24,7 +24,7 @@
  * A storefront-only deployment, or a shop that simply has not set them up yet,
  * must keep taking orders. Everything here therefore returns `null` instead of
  * throwing; the sender logs ONE line for the developer and the /admin panel
- * says `admin.push.notConfigured` to the owner.
+ * says `admin.push.notConfigured` (a calm sentence in Réglages) to the owner.
  */
 
 export interface VapidConfig {
@@ -81,4 +81,19 @@ export function readVapidPublicKey(): string | null {
 /** True when a notification can actually be sent. */
 export function isPushConfigured(): boolean {
   return readVapidConfig() !== null;
+}
+
+let missingLogged = false;
+
+/**
+ * One line in the server log when Réglages is opened without the keys, once
+ * per process. Her screen says only that the notifications are not ready yet
+ * (ronde 6); the command that fixes it belongs here, for whoever runs the site.
+ */
+export function logMissingVapidOnce(): void {
+  if (missingLogged) return;
+  missingLogged = true;
+  console.error(
+    "[push] VAPID keys missing or invalid: Réglages shows notifications as not ready. Run `npm run push:keys` and set NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY and VAPID_SUBJECT.",
+  );
 }

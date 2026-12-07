@@ -89,7 +89,7 @@ export default async function AdminLeadsPage({
       : "empty.noneYet";
 
   return (
-    <AdminPage title={t("title")}>
+    <AdminPage title={t("title")} main>
       <p className="text-sm text-pierre">{t("intro")}</p>
 
       <LeadSearch query={query} />

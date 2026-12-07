@@ -155,6 +155,20 @@ components:
     backgroundColor: "{colors.chaux}"
     textColor: "{colors.pierre}"
     height: 64px
+  sidebar:
+    backgroundColor: "{colors.chaux}"
+    textColor: "{colors.encre}"
+    width: 256px
+  sidebar-item-selected:
+    backgroundColor: "{colors.chaux-ombree}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.control}"
+    height: 48px
+  initial:
+    backgroundColor: "{colors.chaux-ombree}"
+    textColor: "{colors.encre}"
+    rounded: "{rounded.full}"
+    size: 40px
   divider:
     backgroundColor: "{colors.filet}"
     height: 1px
@@ -327,6 +341,17 @@ Gekozen in ronde 5, naar de navigation bar van Material 3. De code staat in `src
 - Geen tabbalk op `commander` (geen vaste balk in een formulier).
 - De kop is niet sticky: BEH en de taalwissel als woord in de andere taal ("العربية" / "Français"). Vanaf 768 px staan de vier tabs in de kop en verdwijnt de tabbalk.
 - `scroll-padding` volgt de echte hoogte van de balken plus 8 px (`ScrollInsets`); `npm run verify:header` bewaakt dat geen kop en geen focus onder een balk valt.
+
+### Skelet van het dashboard (ronde 6, Comptoir)
+
+Gekozen in ronde 6, naar de zijbalk van Linear, de contactknoppen van de Shopify-app en de instellingen achter het profiel in de NHS App. De code staat in `src/components/admin/` (`admin-nav.tsx`, `nav-icons.tsx`, `initial.tsx`, `ui.tsx`) en in `src/app/(admin)/admin/layout.tsx`.
+
+- Op de gsm een tabbalk onderaan zoals in de winkel (`tab-bar`): Commandes, Clientes, Produits, Chiffres. Gekozen tab met gevuld icoon en een vet label in Encre, de andere in Pierre. Elke kolom is zo breed als zijn woord, zodat "Commandes" bij 200 % tekst op twee regels blijft. Geen kop boven de schermen.
+- Het aantal bestellingen "En attente" staat in een badge in Vert sapin op Commandes, nooit rood, en in de naam van de link ("Commandes, 2 en attente").
+- Rechtsboven op de vier hoofdschermen haar initiaal in een rondje (`initial`, 40 px in een tikdoel van 48 px): de eerste letter van de gebruikersnaam waarmee ze inlogt. Het rondje opent Réglages, een eigen scherm (`/admin/reglages`): meldingen, de app installeren, de winkel, afmelden. Op Réglages is geen tab gekozen.
+- Vanaf 1024 px een zijbalk van 256 px (`sidebar`) in plaats van de tabbalk: de naam van het dashboard, de vier secties met hun icoon, het aantal op Commandes, en onderaan Réglages naast haar initiaal. De gekozen rij krijgt Chaux ombrée (`sidebar-item-selected`). De zijbalk blijft staan, de pagina scrollt.
+- Geen tekst voor een ontwikkelaar op haar scherm. Ontbreken de sleutels voor meldingen, dan zegt Réglages in één zin dat de meldingen nog niet klaar zijn; het commando staat in de log van de server.
+- Lijst en detail naast elkaar op de pc horen bij de bestellingen zelf, ronde 8.
 
 ## Do's and Don'ts
 

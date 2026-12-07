@@ -10,10 +10,7 @@
     "brandSubtitle": "Friperie au kilo et prêt-à-porter à Bab Ezzouar",
     "tagline": "Le vestiaire d'Alger, au kilo ou à la pièce",
     "nav": {
-      "home": "Accueil",
       "friperie": "Friperie",
-      "pretAPorter": "Prêt-à-porter",
-      "boutique": "La boutique",
       "cart": "Panier",
       "cartCount": "{count, plural, =0 {Panier, vide} one {Panier, # article} other {Panier, # articles}}",
       "tabNeuf": "Neuf",
@@ -418,7 +415,15 @@
       "numbers": "Chiffres",
       "signOut": "Se déconnecter",
       "backToShop": "Voir la boutique",
-      "menuLabel": "Navigation de l'administration"
+      "menuLabel": "Navigation de l'administration",
+      "settings": "Réglages",
+      "ordersPending": "{count, plural, one {Commandes, # en attente} other {Commandes, # en attente}}"
+    },
+    "settings": {
+      "title": "Réglages",
+      "application": "Application",
+      "shop": "Boutique",
+      "account": "Compte"
     },
     "login": {
       "title": "Connexion",
@@ -429,7 +434,7 @@
       "submitting": "Connexion…",
       "error": "Identifiant ou mot de passe incorrect.",
       "throttled": "Trop de tentatives en même temps. Patientez quelques secondes et réessayez : votre mot de passe n’est pas en cause.",
-      "notConfigured": "L'administration n'est pas configurée. Lancez « npm run admin:password », puis ajoutez AUTH_SECRET, ADMIN_USERNAME et ADMIN_PASSWORD_HASH dans .env.local."
+      "notConfigured": "L'administration n'est pas encore prête. La personne qui gère le site doit d'abord la préparer."
     },
     "orders": {
       "title": "Commandes",
@@ -717,10 +722,8 @@
     },
     "pwa": {
       "install": {
-        "title": "Installer la boutique sur votre téléphone",
-        "body": "Une fois installée, la boutique s'ouvre comme une application, en plein écran, sans la barre du navigateur. Les notifications de nouvelle commande arrivent directement sur l'écran de votre téléphone.",
+        "body": "Installée, la boutique s'ouvre comme une application, sans la barre du navigateur.",
         "button": "Installer l'application",
-        "dismiss": "Plus tard",
         "installed": "L'application est déjà installée sur cet appareil."
       },
       "ios": {
@@ -731,7 +734,7 @@
     },
     "push": {
       "title": "Notifications de nouvelle commande",
-      "intro": "Recevez une alerte sur cet appareil dès qu'une commande est passée. La notification indique seulement le numéro de commande, le total et s'il s'agit d'un retrait ou d'une livraison : aucun nom, aucun numéro de téléphone, aucune adresse.",
+      "intro": "Recevez une alerte sur cet appareil dès qu'une commande arrive. Elle montre le numéro et le total, jamais le nom ni le téléphone de la cliente.",
       "enable": "Activer les notifications",
       "enabling": "Activation…",
       "enabled": "Notifications activées sur cet appareil.",
@@ -739,7 +742,7 @@
       "disabled": "Notifications désactivées sur cet appareil.",
       "denied": "Le navigateur a refusé les notifications. Ouvrez les réglages du site (le cadenas ou les trois points à côté de l'adresse), remettez les notifications sur « Autoriser », puis rechargez cette page.",
       "unsupported": "Ce navigateur ne gère pas les notifications. Sur iPhone, ajoutez d'abord la boutique à l'écran d'accueil ; sur ordinateur, utilisez Chrome, Edge ou Firefox.",
-      "notConfigured": "Les clés de notification sont absentes. Lancez « npm run push:keys », puis ajoutez NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY et VAPID_SUBJECT dans .env.local, et redémarrez le site.",
+      "notConfigured": "Les notifications ne sont pas encore prêtes pour la boutique. La personne qui gère le site doit d'abord les préparer. Vos commandes restent visibles ici.",
       "error": "Les notifications n'ont pas pu être modifiées sur cet appareil. Réessayez.",
       "testSend": "Envoyer une notification de test",
       "testSending": "Envoi…",
